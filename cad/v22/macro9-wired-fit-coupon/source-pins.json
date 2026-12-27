@@ -1,0 +1,76 @@
+{
+  "actual_dependencies": {
+    "cad/v22/dec26-macro9-lower-service-replay/source/center_tools.py": {
+      "git_blob": "09c0a8fb1877d82b2990647d55f7ff934b4f9c3d",
+      "sha256": "b89e58895343ad232e6632370361b8ab11c2781b81617270ef7f330c5ecae862"
+    },
+    "cad/v22/dec26-macro9-lower-service-replay/source/reset_positive.py": {
+      "git_blob": "bc03c150997a41c64803e8aab97cde53d0853482",
+      "sha256": "e5425c55412e98579f818753a4f131306df8bf5f1567ee94c527e0bae90d4775"
+    },
+    "cad/v22/dec26-nrf-four-strip-sled/round_header_native_v2.py": {
+      "git_blob": "028144dc75a4f135c26aad1ace1cfa0e13678f2a",
+      "sha256": "125b3e83d30d0e245cebb5c2fa4f9ffdc3faf38581609eee2d7413270eed4cef"
+    },
+    "cad/v22/macro9-wired-pilot/pilot.py": {
+      "git_blob": "fe5b10c1de9d1897b29ac2acd57ce1d62d9a2da0",
+      "sha256": "f7dbfafb5a2c7057b2b2cb4fbd1368166ba69f76f52a7d2647ff292d4ce39844"
+    },
+    "cad/v22/macro9-wired-pilot/source-pins.json": {
+      "git_blob": "acab9b4162476706136cd022a1d696689ed6ca5d",
+      "sha256": "9a49c8eea05e5df979273885ce37cadc2a116a6cedcadf7e4c3dadb3834b5e22"
+    }
+  },
+  "base_product_commit": "2bf244e648d6aa3041e983991f8b86fb84062b3f",
+  "reference_sources": [
+    {
+      "blob": "028144dc75a4f135c26aad1ace1cfa0e13678f2a",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/round_header_native_v2.py"
+    },
+    {
+      "blob": "0653eedce5846f7ba8fccdaf8e1da3be8620f3e0",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/socket_sled_native_v3_core.py"
+    },
+    {
+      "blob": "659fa6de58675a5d1b72b257e22225a11fa7d6ac",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/compact-core-audit.json"
+    },
+    {
+      "blob": "bceef6b12ece53fa60d185d110358fd5ed1db80c",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/header_coupon_end_orientation.py"
+    },
+    {
+      "blob": "403519294b25bab5c90d6837d681af2df4da1907",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/mechanical_tail_guard_proof_v2.py"
+    },
+    {
+      "blob": "183ac54c582c0633b3fdf581e83f825517926908",
+      "path": "cad/v22/dec26-macro9-lower-service-replay/source/compact_front_recovered.py"
+    },
+    {
+      "blob": "bc03c150997a41c64803e8aab97cde53d0853482",
+      "path": "cad/v22/dec26-macro9-lower-service-replay/source/reset_positive.py"
+    },
+    {
+      "blob": "09c0a8fb1877d82b2990647d55f7ff934b4f9c3d",
+      "path": "cad/v22/dec26-macro9-lower-service-replay/source/center_tools.py"
+    },
+    {
+      "blob": "87ade0d9305c0ae7e0db2600d8d285f8e5289706",
+      "path": "cad/v22/dec26-macro9-near-square-layout/audit/usb-only-bay14.json"
+    },
+    {
+      "blob": "740af3ba889701caa85936e20fd596ab0cabfafd",
+      "path": "cad/v22/dec26-macro9-final-assembly-review/README.md"
+    },
+    {
+      "blob": "e97564fb50cfaa6a99af4f539c7c580704ce2403",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/header_physical_fit_coupon.py"
+    },
+    {
+      "blob": "d28e51368cadb9176e7ba11ea26dc5807a9d3d13",
+      "path": "cad/v22/dec26-nrf-four-strip-sled/rail-end-down-support.json"
+    }
+  ],
+  "upstream_commit": "7d41bfa1a30cb1c0920a73f3ab609a0f640efb90"
+}
