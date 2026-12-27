@@ -57,6 +57,13 @@ A revised asymmetric rib concept preserves the M4 fastening arrangement and uses
 
 [Reference library](../cad/reference/purchased/README.md) now contains the standalone photo-informed battery model, nominal screw source and separate measured-long and nominal-short insert visual models. These are source-only display geometry; the separately validated battery reference is not installed-fit proof. The screw candidates require individual native trial qualification. Pure metadata tests passed three checks, with no CAD import or geometry execution. Existing operative guards remain authoritative.
 
+## Subsequent local hardware diagnostics
+
+- **Hatch:** the 0.25 mm side bevel candidate passed its local native static screen and direct raw review. A later fixed-motion replay on that changed host completed 19 sampled poses without measured material interference against the screened mechanical and inert component guards, and the two separately audited engineering meshes were clean. Those samples are not a continuous swept-motion proof or real-cell/service/print qualification. Actual slicing, dry fit, retention, identity and release remain open.
+- **Battery access:** independent local cap/side-rail necessary screens advanced the conservative clearance envelope, while global conservation and whole-operand warning issues remained unresolved. Local body applications are provisional, not a completed family-wide case integration. Earlier REDs remain retained. Do not infer an installed battery, power/reset or complete wire-route pass from a local clearance screen.
+- **Cover anti-rattle:** an independent [local coupon source proposal](../cad/experiments/anti-rattle/README.md) compares individual 20/25/30% pad preload settings under a common 2 mm nominal cover with rigid seating bosses. The three examples use assumed dimensions, not measurements of an installed assembly. Four pure tests passed; no native run, STL, physical print, selected part identity or release. Pad selection and a quiet flush cover require physical review; no change to existing production case or cover.
+- **Controller service:** a stationary socket capture concept without a removable sled is under review. Independent PCB and USB alignment, contact compatibility, insertion/extraction force, protected wire service and battery safety must be qualified before actual case integration. No installed or printable fixture claim.
+
 ## Next gates
 
 1. Complete independent geometric-equivalence/STEP checks, retaining the old default B RED and frozen volume limits. Keep native fit and protected geometry unchanged; record exact export/import versions, tolerances and raw results.
