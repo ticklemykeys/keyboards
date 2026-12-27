@@ -1,9 +1,17 @@
 # TickleMyKeys keyboards
 
-Native CAD, part identification, and engineering evidence for TickleMyKeys keyboard designs.
+Native CAD, part identification and engineering tools for repairable, 3D-printed MX keyboards.
 
-## Migration status
+**Engineering source, not a manufacturing release.** This repository is being migrated from the original [pinned recovery source](https://github.com/WaylonWalker/zmk-config-42block/tree/7d41bfa1a30cb1c0920a73f3ab609a0f640efb90). Personal firmware, private designs and generated evidence are not transferred.
 
-Source migration is in progress. The existing engineering source of record is [WaylonWalker/zmk-config-42block, recovery branch](https://github.com/WaylonWalker/zmk-config-42block/tree/7d41bfa1a30cb1c0920a73f3ab609a0f640efb90), pinned at commit `7d41bfa1a30cb1c0920a73f3ab609a0f640efb90` while source-only components are staged separately. Personal firmware and private projects are not transferred.
+## Migrated and tested foundations
 
-No manufacturing release or printable part is admitted by this initial repository. Imported source retains its original notices and provenance. Model checks, physical calibration and print eligibility are separate gates. Existing engineering review at the pinned commit has unresolved independent STEP validation for the compact and narrow joined 36-key right-side models; do not treat the repository as a release.
+- [DFM and independent mesh QA](MIGRATION.md)
+- [Permanent part identity and registry replay](MIGRATION-REGISTRY.md)
+- [Native V9a switch cutter](MIGRATION-V9A.md)
+- [Joined 42, 36 wide/narrow and 54 family source](MIGRATION-JOINED.md)
+- [Compact289 generator](MIGRATION-COMPACT.md)
+
+The migration checks verify source preparation, the native cutter, synthetic DFM and the exact historical registry chain. They are not full-case fit, support-free printing or STEP exchange approvals. The independent compact and narrow right-side STEP checks remain RED in the pinned upstream engineering review. Remaining source modules, isolated firmware templates and complete assembly/physical proof are separate work.
+
+Hardware source license and exceptions: [CAD notice](cad/LICENSE.md), [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt).

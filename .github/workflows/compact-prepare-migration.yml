@@ -1,7 +1,7 @@
 name: Compact family migration preparation
 on:
   push:
-    branches: [migration/native-cad-source]
+    branches: [main, migration/native-cad-source]
   workflow_dispatch:
 permissions:
   contents: read
