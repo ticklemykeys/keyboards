@@ -1,0 +1,172 @@
+{
+  "schema": "tmk.wired-pilot-dependency-plan.v1",
+  "status": "reference_allowlist_only_not_migrated_not_manufacturing",
+  "destination": {
+    "repo": "ticklemykeys/keyboards",
+    "base": "d30066475b90034cddf382000b87ff5a10328a88"
+  },
+  "upstream": {
+    "repo": "WaylonWalker/zmk-config-42block",
+    "commit": "7d41bfa1a30cb1c0920a73f3ab609a0f640efb90"
+  },
+  "exact_reviewed_reference_paths": [
+    {
+      "path": "cad/v22/dec26-macro9-near-square-layout/source/compact_native_silhouette.py",
+      "git_blob": "a6ba0abe126141dc09cdb9c0c7cbae98d0bb365a",
+      "role": "layout reference, rewrite callable no legacy STEP input"
+    },
+    {
+      "path": "cad/v22/dec26-macro9-near-square-layout/audit/usb-only-native-layout.json",
+      "git_blob": "8d168843b32b05f5229466ff87f557ecaeab9be8",
+      "role": "historical audit only"
+    },
+    {
+      "path": "cad/v22/dec26-macro9-compact-usb-housing/source/compact_usb_housing.py",
+      "git_blob": "a4f8708843545abaa20800a89a925490fdbf1ad2",
+      "role": "housing reference, remove wildcard/STEP reads"
+    },
+    {
+      "path": "cad/v22/dec26-macro9-compact-usb-housing/audit/compact-usb-housing-audit.json",
+      "git_blob": "f08d4dfd5eeb61c3d6dcddf709f521ed92f6369d",
+      "role": "historical audit only"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-latest-cold-source/macro15.py",
+      "git_blob": "5af4ebb9f8db76ea4b689a18b5f62b15c85db0a1",
+      "role": "reuse exact rounded/valid primitives only"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-latest-cold-source/plate_m4_recess.py",
+      "git_blob": "6d001e9909ad739d14e1822184cba413338f3b2b",
+      "role": "reusable standalone native recess"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-latest-cold-source/pilot_roof_native.py",
+      "git_blob": "9b1bc6e88c95b15df52f484f6eebd983aa69e28c",
+      "role": "reusable native pilot tool; explicit local datum"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-latest-cold-source/hardware/door_m4.py",
+      "git_blob": "0f1d9ebb3367dae03fe4ac86e3f361d2d33476ff",
+      "role": "extract only Hardware and screw envelope; do not migrate battery/latch top imports"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-latest-cold-source/m4_shcs.py",
+      "git_blob": "ba3ad12057e7ab8b72779ab65cba491f52a541f2",
+      "role": "shared screw native source, check same bearing datum"
+    },
+    {
+      "path": "cad/v22/dec26-nrf-reference13/nrf_reference_13_position.py",
+      "git_blob": "6c78b9d84a2cb368aced790ebfe579dad091baf1",
+      "role": "native board positive reference, not OEM"
+    },
+    {
+      "path": "cad/v22/dec26-nrf-reference13/reference13_fit.py",
+      "git_blob": "1a1cc01c0c2170ace1b48307680810e20f24117c",
+      "role": "pose source only, no historical binary"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-two-key-diode-coupon/source/two_key_diode_coupon.py",
+      "git_blob": "5066936734a45a0ed5ab6f3591ad004cee727a62",
+      "role": "coupon geometry/guard reference, no Macro15 copy or old STEP input"
+    },
+    {
+      "path": "cad/v22/dec26-macro15-direct-ref13-matrix/source/diode_1n4148_native.py",
+      "git_blob": "ea3596ab1570cb643a9bcf063c97623dab6c45ab",
+      "role": "native diode envelope reference"
+    },
+    {
+      "path": "cad/v22/dec26-nrf-four-strip-sled/sled_native_fit_v2.py",
+      "git_blob": "25394ac9d88b6001801a74a73f521ab80ed7b824",
+      "role": "fixed strip holder/retention source reference; adapt to actual bay, no inherited pose"
+    },
+    {
+      "path": "cad/v22/swarm-validation/step_check.py",
+      "git_blob": "6b0c78ea14816da4e87a2f6f3ea42b791193f6b1",
+      "role": "independent STEP validator exact migrate after dependency inspection"
+    },
+    {
+      "path": "cad/v22/swarm-validation/closure_check.py",
+      "git_blob": "63287d36a726607f4245466dff19d130488bec3b",
+      "role": "independent manifest closure validator migrate prerequisite"
+    },
+    {
+      "path": "cad/v22/dec26-native-part-labels/part_label.py",
+      "git_blob": "fe55e9e6ed560824bd4e158fc980ef69b76cebcb",
+      "role": "existing helper reference only; separate real local label proof required"
+    },
+    {
+      "path": "cad/v22/dec26-tmk9005-r02-9006-r04-tagless/compact.py",
+      "git_blob": "92b48c0f8f5666b31a61515367d3463c790c35f8",
+      "role": "known native compact monoline basis, do not alter historic parts"
+    }
+  ],
+  "actual_destination_availability": [
+    {
+      "path": "cad/v22/dec25-swarm/case-full-42/lower-v9a/assemble_negative_v9.py",
+      "git_blob": "9652781a81be7ae435d32bcf4072916f1b3fd830",
+      "present": true
+    },
+    {
+      "path": "cad/v22/dec25-swarm/case-full-42/lower-v9a/serial_ops.py",
+      "git_blob": "a5fccfb5b9729f5ddbb10a993c03f3c467d5a4c4",
+      "present": true
+    },
+    {
+      "path": "cad/v22/swarm-validation/raw_check.py",
+      "git_blob": "931b985989381b57e732ea77d63ee644ba498735",
+      "present": true
+    },
+    {
+      "path": "cad/v22/swarm-validation/step_check.py",
+      "git_blob": null,
+      "present": false
+    },
+    {
+      "path": "cad/v22/swarm-validation/closure_check.py",
+      "git_blob": null,
+      "present": false
+    },
+    {
+      "path": "cad/v22/dec26-dfm-qa/layer_support_qa.py",
+      "git_blob": "9dce01b5e7725caa8f96623e4d07fdb468e48365",
+      "present": true
+    },
+    {
+      "path": "cad/v22/dec26-permanent-part-registry/registry.py",
+      "git_blob": "c6a2ac315466f75d699fd7826fe3a9809dbb450f",
+      "present": true
+    },
+    {
+      "path": "cad/v22/dec26-native-part-labels/part_label.py",
+      "git_blob": null,
+      "present": false
+    },
+    {
+      "path": "cad/v22/dec26-macro9-compact-usb-housing/source/compact_usb_housing.py",
+      "git_blob": null,
+      "present": false
+    },
+    {
+      "path": "cad/v22/dec26-macro9-near-square-layout/source/compact_native_silhouette.py",
+      "git_blob": null,
+      "present": false
+    }
+  ],
+  "must_author": [
+    "explicit native source entrypoint, no import-time export, no legacy intermediate STEP input",
+    "parameterized single-port pose/board/header/keeper/reset guard for compact 92x84 envelope",
+    "native local two-key wire/diode fit coupon no old case donor",
+    "current native identity engraving local witness, independent full artifact admission and catalog evidence"
+  ],
+  "excluded": [
+    "personal firmware",
+    "private projects",
+    "raw/generated geometry or images",
+    "old case STEP/STL donor",
+    "battery/wireless modules from initial wired pilot"
+  ],
+  "manufacturing_release": false,
+  "part_allocation": false
+}
+
