@@ -13,7 +13,7 @@ class Test(unittest.TestCase):
   f=Fit(bay_front=-40.2,port_profile='candidate-13.6-peaked');f.validate()
   self.assertAlmostEqual(Fit().front-Fit().bay_front,.07)
   self.assertAlmostEqual(f.front-f.bay_front,.27)
-  self.assertAlmostEqual(f.plan_width if hasattr(f,'plan_width')else f.row_spacing+f.rail_width,20.04)
+  self.assertAlmostEqual(f.row_spacing+f.rail_width,20.04)
   with self.assertRaises(ValueError):replace(f,bay_front=-41.).validate()
  def test_usb_known_conflict(self):
   self.assertAlmostEqual(13.-13.2,-.2);self.assertAlmostEqual(max(x for x,z in USB_PEAK)-min(x for x,z in USB_PEAK)-13.2,.4)
