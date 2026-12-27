@@ -1,0 +1,70 @@
+{
+  "already_migrated_v9a": 10,
+  "source_pins": {
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/assemble_negative_v9.py": {
+      "git_blob": "9652781a81be7ae435d32bcf4072916f1b3fd830",
+      "sha256": "f196f6a30ad958c89efb6eb2572e8f83e56f44e5a6694e3cddd9534a76d4a882"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/audit_raw_stl.py": {
+      "git_blob": "336df54aa9029ce9736aea76ff7dfc27629074a5",
+      "sha256": "d3c82e4609c3254e5abd0ce3a702ba444ce5d8a86584bad8b8a402375b7958a3"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/pin_tools.py": {
+      "git_blob": "35f1a713446e9b16a75bef5183c1a9dfb5e0b4f3",
+      "sha256": "02c3f9acf1062cbfd3f31dd0232925b880adb2cc8e00852dda313a4c050852e7"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/rail_web_v9.py": {
+      "git_blob": "6b70a1cb4c3a0078c16f9f8c02a88d7fef389ab8",
+      "sha256": "707dd978cc3c3353bd0e1f8b32e9ecdb136b993b05617d4cd14856bcbbe8c9e9"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/seat_upper.py": {
+      "git_blob": "9905bb7ccf527f3a49b8f617766e242e0bacf38c",
+      "sha256": "1e872eb571da27152dab84a53798d91d1400c6c6c496d3bf2a725e2ada90ebd5"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/serial_ops.py": {
+      "git_blob": "a5fccfb5b9729f5ddbb10a993c03f3c467d5a4c4",
+      "sha256": "ca666ec170d5e9cf5f619aa5e8c80ae183258ae00ed352fb914afe6955327a79"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_base.py": {
+      "git_blob": "2c27827077870da1dfb14637fd97d99327e2380b",
+      "sha256": "edd15316cc51334e17983e11b69ab4976ee1a17b3ab25cfafac633c56d14a211"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_junctions_v5.py": {
+      "git_blob": "c7f4058bc92138b6ce7b8c451b8040b2dde0fc05",
+      "sha256": "eb09adb8eab7ef9ba1d4bd499752ad7ed3c239e5d6b8c0e6834f005715811a35"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_profile.py": {
+      "git_blob": "a050a0fa792b3e3c3f5974fcb82badecb844bcc0",
+      "sha256": "64f04e67a594aa22f77c21620941656722931c69bf5204775c2a1f1541860114"
+    },
+    "cad/v22/dec25-swarm/case-full-42/lower-v9a/wire_exit.py": {
+      "git_blob": "e93d50f856a1f813ea4af8b11fb8fc4b69c778bb",
+      "sha256": "29bfee0eb23d979b173c6021d50d95770df52b3ba8b97b35c8cee3e058c87c69"
+    },
+    "cad/v22/dec26-9010-r03-tagless/nd_ops.py": {
+      "git_blob": "5035f349ff69606c5059e877e036d09f88721e8c",
+      "sha256": "9ee8edca91105bdd4b6769f60c7239b50f8ced0981e67b55f3ebcc4e2ece1e5f"
+    },
+    "cad/v22/dec26-macro15-latest-cold-source/m4_shcs.py": {
+      "git_blob": "ba3ad12057e7ab8b72779ab65cba491f52a541f2",
+      "sha256": "ea2f6f756aad32634673edb8ce830ce7d98700c230bb65a610a8f9587d6d0eb3"
+    },
+    "cad/v22/dec26-macro15-latest-cold-source/pilot_roof_native.py": {
+      "git_blob": "9b1bc6e88c95b15df52f484f6eebd983aa69e28c",
+      "sha256": "b29bd55b9dbe10a019d0e70e23aa8c73b9338286092f1bcd170e99f440b0212d"
+    },
+    "cad/v22/dec26-macro15-latest-cold-source/plate_m4_recess.py": {
+      "git_blob": "6d001e9909ad739d14e1822184cba413338f3b2b",
+      "sha256": "28a812a01e1d7fcb13938bd6decbdbb52567d07ba793306fb5957aa9546096f1"
+    },
+    "cad/v22/dec26-material-conservation-v2/source/material_v2.py": {
+      "git_blob": "94ecc6556d12b51b78b962b69bda1741b96a466f",
+      "sha256": "6e1491c4b43ced9af1b1764d6bb56245d0d5b75a9e298e3b8bf6fafdb694e935"
+    },
+    "cad/v22/dec26-nrf-reference13/nrf_reference_13_position.py": {
+      "git_blob": "6c78b9d84a2cb368aced790ebfe579dad091baf1",
+      "sha256": "8373419bada323cc8196c74e70dceeb328e53611e120b4198234f88de2beb60e"
+    }
+  },
+  "upstream_commit": "7d41bfa1a30cb1c0920a73f3ab609a0f640efb90"
+}
