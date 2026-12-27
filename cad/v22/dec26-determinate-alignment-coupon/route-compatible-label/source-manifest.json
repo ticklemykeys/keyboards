@@ -1,0 +1,19 @@
+{
+  "scope": "isolated-existing-coupon-native-integral-registry-label-proposal-only",
+  "status": "source-only unexecuted",
+  "native_kernel_sha256": "683e1577206f6d3cea64ffb2f18d2de52e30ee9ae4a511f684274b746c023ee5",
+  "files_sha256": {
+    "README.md": "ea3c8b2ba873078e9ca06059d5cac189df032267ed60442e6aec54dffab2ee47",
+    "bootstrap_label.py": "d6555f67c4e79168dbe4555212d4bc6bd1f256b9a7c3ba6a733f5828eeb57e9c",
+    "cad/v22/overnight-mesh-qa/audit_stl.py": "58790ea2df5f2fd07c9cbdb99d47c9219c19d2e8e8670826d7625e1bb73b2186",
+    "cad/v22/swarm-validation/raw_check.py": "e47214947b1ec6bb3ff227d1cf1e92252bf072188e8a72f9ef3755ed0a4550f7",
+    "determinate.py": "aa8b5f788257a5f886b707742e41a767868a437604918532b2bc2935a0571d3d",
+    "label_proposal.py": "e3424dca9faeda799d0c71f65e54ab9dee63294dfcedce52e2c518216a75528f",
+    "native_guard_ops_nd.py": "3fd255cfb737a648b06c4b3806eee4e1692f26b4bc39008156b588e6931994d5",
+    "part_label.py": "7da644fb051185d9dbcf4b136683e6bf6ed1b40b78ed190552cd2cb606aee4bf",
+    "registry-read-receipt.json": "61b4dceddd3f015f3ca82814aa2b609b5cb1448aefe94772c66681a90d32e7a1",
+    "report_checked.py": "56978ea6644db7db0ecc6d09f7127c9d173b11153179a44f0f57c327b6d72cb8",
+    "reusable_joint.py": "aa1be50ca61f852b29b8677bf2cd57cf7fd77013a4ec78b0161a5e8d8dcee800",
+    "runtime-lock.json": "824a3e38185a0f7ab054e17b0c871f08b8986aaa83a9f19d18a9dbfc07118d73"
+  }
+}

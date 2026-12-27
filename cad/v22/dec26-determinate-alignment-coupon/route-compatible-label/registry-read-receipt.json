@@ -1,0 +1,15 @@
+{
+  "scope": "live registry read only; proposed next revision numbers are NOT allocated or approved",
+  "repository": "ticklemykeys/keyboards",
+  "main_head": "d30066475b90034cddf382000b87ff5a10328a88",
+  "head_lock_blob_sha": "e101e96ec47853cbb7a3a1a329fdc36fdb6fd58d",
+  "ledger_event_count": 170,
+  "ledger_head_sha256": "6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794",
+  "genesis_source_commit": "bf9752d5bef156a7949d22b23ef2f683c586fcc8",
+  "catalog_blob_sha": "f93529939ee46368d425ffab2db993c6e3f121bc",
+  "successor_catalog_blob_sha": "e9533e32009dc13b1de5143e227b1dce7ad64554",
+  "current_selected_historical": {"TMK-9005":"R02","TMK-9006":"R04"},
+  "reserved_not_reusable": {"TMK-9006":"R05"},
+  "proposed_only_not_allocated": {"TMK-9005":"R03","TMK-9006":"R06"},
+  "policy": "No visual label overlay. Actual integral native engraving changes physical design and requires independently reviewed permanent source+registry revision/nonce. No full print artifacts or release while unmarked."
+}
