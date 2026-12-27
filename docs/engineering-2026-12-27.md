@@ -53,6 +53,10 @@ The joined-family edge8 study evaluated nine actual placements; none passed. Sev
 
 A revised asymmetric rib concept preserves the M4 fastening arrangement and uses a raised shorter shoulder on the wire side and full reach on the structural side. The isolated native coupon comparison completed 48 non-destructive operations and achieved local locating rank six, but the overall screen is not a manufacturing pass. A separate ideal heater access check found zero modeled interference on the separated side before assembly; 9.837368 mm³ intersects the assembled center, so assembled heater service is deliberately excluded. The modeled 6.11 mm-diameter heater requires up to 11.676 mm exposed axial length by the conservative approach bound; real tool dimensions and thermal behavior are unmeasured. Validate the actual tool and physical coupon before changing the complete case or publishing print advice. A local fit and access screen does not prove a completed keyboard joint.
 
+## Native purchased-part reference source
+
+[Reference library](../cad/reference/purchased/README.md) now contains the standalone photo-informed battery model, nominal screw source and separate measured-long and nominal-short insert visual models. These are source-only display geometry; the separately validated battery reference is not installed-fit proof. The screw candidates require individual native trial qualification. Pure metadata tests passed three checks, with no CAD import or geometry execution. Existing operative guards remain authoritative.
+
 ## Next gates
 
 1. Complete independent geometric-equivalence/STEP checks, retaining the old default B RED and frozen volume limits. Keep native fit and protected geometry unchanged; record exact export/import versions, tolerances and raw results.
