@@ -27,7 +27,16 @@ An immutable read-only diagnostic of the **existing** left native and two exchan
 
 ## Macro9 compact wired pilot
 
-The exact [source candidate](https://github.com/ticklemykeys/keyboards/tree/2bf244e648d6aa3041e983991f8b86fb84062b3f/cad/v22/macro9-wired-pilot) targets a 92 × 84 × 20 mm assembly including the 2 mm cover. A separate actual native necessary preflight of the source stock, nine parametric cutter placements, well, controller bay and single front-left USB clip completed 21 clean non-destructive native operations; all 20 local clearance guards reported zero material and zero contact. This is a tool/stock screen, not an actual nine-cut body, fitted cover, purchased electronics, routing, support or printing proof. Full working-body and independent artifact checks are separate upcoming gates.
+The exact [source candidate](https://github.com/ticklemykeys/keyboards/tree/2bf244e648d6aa3041e983991f8b86fb84062b3f/cad/v22/macro9-wired-pilot) targets a 92 × 84 × 20 mm assembly including the 2 mm cover. A separate actual native necessary preflight of the source stock, nine parametric cutter placements, well, controller bay and single front-left USB clip completed 21 clean non-destructive native operations; all 20 local clearance guards reported zero material and zero contact. Subsequently, one source-pinned working build reused those 20 earlier witnesses and completed the actual nine-switch case cuts, USB/bay, four M4×8 stations and 2 mm cover. All 61 report-aware native operations and 32 working witnesses passed their scoped checks; all nine preserved V9a source-marker volumes agreed with expectation. The four M4 backing checks, body/cover and conservative screw envelopes had zero overlap/missing stock in their respective checks. Native nRF reference13 positive groups were screened against the case and cover (zero material/contact); these are representative source models, not fitted purchased electronics.
+
+Three triangle-free native BREP checkpoints (post-bay, mounted body and recessed cover) were recorded. Independent direct raw topology audits following successful native gates reported:
+
+| Working mesh | Triangles | Components | Degenerate/boundary/nonmanifold/winding failures |
+| --- | ---: | ---: | ---: |
+| Body | 324,938 | 1 | 0 / 0 / 0 / 0 |
+| Cover | 8,100 | 1 | 0 / 0 / 0 / 0 |
+
+This validates the native working geometry and raw review topology only. Nothing was designated for printing; detachable controller sled/header, actual purchased reset/USB plug, cable/diode fit, routing, support/bridge and slicer, identity labels, independent STEP exchange and physical assembly remain open. No part number or release has been assigned.
 
 ## Joined-family seam and packaging
 
@@ -40,6 +49,6 @@ A revised asymmetric rib concept preserves the M4 fastening arrangement and uses
 1. Complete independent geometric-equivalence/STEP checks, retaining the old default B RED and frozen volume limits. Keep native fit and protected geometry unchanged; record exact export/import versions, tolerances and raw results.
 2. Resolve the right split power/battery, mount/battery and reset conflicts without cutting the verified body. Screen alternative joined joint placements against thumb wire routes, battery reserve, driver access, insert backing, shell wall and neighboring components; reject any collision rather than hiding it in a render.
 3. Build and inspect a revision-identified physical joint coupon in the intended print orientation; record fit, seam closure/alignment, screw access, insert seating and repeated assembly behavior. Inspect unsupported surfaces and print quality. Do not infer a torque or life rating without measured results.
-4. Complete the exact native Macro9 working body and cover gates. Validate final full cases, including actual components, underside electrical routes, fasteners, battery and cover. Document support-free slicing/physical print evidence and dimensional observations before a manufacturing or print-ready release.
+4. Complete Macro9 installed sled, reset, connector/route, printability and assembly qualification. Validate final full cases, including actual components, underside electrical routes, fasteners, battery and cover. Document support-free slicing/physical print evidence and dimensional observations before a manufacturing or print-ready release.
 
 The migrated source and its narrower CI scope are documented in [repository README](../README.md), [joined generator migration](../MIGRATION-JOINED.md) and [compact generator migration](../MIGRATION-COMPACT.md). Only source-level notes are added here. Raw geometry, private reference data, personal firmware and generated proof files are not transferred.
