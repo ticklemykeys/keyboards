@@ -13,10 +13,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: WaylonWalker/zmk-config-42block
-          ref: 7d41bfa1a30cb1c0920a73f3ab609a0f640efb90
+          ref: 9c658a1bc4ade9d714977b14f1501441811b3e01
           path: upstream
           fetch-depth: 0
           sparse-checkout: cad
@@ -50,3 +51,10 @@ jobs:
           ledger.write_bytes(original)
           PY
           python -B "$registry/registry.py" --repo upstream --source-root upstream --verify "$ledger" --expected-head 6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794
+      - name: Canonical authority and frozen history verification
+        run: |
+          set -euo pipefail
+          cd cad/v22/dec26-permanent-part-registry
+          python -B -m unittest -v test_catalog_cutover_plan
+          cd ../../..
+          python -B cad/v22/dec26-permanent-part-registry/registry_authority.py --upstream-repo upstream --current-repo .

@@ -309,9 +309,7 @@ def main():
    for e in rows:f.write(canonical(e)+b'\n')
   v=verify(rows,rows,source=s,expected_head=rows[-1]['event_sha256'])
  elif u.allocate:
-  need(u.spec and u.expected_head and u.new_source_ref,'allocation requires explicit spec, reviewed ledger head and new exact Git ref')
-  entry=allocate(u.allocate,bootstrap(s),u.expected_head,parse(u.spec.read_bytes()),Source(u.repo,u.source_root,u.new_source_ref))
-  rows,v=check_chain_file(u.allocate,s,entry['event_sha256'])
+  raise RuntimeError("Legacy CLI allocator retired. Authoritative registry is ticklemykeys/keyboards main; current-catalog writer pending review.")
  else:
   need(u.expected_head,'verify requires reviewed expected head pin')
   rows,v=check_chain_file(u.verify,s,u.expected_head)
