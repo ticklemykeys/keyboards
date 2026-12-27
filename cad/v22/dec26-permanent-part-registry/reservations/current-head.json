@@ -1,0 +1,9 @@
+{
+  "schema": "tmk.registry.current-head.v1",
+  "historical_event_count": 170,
+  "historical_head_sha256": "6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794",
+  "event_count": 170,
+  "head_sha256": "6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794",
+  "full_ledger_sha256": "c025e86fef132194ddd949ec12800f69a6ad34626e2262a90ee9e17251c971db",
+  "ordered_appends": []
+}

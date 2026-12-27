@@ -164,7 +164,7 @@ def bootstrap(s):
  append(rows,'reserve_id',{'part_number':'TMK-9090','revision':'R01','reason':'existing generic native-label calibration fixture outside active product catalog; do not reuse','release':False})
  verify(rows,rows,source=s,expected_head=rows[-1]['event_sha256'])
  return rows
-def verify(rows,genesis_prefix,*,source,expected_head):
+def verify(rows,genesis_prefix,*,source,expected_head,verify_future_fn=None):
  need(isinstance(genesis_prefix,list)and len(genesis_prefix)==GENESIS_COUNT and genesis_prefix[-1].get('event_sha256')==GENESIS_HEAD,'explicit immutable historical genesis pin required')
  need(hash64(expected_head) and bool(rows) and rows[-1].get('event_sha256')==expected_head,'required reviewed ledger head mismatch')
  need(rows[:len(genesis_prefix)]==genesis_prefix,'historical genesis prefix changed')
@@ -180,7 +180,7 @@ def verify(rows,genesis_prefix,*,source,expected_head):
    if future:
     need(d.get('historical_import') is not True,'cannot fabricate new historical revision')
     need(kind=='reserve_revision','new reserve-only IDs require reviewed policy migration')
-    verify_future(d,source)
+    (verify_future_fn or verify_future)(d,source)
    p,r=d['part_number'],d['revision'];k=idkey(p,r);rv=int(r[1:]);need(k not in state and p not in reserved,'reused identity')
    if kind=='reserve_id':need(p not in ids and rv==1,'cannot reserve assigned ID/non-R01');reserved[p]=rv
    else:
@@ -315,3 +315,4 @@ def main():
   rows,v=check_chain_file(u.verify,s,u.expected_head)
  print(json.dumps({'events':len(rows),'head_sha256':rows[-1]['event_sha256'],'revision_count':len(v['revisions']),'known_next':{k:v['next_revision'][k]for k in ('TMK-9005','TMK-9006')},'reserved_ids':v['reserved_ids'],'release':False},indent=2))
 if __name__=='__main__':main()
+
