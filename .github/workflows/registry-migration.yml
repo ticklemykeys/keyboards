@@ -1,0 +1,52 @@
+name: Part registry migration tests
+on:
+  push:
+    branches: [migration/native-cad-source]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: WaylonWalker/zmk-config-42block
+          ref: 7d41bfa1a30cb1c0920a73f3ab609a0f640efb90
+          path: upstream
+          fetch-depth: 0
+          sparse-checkout: cad
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -B cad/v22/dec26-permanent-part-registry/test_registry.py upstream upstream
+      - name: Reconstruct and verify immutable ledger
+        run: |
+          set -euo pipefail
+          registry=cad/v22/dec26-permanent-part-registry
+          ledger="$RUNNER_TEMP/migration-ledger.jsonl"
+          python -B "$registry/registry.py" --repo upstream --source-root upstream --bootstrap "$ledger"
+          python -B - "$ledger" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          ledger=Path(sys.argv[1])
+          root=Path("cad/v22/dec26-permanent-part-registry/reservations")
+          lock=json.loads((root/"head-lock.json").read_bytes())
+          original=ledger.read_bytes()
+          assert len(original.splitlines()) == lock["genesis_events"]
+          assert hashlib.sha256(original).hexdigest() == lock["genesis_ledger_sha256"]
+          for entry in lock["ordered_appends"]:
+              raw=(root/entry["path"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==entry["file_sha256"]
+              assert len(raw.splitlines())==1 and raw.endswith(b"\n")
+              original+=raw
+          assert len(original.splitlines())==lock["event_count"]
+          assert hashlib.sha256(original).hexdigest()==lock["full_ledger_sha256"]
+          ledger.write_bytes(original)
+          PY
+          python -B "$registry/registry.py" --repo upstream --source-root upstream --verify "$ledger" --expected-head 6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794
