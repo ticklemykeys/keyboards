@@ -78,6 +78,10 @@ def feature_source(path,b):
  or wrapper scripts need an explicit independently reviewed adapter.
  """
  need(path.as_posix().startswith((V+'dec25-swarm/',V+'dec25-rim-power/',V+'dec25-followup/',V+'dec26-')) and path.suffix=='.py'and not any(seg.lower().startswith(('catalog','test_','render','audit','validate'))for seg in path.parts[-1:]),'allocation requires allowlisted authored native CAD feature Python, not metadata/report/test')
+ native_feature_bytes(path,b)
+
+def native_feature_bytes(path,b):
+ """Shared byte qualification; callers must first enforce their own path policy."""
  need(not re.search(r'(private|donor|personal|unpublished|restricted|superseded|reference)',path.as_posix(),re.I),'unapproved/private/reference feature path')
  need(not re.search(r'/(?:workspace|home/(?:waylon|agent))/|libfile_[0-9a-f]{32}|waylon[@]|api[_-]?key\s*=\s*["\x27]',b.decode('utf-8'),re.I),'feature source privacy screen failed')
  t=ast.parse(b.decode('utf-8'))

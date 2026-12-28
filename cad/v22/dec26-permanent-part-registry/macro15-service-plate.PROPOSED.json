@@ -1,0 +1,31 @@
+{
+  "schema": "tmk.catalog.proposed-delta.v1",
+  "legacy_head": "6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794",
+  "proposals": [
+    {
+      "geometry_key": "macro15:service-plate",
+      "variant": "macro15",
+      "category": "service_plate",
+      "name": "Macro15 continuous hatchless service plate",
+      "fit": {
+        "fit_family": null,
+        "fit_profile": null,
+        "fit_display_profile": null,
+        "nominal_clearance_dimension": null,
+        "nominal_clearance_value": null,
+        "nominal_reference": null,
+        "signed_delta": null,
+        "signed_delta_unit": null,
+        "clearance_unit": null,
+        "fit_memberships": null
+      },
+      "source": {
+        "commit": "aef23916dc9fa308c44e393f03434e2b4bf459c1",
+        "path": "cad/v22/dec28-macro15-hatchless-plate/macro15_hatchless_plate.py",
+        "object_sha": "7f6f12c15b25e71b1beef0ba19bd235fedd0688f",
+        "sha256": "8944f43bbd51a394ae88cf6d191b15d5fe6eed7f30c4b23a1f26005f149f1278"
+      },
+      "mark_policy": "full-native"
+    }
+  ]
+}
