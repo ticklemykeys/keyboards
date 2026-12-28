@@ -90,4 +90,36 @@ class T(unittest.TestCase):
                             ('object_sha','4'*40),('sha256','5'*64)):
             with self.assertRaises(ValueError):
                 C.attest_source(Resolver(),C.BRIDGE|{field:value})
+    def test_exact_native_receipt_and_mutated_bytes(self):
+        from pathlib import Path
+        raw=(Path(__file__).parent/'evidence/macro15-standalone-native-equivalence.json').read_bytes()
+        class Store:
+            def __init__(self,raw): self.raw=raw
+            def attest(self,pin):
+                R.need(pin==C.EQUIVALENCE,'fixture expected exact evidence pin')
+                return self.raw
+        class Resolver:
+            def __init__(self,raw): self.raw=raw
+            def current(self,ref):
+                R.need(ref==C.EQUIVALENCE['commit'],'fixture expected exact evidence ref')
+                return Store(self.raw)
+        self.assertEqual(C.qualify_equivalence(Resolver(raw),C.BRIDGE),C.EQUIVALENCE)
+        with self.assertRaises(ValueError):
+            C.qualify_equivalence(Resolver(raw+b' '),C.BRIDGE)
+        self.assertIsNone(C.qualify_equivalence(Resolver(raw),PIN))
+    def test_candidate_category_and_reserved_collision(self):
+        # Fixtures only; no actual catalog selection.
+        self.assertEqual(C.review_number_candidate(self.state,self.catalog,[],'service_plate','TMK-2999'),
+                         {'candidate_only':'TMK-2999','revision_if_approved':'R01','allocated':False})
+        state=copy.deepcopy(self.state)
+        state['reserved_ids']['TMK-2998']=1
+        retired={'part_number':'TMK-2997','revision':'R01','geometry_key':'fixture:retired','active':False}
+        state['revisions']['TMK-2997 R01']=retired
+        state['current_reservations']['TMK-2997']='TMK-2997 R01'
+        for cat,num,res in [('service_plate','TMK-9997',[]),('service_plate','TMK-2997',[]),
+                            ('service_plate','TMK-2998',[]),
+                            ('service_plate','TMK-2999',[{'part_number':'TMK-2999'}]),
+                            ('unknown','TMK-2999',[])]:
+            with self.assertRaises(ValueError):
+                C.review_number_candidate(state,self.catalog+[retired],res,cat,num)
 if __name__=='__main__':unittest.main()
