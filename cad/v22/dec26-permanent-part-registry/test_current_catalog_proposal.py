@@ -122,4 +122,27 @@ class T(unittest.TestCase):
                             ('unknown','TMK-2999',[])]:
             with self.assertRaises(ValueError):
                 C.review_number_candidate(state,self.catalog+[retired],res,cat,num)
+    def test_exact_bridge_intent_mutations(self):
+        # Preview path itself must reject a reused exact source under any other
+        # geometry, category, variant, identity name, fit or mark policy.
+        from pathlib import Path
+        raw=(Path(__file__).parent/'evidence/macro15-standalone-native-equivalence.json').read_bytes()
+        state=self.state
+        class Store:
+            def attest(self,pin):
+                if pin==C.BRIDGE: return SOURCE
+                if pin==C.EQUIVALENCE: return raw
+                raise ValueError('fixture pin mismatch')
+        class Resolver(FakeResolver):
+            def current(self,ref): return Store()
+        doc=copy.deepcopy(self.doc);doc['proposals']=[copy.deepcopy(C.BRIDGE_INTENT)]
+        result=self.preview(resolver=Resolver(state),doc=doc)
+        self.assertTrue(result['native_equivalence_attested'])
+        self.assertEqual(result['tree_updates'],{})
+        self.assertFalse(result['allocated'])
+        for mutation in ({'geometry_key':'fixture:wrong'},{'variant':'wrong'},
+                         {'category':'door'},{'name':'Wrong name'},{'mark_policy':'compact-native'},
+                         {'fit':FIT|{'fit_memberships':[]}},{'source':PIN}):
+            bad=copy.deepcopy(doc);bad['proposals'][0].update(mutation)
+            with self.assertRaises(ValueError):self.preview(resolver=Resolver(state),doc=bad)
 if __name__=='__main__':unittest.main()
