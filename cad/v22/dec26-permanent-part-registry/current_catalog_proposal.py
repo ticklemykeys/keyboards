@@ -33,6 +33,23 @@ HISTORIC_BREP = '6647a99fd10a800a50f06a88415191b1431e2ee5e30d01a8d280509dff91921
 # needed for this proposal. Do not guess allocations in unused categories.
 CATEGORY_PREFIX = {'service_plate': 'TMK-2', 'door': 'TMK-2'}
 
+# Native evidence qualifies precisely this unnumbered geometry/fit/mark intent.
+# A new intent using the same geometry or source must be separately reviewed.
+BRIDGE_INTENT = {
+    'geometry_key': 'macro15:service-plate',
+    'variant': 'macro15',
+    'category': 'service_plate',
+    'name': 'Macro15 continuous hatchless service plate',
+    'mark_policy': 'full-native',
+    'fit': {k: None for k in R.FIT_FIELDS},
+    'source': BRIDGE,
+}
+
+def validate_bridge_intent(item):
+    if item.get('source') == BRIDGE or item.get('geometry_key') == BRIDGE_INTENT['geometry_key']:
+        R.need(item == BRIDGE_INTENT,
+               'Macro15 exact native evidence belongs only to its reviewed unnumbered intent')
+
 def qualify_equivalence(resolver, source):
     if source != BRIDGE:
         return None
@@ -122,6 +139,7 @@ def preview(resolver, rows, lock, head, expected_git, expected_ledger,
     P.validate_delta(doc, geometries, lambda pin: attest_source(resolver, pin))
     R.need(len(doc['proposals']) == 1, 'one review proposal at a time')
     item = doc['proposals'][0]
+    validate_bridge_intent(item)
     proof = qualify_equivalence(resolver,item['source'])
     return {'schema': POLICY, 'scope': 'UNNUMBERED_SOURCE_PREVIEW_ONLY',
             'base_git_sha': expected_git, 'base_ledger_sha': expected_ledger,
