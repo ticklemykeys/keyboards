@@ -77,4 +77,17 @@ class T(unittest.TestCase):
         R.native_feature_bytes(R.P(C.BRIDGE['path']),SOURCE)
         with self.assertRaises(ValueError):R.native_feature_bytes(R.P(C.BRIDGE['path']),b'pass')
         with self.assertRaises(ValueError):R.native_feature_bytes(R.P(C.BRIDGE['path']),SOURCE+b'\n# /workspace/private')
+    def test_exact_only_adapter_mutations(self):
+        # Test dispatch, not immutable Git attestation (Source.attest owns that).
+        # A fake current source deliberately returns CAD bytes for every pin,
+        # so the exact tuple must be the only special dispatch.
+        class Store:
+            def attest(self,pin): return SOURCE
+        class Resolver:
+            def current(self,ref): return Store()
+        self.assertEqual(C.attest_source(Resolver(),C.BRIDGE),SOURCE)
+        for field,value in (('commit','3'*40),('path',C.BRIDGE['path'].replace('macro15_hatchless_plate.py','other.py')),
+                            ('object_sha','4'*40),('sha256','5'*64)):
+            with self.assertRaises(ValueError):
+                C.attest_source(Resolver(),C.BRIDGE|{field:value})
 if __name__=='__main__':unittest.main()
