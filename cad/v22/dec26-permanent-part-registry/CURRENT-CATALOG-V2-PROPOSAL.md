@@ -1,0 +1,11 @@
+# Current catalog v2: unnumbered review preview
+
+**Proposal only.** Main remains the sole canonical authority with allocation disabled. Historical 170 events, their lock, and catalog pins are unchanged. This proposal is stacked on the existing-identity writer proposal dc65c1ba; neither must be activated implicitly.
+
+- Reuse the existing writer's exact Git and ledger-head CAS checks, immutable event replay, signed fit validator, and the canonical historical catalog. Reject stale bytes, duplicate geometry, duplicate catalog IDs, assigned/reserved ID collisions, and any ID or revision injected into an unnumbered intent.
+- Reuse the legacy feature byte checks unchanged. Add exactly one reviewed-path candidate adapter: the Dec28 Macro15 extracted source commit/path/blob/SHA. No broad new directory allowance, invented historical path or weakened privacy check.
+- The committed Macro15 intent has no part number/revision and does not modify catalog-deltas.json. Matching analytical volume is not native-equivalence evidence. Even a successful preview is HOLD: no tree updates, event, release or allocated identity.
+- For fixture tests: run `python -B -m unittest -v test_authority_writer test_current_catalog_proposal` in this directory. 14 synthetic tests passed locally. The live canonical preparation path has not been executed; it requires the separately reviewed proposal code in the authority checkout and independently refreshed origin/main.
+- Future allocation requires a separately reviewed native equivalence receipt for this exact source, typed current catalog row validation against all active and reserved identities and native marking policy. Only then, and with separate explicit approval, implement/admit a single-event current-catalog writer with a new exact unused R01 identity. It must compare fresh main and ledger head, atomically commit catalog row + reservation event + current-head lock, retain all historical bytes, and stop on stale ref rather than retrying silently. No candidate ID is selected here.
+
+The five-M4 hatchless plate remains unmarked engineering geometry, not a printable release. Before print, the real integral marking, static fit and print orientation checks still apply.
