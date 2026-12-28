@@ -1,0 +1,80 @@
+"""Synthetic fixtures only; no actual ledger writes, numbers or remote calls."""
+import copy
+import unittest
+import registry as R
+import authority_writer as W
+import current_catalog_proposal as C
+import catalog_cutover_plan as P
+
+SOURCE = b'import cadquery as cq\nshape = cq.Solid.makeBox(1, 2, 3)\n'
+PIN = {'commit':'1'*40, 'path':'cad/v22/dec26-fixture/shape.py',
+       'object_sha':R.blob(SOURCE), 'sha256':R.sha(SOURCE)}
+FIT = {k:None for k in R.FIT_FIELDS}
+class FakeSource:
+    def attest(self, pin):
+        R.need(pin == PIN, 'fixture pin mismatch')
+        return SOURCE
+class FakeResolver:
+    def __init__(self,state): self.state=state
+    def verify(self,rows,head):
+        R.need(rows[-1]['event_sha256']==head,'fixture head mismatch')
+        return self.state
+    def current(self,ref):
+        R.need(ref==PIN['commit'],'fixture source ref mismatch')
+        return FakeSource()
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.part='TMK-9999'; self.key=self.part+' R01'
+        d={'part_number':self.part,'revision':'R01','geometry_key':'fixture:old'}
+        self.state={'current_reservations':{self.part:self.key},
+                    'reserved_ids':{'TMK-9998':1},
+                    'revisions':{self.key:d}}
+        self.catalog=[d]
+        self.rows=[R.event(None,'genesis',{'fixture_only':True,'release':False})]
+        self.lock=W.initial_head()|{'event_count':1,
+            'head_sha256':self.rows[-1]['event_sha256'],
+            'full_ledger_sha256':R.sha(W.raw_rows(self.rows))}
+        self.doc={'schema':P.SCHEMA,'legacy_head':P.STOP_HEAD,'proposals':[
+            {'geometry_key':'fixture:new','variant':'fixture','category':'fixture',
+             'name':'Fixture only','fit':FIT,'source':PIN,'mark_policy':'full-native'}]}
+    def preview(self,**mods):
+        args=dict(resolver=FakeResolver(self.state),rows=self.rows,lock=self.lock,
+            head='2'*40,expected_git='2'*40,expected_ledger=self.lock['head_sha256'],
+            catalog_rows=self.catalog,doc=self.doc)
+        args.update(mods)
+        return C.preview(**args)
+    def test_no_number_no_write(self):
+        before=copy.deepcopy((self.rows,self.lock,self.doc,self.state))
+        p=self.preview()
+        self.assertEqual(p['tree_updates'],{})
+        self.assertFalse(p['allocated']); self.assertFalse(p['release'])
+        self.assertFalse(p['native_equivalence_attested'])
+        self.assertEqual(before,(self.rows,self.lock,self.doc,self.state))
+    def test_stale_ref_and_bytes(self):
+        for mods in ({'expected_git':'3'*40},{'expected_ledger':'4'*64},
+                     {'lock':self.lock|{'full_ledger_sha256':'0'*64}}):
+            with self.assertRaises(ValueError): self.preview(**mods)
+    def test_existing_or_duplicate_geometry_and_injected_id(self):
+        for change in ({'geometry_key':'fixture:old'},{'part_number':'TMK-9997'},
+                       {'revision':'R01'}):
+            doc=copy.deepcopy(self.doc); doc['proposals'][0].update(change)
+            with self.assertRaises(ValueError): self.preview(doc=doc)
+        doc=copy.deepcopy(self.doc);doc['proposals']*=2
+        with self.assertRaises(ValueError): self.preview(doc=doc)
+    def test_occupied_reserved_duplicate_id(self):
+        self.state['reserved_ids'][self.part]=1
+        with self.assertRaises(ValueError): self.preview()
+    def test_duplicate_catalog_geometry_or_id(self):
+        with self.assertRaises(ValueError): self.preview(catalog_rows=self.catalog*2)
+    def test_bad_source_pin_and_fit(self):
+        doc=copy.deepcopy(self.doc);doc['proposals'][0]['source']['sha256']='0'*64
+        with self.assertRaises(ValueError): self.preview(doc=doc)
+        doc=copy.deepcopy(self.doc);doc['proposals'][0]['fit']['fit_profile']='tight'
+        with self.assertRaises(ValueError): self.preview(doc=doc)
+    def test_dec28_still_fails_legacy_and_not_general(self):
+        with self.assertRaises(ValueError):R.feature_source(R.P(C.BRIDGE['path']),SOURCE)
+        R.native_feature_bytes(R.P(C.BRIDGE['path']),SOURCE)
+        with self.assertRaises(ValueError):R.native_feature_bytes(R.P(C.BRIDGE['path']),b'pass')
+        with self.assertRaises(ValueError):R.native_feature_bytes(R.P(C.BRIDGE['path']),SOURCE+b'\n# /workspace/private')
+if __name__=='__main__':unittest.main()
