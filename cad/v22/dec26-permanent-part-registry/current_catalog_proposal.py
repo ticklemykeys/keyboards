@@ -20,9 +20,62 @@ BRIDGE = {
     'object_sha': '7f6f12c15b25e71b1beef0ba19bd235fedd0688f',
     'sha256': '8944f43bbd51a394ae88cf6d191b15d5fe6eed7f30c4b23a1f26005f149f1278',
 }
-# None of the newly admitted sources has a separately reviewed native
-# equivalence receipt. Do not accept a caller Boolean or guess a proof pin.
-NATIVE_EQUIVALENCE = ()
+# Exact actual native receipt; independently review this immutable evidence
+# before activating anything. This is not a caller-supplied Boolean.
+EQUIVALENCE = {
+    'commit': 'e7f3ab6f2f57494804d28d5424958b0e4fab043d',
+    'path': 'cad/v22/dec26-permanent-part-registry/evidence/macro15-standalone-native-equivalence.json',
+    'object_sha': '982a78e8e5856be3b27870bb921b2627d191f268',
+    'sha256': '67edc77dc31cee4a5d6f1bd57ac08a1ac07d8f8b7eacb7febde955e45dd4e530',
+}
+HISTORIC_BREP = '6647a99fd10a800a50f06a88415191b1431e2ee5e30d01a8d280509dff91921d'
+# Existing historical README fixes these families; only plate/door mapping
+# needed for this proposal. Do not guess allocations in unused categories.
+CATEGORY_PREFIX = {'service_plate': 'TMK-2', 'door': 'TMK-2'}
+
+def qualify_equivalence(resolver, source):
+    if source != BRIDGE:
+        return None
+    raw = resolver.current(EQUIVALENCE['commit']).attest(EQUIVALENCE)
+    R.need(R.sha(raw)==EQUIVALENCE['sha256'], 'native receipt bytes mismatch')
+    q = R.parse(raw)
+    R.need(q['source_commit']==source['commit'] and q['source_blob']==source['object_sha']
+           and q['source_sha256']==source['sha256'], 'native receipt source mismatch')
+    R.need(q['status']=='NATIVE_EQUIVALENCE_CLEAR' and q['native_equivalence'] is True
+           and q['historical_brep_sha256']==HISTORIC_BREP
+           and q['rebuilt']['brep_sha256']==HISTORIC_BREP
+           and q['mass_difference_mm3']==0 and q['bounds_delta_mm']==[0]*6
+           and all(q[k] is False for k in ('allocation','release','label','body_cut')),
+           'native equivalence contract mismatch')
+    R.need(q['historical_brep_sha256']==q['rebuilt']['brep_sha256'] and
+           q['historic']['valid_closed_solids']==q['rebuilt']['valid_closed_solids']==1
+           and q['historic']['mass_mm3']==q['rebuilt']['mass_mm3']
+           and q['historic']['bounds']==q['rebuilt']['bounds'],
+           'native solid geometry differs')
+    ops=q['native_ops'];R.need(len(ops)==5 and
+         [o['operation'] for o in ops]==['fuse','cut','common','cut','cut'],
+         'unexpected native operation scope')
+    for op in ops:
+        R.need(op['completed'] is True and not op['has_errors'] and not op['has_warnings']
+               and all(op[k]==0 for k in ('failures','warnings','alarms'))
+               and op['non_destructive_before'] is True and op['non_destructive_after'] is True
+               and op['fuzzy_before']==op['fuzzy_after'], 'native operation not strict')
+    R.need(set(q['directional_material_differences'])==
+           {'rebuilt_minus_historic','historic_minus_rebuilt'} and all(
+               v=={'solids':0,'contact_types':[],'volume_mm3':0.0}
+               for v in q['directional_material_differences'].values()),
+           'native difference is not exactly empty')
+    return EQUIVALENCE.copy()
+
+def review_number_candidate(state, catalog_rows, reserved_catalog, category, candidate):
+    """Review explicit hypothetical candidate only; no choosing or writing an ID."""
+    _,occupied = validate_identity_state(state,catalog_rows)
+    occupied |= {r['part_number'] for r in reserved_catalog}
+    R.idkey(candidate,'R01')
+    R.need(category in CATEGORY_PREFIX and candidate.startswith(CATEGORY_PREFIX[category]),
+           'candidate violates reviewed historical category group')
+    R.need(candidate not in occupied, 'candidate already assigned, retired or reserved')
+    return {'candidate_only':candidate,'revision_if_approved':'R01','allocated':False}
 
 def attest_source(resolver, pin):
     current = resolver.current(pin['commit'])
@@ -69,16 +122,15 @@ def preview(resolver, rows, lock, head, expected_git, expected_ledger,
     P.validate_delta(doc, geometries, lambda pin: attest_source(resolver, pin))
     R.need(len(doc['proposals']) == 1, 'one review proposal at a time')
     item = doc['proposals'][0]
-    # An exact future qualification needs a reviewed immutable proof and a
-    # source adapter policy update, not merely source syntax or matching volume.
-    R.need(not NATIVE_EQUIVALENCE, 'native evidence policy requires separate review')
+    proof = qualify_equivalence(resolver,item['source'])
     return {'schema': POLICY, 'scope': 'UNNUMBERED_SOURCE_PREVIEW_ONLY',
             'base_git_sha': expected_git, 'base_ledger_sha': expected_ledger,
             'base_ledger_bytes_sha256': lock['full_ledger_sha256'],
             'proposal_sha256': R.digest(doc), 'geometry_key': item['geometry_key'],
             'exact_source': item['source'], 'occupied_id_count': len(occupied),
-            'source_attested': True, 'native_equivalence_attested': False,
-            'status': 'HOLD_NATIVE_EQUIVALENCE_AND_ALLOCATION_POLICY',
+            'source_attested': True, 'native_equivalence_attested': proof is not None,
+            'native_equivalence_pin': proof,
+            'status': 'HOLD_ALLOCATION_POLICY' if proof else 'HOLD_NATIVE_EQUIVALENCE_AND_ALLOCATION_POLICY',
             'allocated': False, 'release': False, 'tree_updates': {}}
 
 def prepare(upstream, current, expected_git, expected_ledger, doc):
