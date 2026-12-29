@@ -1,0 +1,54 @@
+name: Part registry mixed-policy review
+on:
+  pull_request:
+    paths:
+      - 'cad/v22/dec26-permanent-part-registry/**'
+      - '.github/workflows/registry-mixed-review.yml'
+  push:
+    branches: [proposal/registry-unified-replay-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: cad/v22/dec26-permanent-part-registry
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: WaylonWalker/zmk-config-42block
+          ref: bf9752d5bef156a7949d22b23ef2f683c586fcc8
+          path: upstream
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            cad/v22/dec26-part-catalog-v1
+            cad/v22/dec26-catalog-calibration-successor
+            cad/v22/dec26-catalog-traceability
+            cad/v22/dec26-tmk9005-tracked-label-repro
+            cad/v22/dec26-tmk9005-r02-9006-r04-tagless
+            cad/v22/dec26-tmk9006-r03-measured6
+            cad/v22/dec26-tmk9006-r05-edge
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Fetch reviewed immutable objects
+        run: |
+          git fetch --no-tags origin aef23916dc9fa308c44e393f03434e2b4bf459c1
+          git -C upstream fetch --no-tags origin 9c658a1bc4ade9d714977b14f1501441811b3e01
+      - name: Source-only fixture checks
+        working-directory: cad/v22/dec26-permanent-part-registry
+        run: python -B -m unittest -v test_authority_writer test_current_catalog_proposal test_current_catalog_writer test_catalog_cutover_plan
+      - name: Actual immutable historical and mixed replay
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          registry=cad/v22/dec26-permanent-part-registry
+          python -B "$registry/catalog_review_gate.py" --upstream-repo "$root/upstream"
+          python -B "$registry/real_mixed_replay_fixture.py" --upstream-repo "$root/upstream" --current-repo "$root" --expected-git-head "$(git rev-parse HEAD)"
+          git diff --exit-code
