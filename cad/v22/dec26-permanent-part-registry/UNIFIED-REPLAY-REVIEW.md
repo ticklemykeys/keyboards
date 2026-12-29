@@ -19,3 +19,14 @@
 6. A reservation is not a manufactured artifact. Require exact integral permanent part/revision mark in the actual CAD, compact unobtrusive location, legibility in manufacturing orientation, native mark evidence and independent raw mesh/export/render check. All signed fit variants keep actual nominal +/- measured dimensions and each active part and fit profile rendered from exact geometry for each catalog build. Unknown or historical unmarked assets remain clearly pending; no released label or fit claim based on engineering evidence alone.
 
 No new canonical ID, event, allocation, current main modification, release or private material is included in this review.
+
+
+## Actual subsequent checks (isolated review checkout)
+
+The historical checkout was fetched at exact base bf9752d5bef156a7949d22b23ef2f683c586fcc8, with exact frozen source ref 9c658a1bc4ade9d714977b14f1501441811b3e01. Local read-only full schema/URL fixture passed on 155 historic rows and four fit groups. Existing authority command passed with 170 events, frozen head 6d48a865868da8cef0446af559f8513db5a980b059dab13ee0f21a8d0d939794, 155 rows and three reserved IDs (9061, 9062, 9090). Main c00e6937 remained unchanged.
+
+At af173c2cdbed28d9b3f64bc45b266032fe6ed678 the new `real_mixed_replay_fixture.py` actually passed against that historical object store: 170 historic + 3 hypothetical fixture events v1→v2→v1, 156 fixture catalog rows, exact native-equivalence receipt and source proof, unchanged historic bytes, fourteen refusal checks (missing/extra/mutated event, stale head or bytes, reordering, missing/changed catalog row, fake release, duplicate/reserved identity, revision reuse, unknown policy, wrong v1 source). All post-historic fixture records exist only in memory. The synthetic v2 ID is not an allocation or candidate for real use.
+
+`canonical_replay.py` now dispatches through the same replay function and exact immutable schema/policy checks. Both existing-ID and new-catalog proposal preparation call its disabled authority checkout loader. It intentionally rejects an enabled marker or nonempty committed current history; mixed history is a fixture-only prospective verifier, not an authorization to activate. The historical local allocator API remains covered by legacy fixture tests; its production CLI is disabled. No new live writer or ref transaction was added. Retire any obsolete local allocation API or explicitly isolate it as test-only before a later live policy is considered.
+
+The review-only CI job runs real Git-backed fixtures with contents:read and no deployment. Public renderer integration and actual native marking/physical verification remain separate work. Do not merge this stacked draft as authority activation; the marker remains disabled.
