@@ -42,6 +42,7 @@ def exchange_report(s,p):
  e['passed']=all(math.isfinite(v) for v in (a,b,missing,added,absolute,relative)) and max(missing,added)<1e-5 and absolute<1e-4 and relative<1e-9
  return parsed,e
 def export_delivered_mesh(s,p,mesh_path,report,report_path,*,tolerance,angular_tolerance):
+ assert not Path(mesh_path).exists(),f'{mesh_path}: refusing to overwrite prior STL; use a fresh proof output'
  report['delivered_STEP_material_equivalence']=dict(passed=False,delivered_STEP_sha256=sha(p),status='exchange check started')
  write(report_path,report)
  try:parsed,e=exchange_report(s,p)
