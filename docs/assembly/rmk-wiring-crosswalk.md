@@ -16,7 +16,7 @@ Source-pinned electrical crosswalk, not a production-certified harness. Firmware
 
 [Current firmware matrix and physical map](https://github.com/WaylonWalker/rmk-config-42block/blob/cc3cbf5afe8882e3327595b1a185615b19165164/keyboard.toml) and [original overlay](https://github.com/WaylonWalker/rmk-config-42block/blob/cc3cbf5afe8882e3327595b1a185615b19165164/source/42block.overlay) agree exactly. The [named build generator](https://github.com/WaylonWalker/rmk-config-42block/blob/cc3cbf5afe8882e3327595b1a185615b19165164/scripts/variant.py) confirms Shortblock and PortaJohn only change identity, not wiring. This is one controller/one electrical matrix across the body sections, not two independent wireless halves. Use the existing [42-key handwiring guide](https://github.com/WaylonWalker/zmk-config-42block/blob/bf9752d5bef156a7949d22b23ef2f683c586fcc8/HANDWIRING_GUIDE.md) for the full mirrored diagram and conventional Pro Micro labels. It has the identical GPIO mapping. Do not use the Ironhorse reversed transform for Shortblock.
 
-Typing-side position map (schematic; actual curved/thumbless gaps and rotations are in the CAD-derived firmware layout):
+Typing-side position map (schematic; actual curves, thumb gaps and rotations are in the CAD-derived firmware layout):
 
        R0  C0  C1  C2  C3  C4  C5 | C6  C7  C8  C9  C10 C11
        R1  C0  C1  C2  C3  C4  C5 | C6  C7  C8  C9  C10 C11
