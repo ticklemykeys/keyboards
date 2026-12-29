@@ -121,6 +121,8 @@ Firmware geometry source describes 19 mm ortholinear key pitch and three +11° t
 
 ## Power, battery, reset are separate
 
+See the [conceptual power/reset wiring sheet and checklist](power-reset-reference.md). It is a separate controller reference with conditional battery/switch and reset paths, not a clone pinout or pack specification.
+
 Do not use a guessed pack plug, lead color, RAW/VCC or controller pin name as a battery specification. The genuine [nice!nano getting-started guide](https://nicekeyboards.com/docs/nice-nano/getting-started/) prohibits sockets/post headers on battery pads B+/B−. Keep any supported dedicated polarized battery arrangement separate from matrix connectors. The actual clone, charging circuit, pack voltage/chemistry, plug identity and polarity must be established first. Never short or solder live cells or foil tabs. Battery connection is last, after independent electrical confirmation. Only a verified normally-open reset switch closes verified RST to GND; do not guess a momentary reset pad. With USB and battery removed, test the switch opens/releases and that the power switch isolated continuity matches ON/OFF. No PCB-specific battery/current rating claimed.
 
 Source-only guide. Revisions or newly measured pin mappings must update the firmware/CAD crosswalk rather than silently reusing old route geometry. No physical installation or firmware modification performed.
