@@ -41,6 +41,7 @@ def exchange_report(s,p):
  e['passed']=all(math.isfinite(v) for v in (a,b,missing,added,absolute,relative)) and max(missing,added)<1e-5 and absolute<1e-4 and relative<1e-9
  return parsed,e
 def export_delivered_mesh(s,p,mesh_path,report,report_path,*,tolerance,angular_tolerance):
+ assert not Path(mesh_path).exists(),f'{mesh_path}: refusing to overwrite prior STL; use a fresh proof output'
  report['delivered_STEP_material_equivalence']=dict(passed=False,delivered_STEP_sha256=sha(p),status='exchange check started')
  write(report_path,report)
  try:parsed,e=exchange_report(s,p)
@@ -132,7 +133,7 @@ def component(out,h):
  t0=tick();save_shape(s,d/f'{h}.step');lap('delivered STEP',t0)
  t0=tick()
  export_delivered_mesh(s,d/f'{h}.step',d/f'{h}.stl',report,q,tolerance=.025 if h=='center' else .035,angular_tolerance=.1 if h=='center' else .12)
- lap('native tessellation including center exchange gate',t0)
+ lap('native tessellation including delivered STEP exchange gate',t0)
  report.update(status='native generated raw pending independent audit',final_volume_mm3=s.Volume(),source_prepare_manifest_sha256=sha(p/'manifest.json'));write(q,report)
  t0=tick();result=subprocess.run([sys.executable,str(ROOT/'audit_raw_stl.py'),str(d/f'{h}.stl')],capture_output=True,text=True);(d/'raw-audit-run.log').write_text(result.stdout+result.stderr);print(result.stdout,flush=True);assert result.returncode==0,'raw mesh failed; preserve native diagnostic, do not repair';lap('raw audit',t0)
  report.update(status='native engineering proof exact raw topology pass',mesh_sha256=sha(d/f'{h}.stl'),step_sha256=sha(d/f'{h}.step'));write(q,report);print('COMPLETE',h,flush=True)
