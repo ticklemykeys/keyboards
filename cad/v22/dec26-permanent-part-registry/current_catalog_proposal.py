@@ -152,32 +152,8 @@ def preview(resolver, rows, lock, head, expected_git, expected_ledger,
             'allocated': False, 'release': False, 'tree_updates': {}}
 
 def prepare(upstream, current, expected_git, expected_ledger, doc):
-    """Read committed current authority and historical replay; no writes.
-    Use after the v1 and v2 proposal code is reviewed into the authority
-    checkout. An isolated proposal branch is not the authoritative main ref.
-    """
-    A.verify(upstream, current)
-    head = P.git(current, 'rev-parse', 'HEAD')
-    R.need(P.git(current, 'rev-parse', 'refs/remotes/origin/main') == head,
-           'checkout must equal independently refreshed origin/main')
-    R.need(not P.git(current, 'status', '--porcelain'), 'dirty authority checkout')
-    lock = R.parse(W.read_committed(current, P.REG+'reservations/current-head.json'))
-    W.verify_expected(head, lock, expected_git, expected_ledger)
-    resolver = D.Resolver(upstream, upstream, current, current)
-    stop = R.Source(upstream, upstream, P.OLD_STOP)
-    legacy = P.replay_bytes(resolver.seed, [
-        stop.immutable(P.REG+'reservations/'+name)[0] for name, _, _ in P.APPENDS])
-    def read_event(path):
-        R.need(path.startswith('current/') and '/' not in path[len('current/'):],
-               'unsafe current event path')
-        return W.read_committed(current, P.REG+'reservations/'+path)
-    rows = W.replay_current(lock, legacy, read_event)
-    current_dir = current/P.REG/'reservations/current'
-    observed = {'current/'+p.name for p in current_dir.iterdir()} if current_dir.exists() else set()
-    R.need(observed == {r['path'] for r in lock['ordered_appends']},
-           'unlisted current event file')
-    # Current policy is frozen at empty catalog delta; A.verify enforces this.
-    # Never silently load a newer/unsigned catalog or ignore live additions.
-    cat = R.parse(resolver.upstream.immutable(R.SUCCESSOR)[0])
-    return preview(resolver, rows, lock, head, expected_git, expected_ledger,
-                   cat['parts'], doc)
+    """Unnumbered preview through the same read-only disabled authority gate."""
+    from canonical_replay import load_disabled_checkout
+    loaded=load_disabled_checkout(upstream,current,expected_git,require_main=True)
+    return preview(loaded['resolver'],loaded['rows'],loaded['lock'],loaded['head'],
+                   expected_git,expected_ledger,loaded['catalog']['parts'],doc)
