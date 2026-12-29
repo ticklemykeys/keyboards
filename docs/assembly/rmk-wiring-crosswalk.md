@@ -11,6 +11,16 @@ Each source-derived SVG shows the top and mirrored underside, numbered/color-cod
 - [TMK SAM Rev 1 diagram](diagrams/tmk-sam-rev1.svg) (21 intended positions; verify actual keyboard)
 - [Machine-readable matrix reference](diagrams/matrix-reference.json) contains the exact source commit/blob for each matrix, occupied coordinates and wire sequence. Per-wire cells are derived from the corresponding row/column net; underneath view reverses columns only. No guessed PCB footprints, harness leads or battery pin labels.
 
+### Regenerate / verify the reference sheets
+
+The dependency-free [generator](diagrams/generate.mjs) reads the exact pinned firmware and original ZMK-overlay blobs from an existing local clone of `WaylonWalker/rmk-config-42block`. It does not fetch or modify that clone. With Node.js installed, verify all three SVGs and the JSON byte-for-byte from the keyboards repository root:
+
+```sh
+node docs/assembly/diagrams/generate.mjs --firmware-repo /path/to/rmk-config-42block --check
+```
+
+Omit `--check` to regenerate the four assets. If the clone lacks the pinned commit, fetch that commit explicitly in the firmware repo first. New firmware revisions must update the generator's exact source/blob pins and review the resulting electrical mapping and diagrams together; do not hand-edit generated SVG or JSON. The check verifies the source contract and deterministic artwork, not physical hardware.
+
 ## Before soldering
 
 1. Disconnect USB and battery; remove the controller from the harness if removable. Verify controller GPIO pad names against the actual PCB documentation, not bare-chip pin numbers or clone silkscreen alone.
