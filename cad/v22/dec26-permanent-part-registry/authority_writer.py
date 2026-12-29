@@ -65,31 +65,18 @@ def read_committed(repo,rel):
  b=p.read_bytes();need(R.blob(b)==P.git(repo,'rev-parse','HEAD:'+rel),'uncommitted authority data '+rel)
  return b
 def prepare(upstream,current,expected_git,expected_ledger,spec_pin,feature_ref,token):
- """Pure current authority/source check. No remote/network or filesystem writes."""
- A.verify(upstream,current)
- head=P.git(current,'rev-parse','HEAD')
- need(P.git(current,'rev-parse','refs/remotes/origin/main')==head,'current checkout must match independently refreshed origin/main')
- need(not P.git(current,'status','--porcelain'),'dirty current checkout')
- lock=R.parse(read_committed(current,REG+'reservations/current-head.json'))
+ """Read-only existing-ID proposal through the exact disabled authority gate."""
+ from canonical_replay import load_disabled_checkout
+ loaded=load_disabled_checkout(upstream,current,expected_git,require_main=True)
+ head,lock=loaded['head'],loaded['lock']
  verify_expected(head,lock,expected_git,expected_ledger)
  expected={'scope':TOKEN_SCOPE,'expected_git_head':expected_git,'expected_ledger_head':expected_ledger,'approved_spec_pin':spec_pin,
            'feature_ref':feature_ref,'max_events':1,'proposal_only':True,'release':False}
  need(token==expected,'exact review token scope mismatch')
- # Source pins attest a previously committed reviewed spec; feature source may
- # be in same or different immutable current commit, both descend migration.
- resolver=D.Resolver(upstream,upstream,current,current)
+ resolver=loaded['resolver']
  spec=R.parse(resolver.current(spec_pin['commit']).attest(spec_pin))
  resolver.current(feature_ref)
- legacy=P.replay_bytes(resolver.seed,[R.Source(upstream,upstream,P.OLD_STOP).immutable(REG+'reservations/'+name)[0] for name,_,_ in P.APPENDS])
- def read_event(path):
-  need(path.startswith('current/') and '/' not in path[len('current/'):],'unsafe current event path')
-  return read_committed(current,REG+'reservations/'+path)
- rows=replay_current(lock,legacy,read_event)
- expected_paths={r['path']for r in lock['ordered_appends']}
- current_dir=ROOT/'reservations/current'
- observed={f'current/{p.name}'for p in current_dir.iterdir()}if current_dir.exists()else set()
- need(observed==expected_paths,'unlisted current event file')
- return propose_one(resolver,rows,lock,head,expected_git,expected_ledger,spec,feature_ref)
+ return propose_one(resolver,loaded['rows'],lock,head,expected_git,expected_ledger,spec,feature_ref)
 def main():
  q=argparse.ArgumentParser(description=__doc__)
  q.add_argument('--upstream',type=Path,required=True);q.add_argument('--current',type=Path,required=True)
