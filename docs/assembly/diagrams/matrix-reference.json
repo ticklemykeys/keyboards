@@ -1,0 +1,646 @@
+{
+  "schema": "tmk-rmk-matrix-reference-v1",
+  "source_repository": "WaylonWalker/rmk-config-42block",
+  "source_commit": "cc3cbf5afe8882e3327595b1a185615b19165164",
+  "scope": "Source-derived position map, not physical wiring/fit/pad certification. Top view rear edge up, C0 typing left. Underside is mirror C only. All three collated RMK configurations use row2col=false; physical forward diode current column to row.",
+  "boards": [
+    {
+      "id": "42-key",
+      "source_path": "keyboard.toml",
+      "source_blob": "34f594efdbe2c89f9127a80057c42231f961e431",
+      "row2col": false,
+      "matrix_rows": 4,
+      "matrix_columns": 12,
+      "positions": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 4
+        },
+        {
+          "row": 0,
+          "col": 5
+        },
+        {
+          "row": 0,
+          "col": 6
+        },
+        {
+          "row": 0,
+          "col": 7
+        },
+        {
+          "row": 0,
+          "col": 8
+        },
+        {
+          "row": 0,
+          "col": 9
+        },
+        {
+          "row": 0,
+          "col": 10
+        },
+        {
+          "row": 0,
+          "col": 11
+        },
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 1,
+          "col": 4
+        },
+        {
+          "row": 1,
+          "col": 5
+        },
+        {
+          "row": 1,
+          "col": 6
+        },
+        {
+          "row": 1,
+          "col": 7
+        },
+        {
+          "row": 1,
+          "col": 8
+        },
+        {
+          "row": 1,
+          "col": 9
+        },
+        {
+          "row": 1,
+          "col": 10
+        },
+        {
+          "row": 1,
+          "col": 11
+        },
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 2,
+          "col": 1
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 3
+        },
+        {
+          "row": 2,
+          "col": 4
+        },
+        {
+          "row": 2,
+          "col": 5
+        },
+        {
+          "row": 2,
+          "col": 6
+        },
+        {
+          "row": 2,
+          "col": 7
+        },
+        {
+          "row": 2,
+          "col": 8
+        },
+        {
+          "row": 2,
+          "col": 9
+        },
+        {
+          "row": 2,
+          "col": 10
+        },
+        {
+          "row": 2,
+          "col": 11
+        },
+        {
+          "row": 3,
+          "col": 3
+        },
+        {
+          "row": 3,
+          "col": 4
+        },
+        {
+          "row": 3,
+          "col": 5
+        },
+        {
+          "row": 3,
+          "col": 6
+        },
+        {
+          "row": 3,
+          "col": 7
+        },
+        {
+          "row": 3,
+          "col": 8
+        }
+      ],
+      "row_gpios": [
+        "P0.10",
+        "P0.09",
+        "P1.04",
+        "P1.06"
+      ],
+      "column_gpios": [
+        "P1.11",
+        "P1.13",
+        "P1.15",
+        "P0.02",
+        "P0.29",
+        "P0.31",
+        "P0.17",
+        "P0.20",
+        "P0.22",
+        "P0.24",
+        "P1.00",
+        "P0.11"
+      ],
+      "wire_order": [
+        {
+          "step": 1,
+          "net": "R0",
+          "gpio": "P0.10",
+          "terminal": "diode_cathode",
+          "positions": 12
+        },
+        {
+          "step": 2,
+          "net": "R1",
+          "gpio": "P0.09",
+          "terminal": "diode_cathode",
+          "positions": 12
+        },
+        {
+          "step": 3,
+          "net": "R2",
+          "gpio": "P1.04",
+          "terminal": "diode_cathode",
+          "positions": 12
+        },
+        {
+          "step": 4,
+          "net": "R3",
+          "gpio": "P1.06",
+          "terminal": "diode_cathode",
+          "positions": 6
+        },
+        {
+          "step": 5,
+          "net": "C0",
+          "gpio": "P1.11",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 6,
+          "net": "C1",
+          "gpio": "P1.13",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 7,
+          "net": "C2",
+          "gpio": "P1.15",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 8,
+          "net": "C3",
+          "gpio": "P0.02",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 9,
+          "net": "C4",
+          "gpio": "P0.29",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 10,
+          "net": "C5",
+          "gpio": "P0.31",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 11,
+          "net": "C6",
+          "gpio": "P0.17",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 12,
+          "net": "C7",
+          "gpio": "P0.20",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 13,
+          "net": "C8",
+          "gpio": "P0.22",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 14,
+          "net": "C9",
+          "gpio": "P0.24",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 15,
+          "net": "C10",
+          "gpio": "P1.00",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 16,
+          "net": "C11",
+          "gpio": "P0.11",
+          "terminal": "switch",
+          "positions": 3
+        }
+      ],
+      "diagram": "42-key.svg",
+      "limitations": "Shortblock and PortaJohn use same one-controller matrix, not Ironhorse reversed transform."
+    },
+    {
+      "id": "wyatt-macro15",
+      "source_path": "variants/wyatt-macro15.toml",
+      "source_blob": "1724b1e7a12165d24de38c57259b54cbb620f1d5",
+      "row2col": false,
+      "matrix_rows": 3,
+      "matrix_columns": 5,
+      "positions": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 4
+        },
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 1,
+          "col": 4
+        },
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 2,
+          "col": 1
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 3
+        },
+        {
+          "row": 2,
+          "col": 4
+        }
+      ],
+      "row_gpios": [
+        "P1.06",
+        "P1.04",
+        "P0.11"
+      ],
+      "column_gpios": [
+        "P0.09",
+        "P0.10",
+        "P1.11",
+        "P1.13",
+        "P1.15"
+      ],
+      "wire_order": [
+        {
+          "step": 1,
+          "net": "R0",
+          "gpio": "P1.06",
+          "terminal": "diode_cathode",
+          "positions": 5
+        },
+        {
+          "step": 2,
+          "net": "R1",
+          "gpio": "P1.04",
+          "terminal": "diode_cathode",
+          "positions": 5
+        },
+        {
+          "step": 3,
+          "net": "R2",
+          "gpio": "P0.11",
+          "terminal": "diode_cathode",
+          "positions": 5
+        },
+        {
+          "step": 4,
+          "net": "C0",
+          "gpio": "P0.09",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 5,
+          "net": "C1",
+          "gpio": "P0.10",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 6,
+          "net": "C2",
+          "gpio": "P1.11",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 7,
+          "net": "C3",
+          "gpio": "P1.13",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 8,
+          "net": "C4",
+          "gpio": "P1.15",
+          "terminal": "switch",
+          "positions": 3
+        }
+      ],
+      "diagram": "wyatt-macro15.svg",
+      "limitations": "Historical Macro15 calibration shield used different GPIOs; do not apply its endpoints to Wyatt."
+    },
+    {
+      "id": "tmk-sam-rev1",
+      "source_path": "variants/tmk-sam.toml",
+      "source_blob": "a8385ea43fb5dac65e7f3279e29b8b213eae9d34",
+      "row2col": false,
+      "matrix_rows": 4,
+      "matrix_columns": 6,
+      "positions": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 4
+        },
+        {
+          "row": 0,
+          "col": 5
+        },
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 1,
+          "col": 4
+        },
+        {
+          "row": 1,
+          "col": 5
+        },
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 2,
+          "col": 1
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 3
+        },
+        {
+          "row": 2,
+          "col": 4
+        },
+        {
+          "row": 2,
+          "col": 5
+        },
+        {
+          "row": 3,
+          "col": 3
+        },
+        {
+          "row": 3,
+          "col": 4
+        },
+        {
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "row_gpios": [
+        "P0.10",
+        "P0.09",
+        "P1.04",
+        "P1.06"
+      ],
+      "column_gpios": [
+        "P1.11",
+        "P1.13",
+        "P1.15",
+        "P0.02",
+        "P0.29",
+        "P0.31"
+      ],
+      "wire_order": [
+        {
+          "step": 1,
+          "net": "R0",
+          "gpio": "P0.10",
+          "terminal": "diode_cathode",
+          "positions": 6
+        },
+        {
+          "step": 2,
+          "net": "R1",
+          "gpio": "P0.09",
+          "terminal": "diode_cathode",
+          "positions": 6
+        },
+        {
+          "step": 3,
+          "net": "R2",
+          "gpio": "P1.04",
+          "terminal": "diode_cathode",
+          "positions": 6
+        },
+        {
+          "step": 4,
+          "net": "R3",
+          "gpio": "P1.06",
+          "terminal": "diode_cathode",
+          "positions": 3
+        },
+        {
+          "step": 5,
+          "net": "C0",
+          "gpio": "P1.11",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 6,
+          "net": "C1",
+          "gpio": "P1.13",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 7,
+          "net": "C2",
+          "gpio": "P1.15",
+          "terminal": "switch",
+          "positions": 3
+        },
+        {
+          "step": 8,
+          "net": "C3",
+          "gpio": "P0.02",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 9,
+          "net": "C4",
+          "gpio": "P0.29",
+          "terminal": "switch",
+          "positions": 4
+        },
+        {
+          "step": 10,
+          "net": "C5",
+          "gpio": "P0.31",
+          "terminal": "switch",
+          "positions": 4
+        }
+      ],
+      "diagram": "tmk-sam-rev1.svg",
+      "limitations": "21 intended positions; physical population unverified; not interchangeable with 18-key design."
+    }
+  ]
+}
