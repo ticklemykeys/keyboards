@@ -19,7 +19,7 @@ SOURCES=[
  ROOT/'cad/v22/dec26-joined-family-full-source-ci/joined_full_ci.py',
  ROOT/'cad/v22/dec26-compact-full-source-ci/compact_full_ci.py',
 ]
-NAMES={'load','exchange_report','export_delivered_mesh','sha','write','vol','log'}
+NAMES={'load','exchange_report','require_fresh_pair','export_delivered_mesh','sha','write','vol','log'}
 
 def valid(s,n=1):
  return s.isValid() and len(s.Solids())==n and all(x.isValid() for x in s.Solids())
@@ -59,10 +59,17 @@ class StepExchange(unittest.TestCase):
     with self.assertRaisesRegex(AssertionError,'refusing to overwrite prior STL'):
      ns['export_delivered_mesh'](box,p,mesh,report,report_path,tolerance=.035,angular_tolerance=.12)
     self.assertEqual(mesh.read_bytes(),previous)
+    previous_step=p.read_bytes()
+    with self.assertRaisesRegex(AssertionError,'refusing to overwrite prior STEP/STL'):
+     ns['require_fresh_pair'](p,mesh)
+    self.assertEqual(p.read_bytes(),previous_step);self.assertEqual(mesh.read_bytes(),previous)
     # Verify both sides and center call the same exact-delivery function.
     component=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='component')
     calls=[n for n in ast.walk(component) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='export_delivered_mesh']
     self.assertEqual(len(calls),1)
+    fresh=next(n for n in ast.walk(component) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='require_fresh_pair')
+    delivery=next(n for n in ast.walk(component) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='save_shape' and n.lineno>fresh.lineno)
+    self.assertLess(fresh.lineno,delivery.lineno);self.assertLessEqual(delivery.lineno,calls[0].lineno)
     self.assertFalse(any(isinstance(n,ast.Attribute) and n.attr=='exportStl' for n in ast.walk(component)))
     # Equal volume does not mean same material: translation must fail signed gate.
     displaced=box.translate((1,0,0));cq.exporters.export(displaced,str(p))
