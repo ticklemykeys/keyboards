@@ -27,7 +27,34 @@ def read(path):return json.loads(Path(path).read_text())
 def save_shape(s,p):
  assert valid(s),p;cq.exporters.export(s,str(p));return p
 def load(p):
- s=cq.importers.importStep(str(p)).solids().val();assert valid(s),p;return s
+ imported=cq.importers.importStep(str(p))
+ solids=imported.solids().vals()
+ assert len(solids)==1,f'{p}: expected exactly one STEP solid; found {len(solids)}'
+ s=solids[0];assert valid(s),p;return s
+def exchange_report(s,p):
+ """Compare the actual delivered STEP to the source solid, never a repaired mesh."""
+ assert valid(s),p
+ parsed=load(p)
+ a,b=s.Volume(),parsed.Volume()
+ missing=vol(cut(s,parsed));added=vol(cut(parsed,s))
+ absolute=abs(a-b);relative=absolute/max(abs(a),1.)
+ e=dict(native_source_valid=True,parsed_delivered_STEP_valid=True,parsed_STEP_solid_count=1,native_source_volume_mm3=a,parsed_STEP_volume_mm3=b,whole_exact_missing_mm3=missing,whole_exact_added_mm3=added,absolute_volume_difference_mm3=absolute,relative_volume_difference=relative,delivered_STEP_sha256=sha(p))
+ e['passed']=all(math.isfinite(v) for v in (a,b,missing,added,absolute,relative)) and max(missing,added)<1e-5 and absolute<1e-4 and relative<1e-9
+ return parsed,e
+def require_fresh_pair(p,mesh_path):
+ assert not Path(p).exists() and not Path(mesh_path).exists(),'refusing to overwrite prior STEP/STL; use a fresh proof output'
+def export_delivered_mesh(s,p,mesh_path,report,report_path,*,tolerance,angular_tolerance):
+ assert not Path(mesh_path).exists(),f'{mesh_path}: refusing to overwrite prior STL; use a fresh proof output'
+ report['delivered_STEP_material_equivalence']=dict(passed=False,delivered_STEP_sha256=sha(p),status='exchange check started')
+ write(report_path,report)
+ try:parsed,e=exchange_report(s,p)
+ except Exception as exc:
+  report['delivered_STEP_material_equivalence']['error']=str(exc);write(report_path,report);raise
+ report['delivered_STEP_material_equivalence']=e;write(report_path,report);log(e)
+ assert e['passed'],'source native STEP changed material'
+ report['raw_mesh_source']=dict(delivered_STEP_sha256=e['delivered_STEP_sha256'],linear_tolerance_mm=tolerance,angular_tolerance_rad=angular_tolerance,relative=False)
+ write(report_path,report)
+ parsed.exportStl(str(mesh_path),tolerance,angular_tolerance,relative=False)
 def rt(s,p):return load(save_shape(s,p))
 def vol(s):return s.Volume() if s.Solids() else 0.
 def overlap(a,b):
@@ -113,7 +140,8 @@ def component(out,h):
     u=u if hand=='right' else u.mirror('YZ');v=overlap(s,u)
     if v<=1e-7:record(dict(stage='center '+n,hand=hand,status='exact no overlap',volume_mm3=v));continue
     bv=s.Volume();s=cut(s,u);assert valid(s);record(dict(stage='center '+n,hand=hand,removed_mm3=bv-s.Volume(),valid=True,solids=1))
- save_shape(s,d/f'{h}.step');s.exportStl(str(d/f'{h}.stl'),.025 if h=='center' else .035,.1 if h=='center' else .12,relative=False)
+ require_fresh_pair(d/f'{h}.step',d/f'{h}.stl')
+ save_shape(s,d/f'{h}.step');export_delivered_mesh(s,d/f'{h}.step',d/f'{h}.stl',report,q,tolerance=.025 if h=='center' else .035,angular_tolerance=.1 if h=='center' else .12)
  report.update(status='native generated raw pending independent audit',final_volume_mm3=s.Volume(),source_prepare_manifest_sha256=sha(p/'manifest.json'));write(q,report)
  result=subprocess.run([sys.executable,str(ROOT/'audit_raw_stl.py'),str(d/f'{h}.stl')],capture_output=True,text=True);(d/'raw-audit-run.log').write_text(result.stdout+result.stderr);print(result.stdout,flush=True);assert result.returncode==0,'raw mesh failed; preserve native diagnostic, do not repair'
  report.update(status='native engineering proof exact raw topology pass',mesh_sha256=sha(d/f'{h}.stl'),step_sha256=sha(d/f'{h}.step'));write(q,report);print('COMPLETE',h,flush=True)
