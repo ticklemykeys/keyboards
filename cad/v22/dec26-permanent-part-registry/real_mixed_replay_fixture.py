@@ -14,6 +14,7 @@ import registry_dual as D
 import authority_writer as W
 import current_catalog_proposal as C
 import current_catalog_writer as N
+from render_catalog_preview import view_data,render
 
 FEATURE_PATH='cad/v22/dec26-compact-full-source-ci/case_outer.py'
 FIXTURE_EXISTING='TMK-1031'
@@ -59,6 +60,21 @@ def qualify(loaded):
     next_rev=state['next_revision'][FIXTURE_EXISTING]
     state,cat=append(v1_data(next_rev,3))
     R.need(state['current_reservations'][FIXTURE_EXISTING]==R.idkey(FIXTURE_EXISTING,next_rev),'v1 after v2 failed')
+    # The actual catalog consumer must render correct links and cannot claim release.
+    historic_view=view_data(loaded['catalog'],loaded['state'],heritage,scope='isolated_review')
+    preview=view_data(cat,state,heritage,scope='fixture_only')
+    html=render(preview)
+    fixture_row=next(r for r in preview['parts'] if r['part_number']==FIXTURE_NEW)
+    R.need(len(historic_view['parts'])==155 and len(preview['parts'])==156
+           and len(preview['fit_groups'])==4
+           and fixture_row['source_url'].startswith('https://github.com/'+P.CURRENT+'/blob/')
+           and all(r['source_url'].startswith('https://github.com/'+P.UPSTREAM+'/')
+                   for r in historic_view['parts'])
+           and fixture_row['label_status']=='required_unimplemented'
+           and fixture_row['release'] is False
+           and len([r for r in preview['parts'] if r['release']])==0
+           and fixture_row['source_url'] in html
+           and 'FIXTURE ONLY' in html,'catalog preview source/fit/release mismatch')
     rejected=[]
     def refusal(name,check):
         try: check()
@@ -99,7 +115,7 @@ def qualify(loaded):
            'fixture modified frozen input')
     return {'history_events':len(legacy),'fixture_events':len(rows),
             'fixture_catalog_rows':len(cat['parts']),'mixed_policy_order':['v1','v2','v1'],
-            'actual_native_equivalence_receipt':'PASS','refused':rejected,'history_unchanged':True,
+            'actual_native_equivalence_receipt':'PASS','catalog_preview':'PASS','refused':rejected,'history_unchanged':True,
             'canonical_allocations':0,'release':False}
 
 def main():
