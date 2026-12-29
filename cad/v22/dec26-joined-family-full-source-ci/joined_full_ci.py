@@ -26,7 +26,31 @@ def read(path):return json.loads(Path(path).read_text())
 def save_shape(s,p):
  assert valid(s),p;cq.exporters.export(s,str(p));return p
 def load(p):
- s=cq.importers.importStep(str(p)).solids().val();assert valid(s),p;return s
+ imported=cq.importers.importStep(str(p))
+ solids=imported.solids().vals()
+ assert len(solids)==1,f'{p}: expected exactly one STEP solid; found {len(solids)}'
+ s=solids[0];assert valid(s),p;return s
+def exchange_report(s,p):
+ """Compare the actual delivered STEP to the source solid, never a repaired mesh."""
+ assert valid(s),p
+ parsed=load(p)
+ a,b=s.Volume(),parsed.Volume()
+ missing=vol(cut(s,parsed));added=vol(cut(parsed,s))
+ absolute=abs(a-b);relative=absolute/max(abs(a),1.)
+ e=dict(native_source_valid=True,parsed_delivered_STEP_valid=True,parsed_STEP_solid_count=1,native_source_volume_mm3=a,parsed_STEP_volume_mm3=b,whole_exact_missing_mm3=missing,whole_exact_added_mm3=added,absolute_volume_difference_mm3=absolute,relative_volume_difference=relative,delivered_STEP_sha256=sha(p))
+ e['passed']=all(math.isfinite(v) for v in (a,b,missing,added,absolute,relative)) and max(missing,added)<1e-5 and absolute<1e-4 and relative<1e-9
+ return parsed,e
+def export_delivered_mesh(s,p,mesh_path,report,report_path,*,tolerance,angular_tolerance):
+ report['delivered_STEP_material_equivalence']=dict(passed=False,delivered_STEP_sha256=sha(p),status='exchange check started')
+ write(report_path,report)
+ try:parsed,e=exchange_report(s,p)
+ except Exception as exc:
+  report['delivered_STEP_material_equivalence']['error']=str(exc);write(report_path,report);raise
+ report['delivered_STEP_material_equivalence']=e;write(report_path,report);log(e)
+ assert e['passed'],'source native STEP changed material'
+ report['raw_mesh_source']=dict(delivered_STEP_sha256=e['delivered_STEP_sha256'],linear_tolerance_mm=tolerance,angular_tolerance_rad=angular_tolerance,relative=False)
+ write(report_path,report)
+ parsed.exportStl(str(mesh_path),tolerance,angular_tolerance,relative=False)
 def rt(s,p):return load(save_shape(s,p))
 def vol(s):return s.Volume() if s.Solids() else 0.
 def overlap(a,b):
@@ -107,19 +131,7 @@ def component(out,h):
     bv=s.Volume();s=cut(s,u);assert valid(s);record(dict(stage='center '+n,hand=hand,removed_mm3=bv-s.Volume(),valid=True,solids=1))
  t0=tick();save_shape(s,d/f'{h}.step');lap('delivered STEP',t0)
  t0=tick()
- if h=='center':
-  # Published STL is a direct native tessellation of the actual delivered STEP,
-  # not of a separately modified mesh. Require exact signed material equality
-  # to the valid source-born solid and strict independently integrated volume.
-  # This avoids the in-memory top seam singular triangle seen on narrow322
-  # without changing geometric tolerances, shape features or the raw gate.
-  parsed=load(d/f'{h}.step');assert valid(s) and valid(parsed)
-  a,b=s.Volume(),parsed.Volume();missing=cut(s,parsed).Volume();added=cut(parsed,s).Volume();absolute=abs(a-b);relative=absolute/max(abs(a),1.)
-  e=dict(native_source_valid=True,parsed_delivered_STEP_valid=True,native_source_volume_mm3=a,parsed_STEP_volume_mm3=b,whole_exact_missing_mm3=missing,whole_exact_added_mm3=added,absolute_volume_difference_mm3=absolute,relative_volume_difference=relative,delivered_STEP_sha256=sha(d/f'{h}.step'))
-  report['delivered_STEP_material_equivalence']=e;write(q,report);log(e)
-  assert max(missing,added)<1e-5 and absolute<1e-4 and relative<1e-9,'source native STEP changed material'
-  parsed.exportStl(str(d/f'{h}.stl'),.025,.1,relative=False)
- else:s.exportStl(str(d/f'{h}.stl'),.035,.12,relative=False)
+ export_delivered_mesh(s,d/f'{h}.step',d/f'{h}.stl',report,q,tolerance=.025 if h=='center' else .035,angular_tolerance=.1 if h=='center' else .12)
  lap('native tessellation including center exchange gate',t0)
  report.update(status='native generated raw pending independent audit',final_volume_mm3=s.Volume(),source_prepare_manifest_sha256=sha(p/'manifest.json'));write(q,report)
  t0=tick();result=subprocess.run([sys.executable,str(ROOT/'audit_raw_stl.py'),str(d/f'{h}.stl')],capture_output=True,text=True);(d/'raw-audit-run.log').write_text(result.stdout+result.stderr);print(result.stdout,flush=True);assert result.returncode==0,'raw mesh failed; preserve native diagnostic, do not repair';lap('raw audit',t0)
