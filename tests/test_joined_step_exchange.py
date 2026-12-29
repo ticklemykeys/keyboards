@@ -54,6 +54,11 @@ class StepExchange(unittest.TestCase):
     self.assertEqual(e['delivered_STEP_sha256'],hashlib.sha256(p.read_bytes()).hexdigest())
     self.assertTrue(mesh.is_file());self.assertGreater(mesh.stat().st_size,84)
     self.assertEqual(report['raw_mesh_source']['linear_tolerance_mm'],.035)
+    # A rerun must never replace a previous proof file with stale evidence.
+    previous=mesh.read_bytes()
+    with self.assertRaisesRegex(AssertionError,'refusing to overwrite prior STL'):
+     ns['export_delivered_mesh'](box,p,mesh,report,report_path,tolerance=.035,angular_tolerance=.12)
+    self.assertEqual(mesh.read_bytes(),previous)
     # Verify both sides and center call the same exact-delivery function.
     component=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='component')
     calls=[n for n in ast.walk(component) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='export_delivered_mesh']
