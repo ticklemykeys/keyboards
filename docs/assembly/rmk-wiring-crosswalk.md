@@ -2,6 +2,15 @@
 
 Source-pinned electrical crosswalk, not a production-certified harness. Firmware main commit `cc3cbf5afe8882e3327595b1a185615b19165164`; CAD main `2b5417b44b8065dd610d82d55d6beb96600059aa`. Physical continuity of each actual keyboard, clone PCB header identity, battery/charging circuit and final mechanical wire routing remain to be checked. Do not use this guide to rewire a working board unnecessarily.
 
+## Visual one-wire reference sheets
+
+Each source-derived SVG shows the top and mirrored underside, numbered/color-coded rows and columns, individual wire order, GPIO names and diode orientation. These are printable electrical schematics, not scale case or harness drawings.
+
+- [Shortblock / PortaJohn 42-key diagram](diagrams/42-key.svg)
+- [Wyatt Macro15 diagram](diagrams/wyatt-macro15.svg) (use this electrical reference instead of the old calibration shield wiring)
+- [TMK SAM Rev 1 diagram](diagrams/tmk-sam-rev1.svg) (21 intended positions; verify actual keyboard)
+- [Machine-readable matrix reference](diagrams/matrix-reference.json) contains the exact source commit/blob for each matrix, occupied coordinates and wire sequence. Per-wire cells are derived from the corresponding row/column net; underneath view reverses columns only. No guessed PCB footprints, harness leads or battery pin labels.
+
 ## Before soldering
 
 1. Disconnect USB and battery; remove the controller from the harness if removable. Verify controller GPIO pad names against the actual PCB documentation, not bare-chip pin numbers or clone silkscreen alone.
