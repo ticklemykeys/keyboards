@@ -42,3 +42,30 @@ A 144 mm long triangular 1.8 × 0.8 mm track holds roughly 0.10 cm³ of filament
 - Suggested initial comparative goal: at least 80% of matched monolithic-coupon stiffness and first-crack force, no protruding or warped joint that interferes with seating, and repeatable assembly. This is a provisional engineering target, not a design allowable, certification, published rating or promise. Use actual test data to set full-board requirements.
 
 The first bounded experiment should be A/B plus monolithic control, with C held until its printable lip/clearance is demonstrated. The mechanical team owns final coupon CAD, part IDs/revisions, mesh checks and complete assembled geometry. Source research does not authorize a new part or manufacturing release.
+
+## Addendum — screening the actual 60 × 30 × 2 mm coupon set
+
+The subsequent native S/V/K/W fit study uses the same 60 × 30 × 2 mm envelope, seam along Y and nominal 0.20 mm total gap. S is straight; V has the interior 1.6 × 0.8 mm continuous groove (historic dimensions approximate); K contains two rounded spline keys centered at y = ±7.5 mm, protruding approximately 7 mm in X; W retains K and adds three shallow interior cross-seam semicircular troughs of radius 0.8 mm and length 6.4 mm, centered near x = 0 (y = 0), and x = 7.1 (y = ±7.5). The outermost W trough end is around x = 10.3 mm. Retained native evidence reports eight individual valid raw single-solids and zero assembled overlap; that is static fit evidence, not weld strength. No physical coupons, fixture or structural simulation results are reported here.
+
+These existing coupons can screen comparative bending without printing another long strip. The earlier 80 × 25 mm strip is an optional historical proposal, not a requirement. Prefer an exploratory four-point fixture over a center nose directly on the weld. [Instron's D6272 guidance](https://www.instron.com/en/testing-solutions/astm-standards/astm-d6272/) explains the equal loading lines and flexural displacement measurement. Our broad, short geometry and proposed span ratio differ from standard specimens; the comparison is **not ASTM D6272 compliance** and cannot yield a material or product strength rating.
+
+| Fixture element | Proposed X coordinate from coupon center |
+| --- | --- |
+| Two lower support lines | −18 mm, +18 mm (36 mm span) |
+| Two upper loading lines | −12.5 mm, +12.5 mm (25 mm inner span) |
+| Direct specimen displacement measurement | 0 mm, relative to the supports |
+
+Use equal, smooth, rounded, rigid transverse contact lines spanning the coupon's width, no edge clamps, and a centered load-sharing bridge with contained weights or calibrated force measurement. Record actual fixture dimensions; check bridge equilibration, tare, direct displacement and sample contact footprints before loading. The support lines are deliberately not at ±20 mm: exact engraved label tools reach inward to x = 19.878 mm (VR1), x = −19.7823 mm (WL1) and x = 19.4870 mm (WR1). Supports at ±18 mm give nominal minimum 1.487 mm clearance to the nearest mark; loading lines at ±12.5 mm give 2.2 mm clearance to the W trough end. Verify actual roller/nose contact and position tolerance stay clear, including on flipped specimens; otherwise stop and reserve these coupons for fit until a dedicated specimen has external labels. A broad plate-width specimen, short shear span and mark placement limit interpretation to comparative screening. The symmetric total applied force F produces an ideal constant bending moment between the loading lines of F(18−12.5)/2 = 2.75F N·mm (F in N), ignoring fixture imperfections and self-weight; this is a fixture description, not joint stress.
+
+Use independent specimens of equal thickness with comparable printed orientation, bead process, cure and labels outside contact. One-piece M control must be same envelope, material, slicer profile, print/raster orientation and grip-label geometry (or all future specimens use matching labels outside the test region). Compare the following, recording deviations instead of silently changing recipes:
+
+| Group | Joining condition | Comparison |
+| --- | --- | --- |
+| M | Monolithic reference | Same-envelope stiffness and first damage baseline |
+| S | Straight seam, documented adhesive | S vs K: rounded interlock geometry using the same adhesive/process |
+| V | Continuous groove, actual historical glue + pen process | V vs W: complete incumbent/new joining processes (not single-factor) |
+| K | Rounded keys, same documented adhesive and assembly process as S | K vs W: effect of adding trough geometry and weld ties together |
+| W | Same K, same documented adhesive/process, same-spool pen ties in troughs | Compare complete low-profile hybrid joint |
+| Dry K | No adhesive or weld | Registration/fit/rattle diagnostic only; no implied out-of-plane retention |
+
+Inspect flatness, gap, offset and groove fill before testing; load monotonically in small recorded increments in the same fixture and report direct center displacement, first visible gap or crack, failure mode, load at chosen stop, unloaded residual set and fixture observations. Use separately prepared specimens for each face-up/face-down condition (a previously damaged specimen cannot serve as the opposite-face result). Initial trials may establish the fixture and process; n≥3 independent per group/face is an exploratory screen, n≥5 before making repeatability judgments. Compare seam-relative to print raster in a separate paired orientation set if needed. No absolute force or PETG/adhesive allowable is assumed, and no assembled keyboard is subjected to this destructive comparison. The physical test remains future work; the actual geometry stays a fit study until print and assembly evidence is available.
