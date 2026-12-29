@@ -1,0 +1,87 @@
+{
+  "schema": "tmk.experiment.compression-stop-record.v1",
+  "experiment_code": "CS1",
+  "trial_id": null,
+  "date": null,
+  "source": {
+    "commit": null,
+    "path": null,
+    "sha256": null,
+    "manifest_sha256": null,
+    "plate_stl_sha256": null,
+    "body_stl_sha256": null
+  },
+  "specimen": {
+    "variant": "CONTROL",
+    "nominal_stop_gap_mm": null,
+    "plate_mark": null,
+    "body_mark": null,
+    "paired_marks_match": null
+  },
+  "print": {
+    "printer": "Bambu Lab A1",
+    "material": "PETG",
+    "material_brand_color": null,
+    "nozzle_mm": 0.4,
+    "layer_height_mm": null,
+    "wall_count": null,
+    "slicer_profile": null,
+    "plate_label_orientation": "bed_facing_underside",
+    "body_label_orientation": "upward_top",
+    "plate_mark_readable": null,
+    "body_mark_readable": null,
+    "roof_sag_observed": null,
+    "screw_seat_print_ok": null
+  },
+  "hardware": {
+    "nominal_screw": "M4x8",
+    "actual_under_head_length_mm": null,
+    "insert_type": null,
+    "insert_seating_depth_mm": null,
+    "insert_tool_fit_with_plate_removed": null,
+    "screw_bottoming_observed": null
+  },
+  "measurement": {
+    "caliper_zero_mm": null,
+    "instrument": null,
+    "initial_seam_mm": {
+      "front": null,
+      "back": null,
+      "left": null,
+      "right": null
+    },
+    "fully_seated_seam_mm": {
+      "front": null,
+      "back": null,
+      "left": null,
+      "right": null
+    },
+    "tightening_steps": [
+      {
+        "step_description": null,
+        "torque_nm": null,
+        "seam_mm": {
+          "front": null,
+          "back": null,
+          "left": null,
+          "right": null
+        },
+        "stop_contact_observed": null,
+        "plate_lift_observed": null,
+        "damage_observed": null,
+        "notes": null
+      }
+    ],
+    "stopped_reason": null
+  },
+  "photos": {
+    "plate_mark": null,
+    "body_mark": null,
+    "seated_seam": null,
+    "damage_or_deformation": null
+  },
+  "result": "PENDING",
+  "notes": null,
+  "canonical_allocation": false,
+  "production_release": false
+}
