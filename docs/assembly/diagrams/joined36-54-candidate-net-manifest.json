@@ -1,0 +1,4070 @@
+{
+  "schema": "tmk-candidate-harness-v1",
+  "status": "PROPOSAL_ONLY_NO_GPIO_NO_CONNECTOR_NO_PHYSICAL_SECTION_OWNERSHIP",
+  "source": {
+    "repo": "ticklemykeys/keyboards",
+    "commit": "de4b448d85098906a2c27c49f44d09f434846ec9",
+    "family": {
+      "path": "cad/v22/dec26-joined-family-full-source-ci/family.py",
+      "blob": "4e4e2783da942fafb6c828feaeef2f41244c21c0"
+    },
+    "layout": {
+      "path": "cad/v22/dec26-joined-family-full-source-ci/layout_exact.py",
+      "blob": "2c06c6daef03d4635fbb85d3e6b5a3937b15d140"
+    },
+    "seam": {
+      "path": "cad/v22/dec26-joined-family-full-source-ci/seam_native.py",
+      "blob": "008d50df1d1639666997015a70c99ce9c7b8f00a"
+    },
+    "compact": {
+      "path": "cad/v22/dec26-compact-full-source-ci/compact_full_ci.py",
+      "blob": "1ed15156aa27e6b4969baa851b60b1badc8fef2a"
+    },
+    "route": {
+      "path": "cad/v22/dec26-compact-full-source-ci/compact_route_native.py",
+      "blob": "28b06b82518105775967d89450e64b700f8b7b0b"
+    }
+  },
+  "coordinate_notes": "Right centers reproduced from exact source formulas, millimetres, source row increases rearward; mirror X and yaw for left. Center projection to sampled seam is only a planform hint. Switch/diode/terminal ownership, wires, connectors and controller are unresolved. No actual CAD fit or hardware test. Coordinates rounded at export.",
+  "options": {
+    "shared": "single controller, common row per rear-to-front physical row plus common thumb row, independent local columns per hand; candidate thumb1/2/3 -> local source column 2/1/0; proposed, not electrical fact.",
+    "separateRows": "single controller independent row and column sets per hand; same local switch-cell allocation; more GPIO, no shared row branching.",
+    "independentControllers": "same per-hand matrix; independent controller each, zero inter-hand matrix nets; power/data transport remains separate unresolved architecture."
+  },
+  "variants": [
+    {
+      "id": "wide36",
+      "sourceRows": 3,
+      "sourceColumns": 5,
+      "rightShiftMm": 9.5,
+      "positions": [
+        {
+          "id": "right.r2c2",
+          "sourceId": "r2c2",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            112.100055389,
+            57.03708122
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r2c3",
+          "sourceId": "r2c3",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            131.414085255,
+            55.04503444
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r2c1",
+          "sourceId": "r2c1",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            94.040367084,
+            47.094865255
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r2c0",
+          "sourceId": "r2c0",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            75.144451072,
+            45.108824453
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r2c4",
+          "sourceId": "r2c4",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            151.773399752,
+            43.107768707
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r1c2",
+          "sourceId": "r1c2",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            114.086096192,
+            38.141165208
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r1c3",
+          "sourceId": "r1c3",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            133.400126057,
+            36.149118428
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r1c1",
+          "sourceId": "r1c1",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            96.026407886,
+            28.198949243
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r1c0",
+          "sourceId": "r1c0",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            77.130491874,
+            26.212908441
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r1c4",
+          "sourceId": "r1c4",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            153.759440554,
+            24.211852695
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r0c2",
+          "sourceId": "r0c2",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            116.072136994,
+            19.245249196
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r0c3",
+          "sourceId": "r0c3",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            135.386166859,
+            17.253202416
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r0c1",
+          "sourceId": "r0c1",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            98.012448688,
+            9.303033231
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r0c0",
+          "sourceId": "r0c0",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            79.116532676,
+            7.316992429
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r0c4",
+          "sourceId": "r0c4",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            155.745481356,
+            5.315936683
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.thumb1",
+          "sourceId": "thumb1",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            106.414067883,
+            -10.415830748
+          ],
+          "yawDeg": -2,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.thumb2",
+          "sourceId": "thumb2",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            86.075182955,
+            -11.056281267
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.thumb3",
+          "sourceId": "thumb3",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            66.04759431,
+            -14.658518083
+          ],
+          "yawDeg": 14,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "left.r2c2",
+          "sourceId": "r2c2",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            -112.100055389,
+            57.03708122
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r2c3",
+          "sourceId": "r2c3",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            -131.414085255,
+            55.04503444
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r2c1",
+          "sourceId": "r2c1",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            -94.040367084,
+            47.094865255
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r2c0",
+          "sourceId": "r2c0",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            -75.144451072,
+            45.108824453
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r2c4",
+          "sourceId": "r2c4",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            -151.773399752,
+            43.107768707
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r1c2",
+          "sourceId": "r1c2",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            -114.086096192,
+            38.141165208
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r1c3",
+          "sourceId": "r1c3",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            -133.400126057,
+            36.149118428
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r1c1",
+          "sourceId": "r1c1",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            -96.026407886,
+            28.198949243
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r1c0",
+          "sourceId": "r1c0",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            -77.130491874,
+            26.212908441
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r1c4",
+          "sourceId": "r1c4",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            -153.759440554,
+            24.211852695
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r0c2",
+          "sourceId": "r0c2",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            -116.072136994,
+            19.245249196
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r0c3",
+          "sourceId": "r0c3",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            -135.386166859,
+            17.253202416
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r0c1",
+          "sourceId": "r0c1",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            -98.012448688,
+            9.303033231
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r0c0",
+          "sourceId": "r0c0",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            -79.116532676,
+            7.316992429
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r0c4",
+          "sourceId": "r0c4",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            -155.745481356,
+            5.315936683
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.thumb1",
+          "sourceId": "thumb1",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -106.414067883,
+            -10.415830748
+          ],
+          "yawDeg": 2,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.thumb2",
+          "sourceId": "thumb2",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -86.075182955,
+            -11.056281267
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.thumb3",
+          "sourceId": "thumb3",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -66.04759431,
+            -14.658518083
+          ],
+          "yawDeg": -14,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C0"
+          }
+        }
+      ],
+      "cutSetIfFullHandSeparate": {
+        "left": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C0",
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "independent": [
+            "left.R0",
+            "left.R1",
+            "left.R2",
+            "left.R3",
+            "left.C0",
+            "left.C1",
+            "left.C2",
+            "left.C3",
+            "left.C4"
+          ]
+        },
+        "right": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "independent": [
+            "right.R0",
+            "right.R1",
+            "right.R2",
+            "right.R3",
+            "right.C0",
+            "right.C1",
+            "right.C2",
+            "right.C3",
+            "right.C4"
+          ]
+        },
+        "pathsAndSectionOwnership": null
+      },
+      "netBudget": {
+        "sharedSingle": 14,
+        "separateRowsSingle": 18,
+        "independentPerController": 9,
+        "fullHandCutSet": 9,
+        "dualControllerInterHandMatrix": 0
+      },
+      "validation": {
+        "positions": 36,
+        "uniqueIds": true,
+        "uniqueCenters": true,
+        "exactMirrorWithinExportPrecision": true,
+        "completeAuthoredRowsAndThumbs": true,
+        "uniqueCellsInBothCandidates": true,
+        "cutSetsMatchAllLocalNets": true
+      }
+    },
+    {
+      "id": "narrow36",
+      "sourceRows": 3,
+      "sourceColumns": 5,
+      "rightShiftMm": 0,
+      "positions": [
+        {
+          "id": "right.r2c2",
+          "sourceId": "r2c2",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            102.600055389,
+            57.03708122
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r2c3",
+          "sourceId": "r2c3",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            121.914085255,
+            55.04503444
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r2c1",
+          "sourceId": "r2c1",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            84.540367084,
+            47.094865255
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r2c0",
+          "sourceId": "r2c0",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            65.644451072,
+            45.108824453
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r2c4",
+          "sourceId": "r2c4",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            142.273399752,
+            43.107768707
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r1c2",
+          "sourceId": "r1c2",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            104.586096192,
+            38.141165208
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r1c3",
+          "sourceId": "r1c3",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            123.900126057,
+            36.149118428
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r1c1",
+          "sourceId": "r1c1",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            86.526407886,
+            28.198949243
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r1c0",
+          "sourceId": "r1c0",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            67.630491874,
+            26.212908441
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r1c4",
+          "sourceId": "r1c4",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            144.259440554,
+            24.211852695
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r0c2",
+          "sourceId": "r0c2",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            106.572136994,
+            19.245249196
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r0c3",
+          "sourceId": "r0c3",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            125.886166859,
+            17.253202416
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r0c1",
+          "sourceId": "r0c1",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            88.512448688,
+            9.303033231
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r0c0",
+          "sourceId": "r0c0",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            69.616532676,
+            7.316992429
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r0c4",
+          "sourceId": "r0c4",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            146.245481356,
+            5.315936683
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.thumb1",
+          "sourceId": "thumb1",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            96.914067883,
+            -10.415830748
+          ],
+          "yawDeg": -2,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.thumb2",
+          "sourceId": "thumb2",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            76.575182955,
+            -11.056281267
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.thumb3",
+          "sourceId": "thumb3",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            56.54759431,
+            -14.658518083
+          ],
+          "yawDeg": 14,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "left.r2c2",
+          "sourceId": "r2c2",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            -102.600055389,
+            57.03708122
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r2c3",
+          "sourceId": "r2c3",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            -121.914085255,
+            55.04503444
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r2c1",
+          "sourceId": "r2c1",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            -84.540367084,
+            47.094865255
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r2c0",
+          "sourceId": "r2c0",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            -65.644451072,
+            45.108824453
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r2c4",
+          "sourceId": "r2c4",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            -142.273399752,
+            43.107768707
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r1c2",
+          "sourceId": "r1c2",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            -104.586096192,
+            38.141165208
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r1c3",
+          "sourceId": "r1c3",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            -123.900126057,
+            36.149118428
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r1c1",
+          "sourceId": "r1c1",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            -86.526407886,
+            28.198949243
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r1c0",
+          "sourceId": "r1c0",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            -67.630491874,
+            26.212908441
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r1c4",
+          "sourceId": "r1c4",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            -144.259440554,
+            24.211852695
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r0c2",
+          "sourceId": "r0c2",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            -106.572136994,
+            19.245249196
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r0c3",
+          "sourceId": "r0c3",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            -125.886166859,
+            17.253202416
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r0c1",
+          "sourceId": "r0c1",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            -88.512448688,
+            9.303033231
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r0c0",
+          "sourceId": "r0c0",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            -69.616532676,
+            7.316992429
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r0c4",
+          "sourceId": "r0c4",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            -146.245481356,
+            5.315936683
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.thumb1",
+          "sourceId": "thumb1",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -96.914067883,
+            -10.415830748
+          ],
+          "yawDeg": 2,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.thumb2",
+          "sourceId": "thumb2",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -76.575182955,
+            -11.056281267
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.thumb3",
+          "sourceId": "thumb3",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -56.54759431,
+            -14.658518083
+          ],
+          "yawDeg": -14,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C0"
+          }
+        }
+      ],
+      "cutSetIfFullHandSeparate": {
+        "left": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C0",
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "independent": [
+            "left.R0",
+            "left.R1",
+            "left.R2",
+            "left.R3",
+            "left.C0",
+            "left.C1",
+            "left.C2",
+            "left.C3",
+            "left.C4"
+          ]
+        },
+        "right": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "independent": [
+            "right.R0",
+            "right.R1",
+            "right.R2",
+            "right.R3",
+            "right.C0",
+            "right.C1",
+            "right.C2",
+            "right.C3",
+            "right.C4"
+          ]
+        },
+        "pathsAndSectionOwnership": null
+      },
+      "netBudget": {
+        "sharedSingle": 14,
+        "separateRowsSingle": 18,
+        "independentPerController": 9,
+        "fullHandCutSet": 9,
+        "dualControllerInterHandMatrix": 0
+      },
+      "validation": {
+        "positions": 36,
+        "uniqueIds": true,
+        "uniqueCenters": true,
+        "exactMirrorWithinExportPrecision": true,
+        "completeAuthoredRowsAndThumbs": true,
+        "uniqueCellsInBothCandidates": true,
+        "cutSetsMatchAllLocalNets": true
+      }
+    },
+    {
+      "id": "compact36",
+      "sourceRows": 3,
+      "sourceColumns": 5,
+      "rightShiftMm": -16.5,
+      "positions": [
+        {
+          "id": "right.r2c2",
+          "sourceId": "r2c2",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            86.100055389,
+            57.03708122
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r2c3",
+          "sourceId": "r2c3",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            105.414085255,
+            55.04503444
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r2c1",
+          "sourceId": "r2c1",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            68.040367084,
+            47.094865255
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r2c0",
+          "sourceId": "r2c0",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            49.144451072,
+            45.108824453
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r2c4",
+          "sourceId": "r2c4",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            125.773399752,
+            43.107768707
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r1c2",
+          "sourceId": "r1c2",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            88.086096192,
+            38.141165208
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r1c3",
+          "sourceId": "r1c3",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            107.400126057,
+            36.149118428
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r1c1",
+          "sourceId": "r1c1",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            70.026407886,
+            28.198949243
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r1c0",
+          "sourceId": "r1c0",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            51.130491874,
+            26.212908441
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r1c4",
+          "sourceId": "r1c4",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            127.759440554,
+            24.211852695
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r0c2",
+          "sourceId": "r0c2",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            90.072136994,
+            19.245249196
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r0c3",
+          "sourceId": "r0c3",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            109.386166859,
+            17.253202416
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r0c1",
+          "sourceId": "r0c1",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            72.012448688,
+            9.303033231
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r0c0",
+          "sourceId": "r0c0",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            53.116532676,
+            7.316992429
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r0c4",
+          "sourceId": "r0c4",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            129.745481356,
+            5.315936683
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.thumb1",
+          "sourceId": "thumb1",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            80.414067883,
+            -10.415830748
+          ],
+          "yawDeg": -2,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.thumb2",
+          "sourceId": "thumb2",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            60.075182955,
+            -11.056281267
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.thumb3",
+          "sourceId": "thumb3",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            40.04759431,
+            -14.658518083
+          ],
+          "yawDeg": 14,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "left.r2c2",
+          "sourceId": "r2c2",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            -86.100055389,
+            57.03708122
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r2c3",
+          "sourceId": "r2c3",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            -105.414085255,
+            55.04503444
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r2c1",
+          "sourceId": "r2c1",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            -68.040367084,
+            47.094865255
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r2c0",
+          "sourceId": "r2c0",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            -49.144451072,
+            45.108824453
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r2c4",
+          "sourceId": "r2c4",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            -125.773399752,
+            43.107768707
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r1c2",
+          "sourceId": "r1c2",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            -88.086096192,
+            38.141165208
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r1c3",
+          "sourceId": "r1c3",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            -107.400126057,
+            36.149118428
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r1c1",
+          "sourceId": "r1c1",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            -70.026407886,
+            28.198949243
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r1c0",
+          "sourceId": "r1c0",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            -51.130491874,
+            26.212908441
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r1c4",
+          "sourceId": "r1c4",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            -127.759440554,
+            24.211852695
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r0c2",
+          "sourceId": "r0c2",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            -90.072136994,
+            19.245249196
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r0c3",
+          "sourceId": "r0c3",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            -109.386166859,
+            17.253202416
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r0c1",
+          "sourceId": "r0c1",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            -72.012448688,
+            9.303033231
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r0c0",
+          "sourceId": "r0c0",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            -53.116532676,
+            7.316992429
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r0c4",
+          "sourceId": "r0c4",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            -129.745481356,
+            5.315936683
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.thumb1",
+          "sourceId": "thumb1",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -80.414067883,
+            -10.415830748
+          ],
+          "yawDeg": 2,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.thumb2",
+          "sourceId": "thumb2",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -60.075182955,
+            -11.056281267
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.thumb3",
+          "sourceId": "thumb3",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -40.04759431,
+            -14.658518083
+          ],
+          "yawDeg": -14,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C0"
+          }
+        }
+      ],
+      "cutSetIfFullHandSeparate": {
+        "left": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C0",
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "independent": [
+            "left.R0",
+            "left.R1",
+            "left.R2",
+            "left.R3",
+            "left.C0",
+            "left.C1",
+            "left.C2",
+            "left.C3",
+            "left.C4"
+          ]
+        },
+        "right": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9"
+          ],
+          "independent": [
+            "right.R0",
+            "right.R1",
+            "right.R2",
+            "right.R3",
+            "right.C0",
+            "right.C1",
+            "right.C2",
+            "right.C3",
+            "right.C4"
+          ]
+        },
+        "pathsAndSectionOwnership": null
+      },
+      "netBudget": {
+        "sharedSingle": 14,
+        "separateRowsSingle": 18,
+        "independentPerController": 9,
+        "fullHandCutSet": 9,
+        "dualControllerInterHandMatrix": 0
+      },
+      "validation": {
+        "positions": 36,
+        "uniqueIds": true,
+        "uniqueCenters": true,
+        "exactMirrorWithinExportPrecision": true,
+        "completeAuthoredRowsAndThumbs": true,
+        "uniqueCellsInBothCandidates": true,
+        "cutSetsMatchAllLocalNets": true
+      }
+    },
+    {
+      "id": "extended54",
+      "sourceRows": 4,
+      "sourceColumns": 6,
+      "rightShiftMm": 0,
+      "positions": [
+        {
+          "id": "right.r3c2",
+          "sourceId": "r3c2",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 2,
+          "xyMm": [
+            100.614014587,
+            75.932997232
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r3c3",
+          "sourceId": "r3c3",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 3,
+          "xyMm": [
+            119.928044452,
+            73.940950452
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r3c1",
+          "sourceId": "r3c1",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 1,
+          "xyMm": [
+            82.554326282,
+            65.990781267
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r3c0",
+          "sourceId": "r3c0",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 0,
+          "xyMm": [
+            63.65841027,
+            64.004740465
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r3c5",
+          "sourceId": "r3c5",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 5,
+          "xyMm": [
+            159.183274962,
+            63.989725521
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 57.52,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C11"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C5"
+          }
+        },
+        {
+          "id": "right.r3c4",
+          "sourceId": "r3c4",
+          "hand": "right",
+          "sourceRow": 3,
+          "sourceColumn": 4,
+          "xyMm": [
+            140.28735895,
+            62.003684719
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C10"
+          },
+          "independentCandidate": {
+            "row": "right.R0",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r2c2",
+          "sourceId": "r2c2",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            102.600055389,
+            57.03708122
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r2c3",
+          "sourceId": "r2c3",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            121.914085255,
+            55.04503444
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r2c1",
+          "sourceId": "r2c1",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            84.540367084,
+            47.094865255
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r2c0",
+          "sourceId": "r2c0",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            65.644451072,
+            45.108824453
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r2c5",
+          "sourceId": "r2c5",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 5,
+          "xyMm": [
+            161.169315764,
+            45.093809509
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 68.911,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C11"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C5"
+          }
+        },
+        {
+          "id": "right.r2c4",
+          "sourceId": "r2c4",
+          "hand": "right",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            142.273399752,
+            43.107768707
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C10"
+          },
+          "independentCandidate": {
+            "row": "right.R1",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r1c2",
+          "sourceId": "r1c2",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            104.586096192,
+            38.141165208
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r1c3",
+          "sourceId": "r1c3",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            123.900126057,
+            36.149118428
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r1c1",
+          "sourceId": "r1c1",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            86.526407886,
+            28.198949243
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r1c0",
+          "sourceId": "r1c0",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            67.630491874,
+            26.212908441
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r1c5",
+          "sourceId": "r1c5",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 5,
+          "xyMm": [
+            163.155356566,
+            26.197893497
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 83.098,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C11"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C5"
+          }
+        },
+        {
+          "id": "right.r1c4",
+          "sourceId": "r1c4",
+          "hand": "right",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            144.259440554,
+            24.211852695
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C10"
+          },
+          "independentCandidate": {
+            "row": "right.R2",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.r0c2",
+          "sourceId": "r0c2",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            106.572136994,
+            19.245249196
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 48,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.r0c3",
+          "sourceId": "r0c3",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            125.886166859,
+            17.253202416
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 67,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C9"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C3"
+          }
+        },
+        {
+          "id": "right.r0c1",
+          "sourceId": "r0c1",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            88.512448688,
+            9.303033231
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.r0c0",
+          "sourceId": "r0c0",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            69.616532676,
+            7.316992429
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "right.r0c5",
+          "sourceId": "r0c5",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 5,
+          "xyMm": [
+            165.141397368,
+            7.301977485
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 98.898,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C11"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C5"
+          }
+        },
+        {
+          "id": "right.r0c4",
+          "sourceId": "r0c4",
+          "hand": "right",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            146.245481356,
+            5.315936683
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 86.081,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C10"
+          },
+          "independentCandidate": {
+            "row": "right.R3",
+            "column": "right.C4"
+          }
+        },
+        {
+          "id": "right.thumb1",
+          "sourceId": "thumb1",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            96.914067883,
+            -10.415830748
+          ],
+          "yawDeg": -2,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C8"
+          },
+          "independentCandidate": {
+            "row": "right.R4",
+            "column": "right.C2"
+          }
+        },
+        {
+          "id": "right.thumb2",
+          "sourceId": "thumb2",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            76.575182955,
+            -11.056281267
+          ],
+          "yawDeg": 6,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C7"
+          },
+          "independentCandidate": {
+            "row": "right.R4",
+            "column": "right.C1"
+          }
+        },
+        {
+          "id": "right.thumb3",
+          "sourceId": "thumb3",
+          "hand": "right",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            56.54759431,
+            -14.658518083
+          ],
+          "yawDeg": 14,
+          "sectionPlanformHint": "right",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C6"
+          },
+          "independentCandidate": {
+            "row": "right.R4",
+            "column": "right.C0"
+          }
+        },
+        {
+          "id": "left.r3c2",
+          "sourceId": "r3c2",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 2,
+          "xyMm": [
+            -100.614014587,
+            75.932997232
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r3c3",
+          "sourceId": "r3c3",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 3,
+          "xyMm": [
+            -119.928044452,
+            73.940950452
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.738,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r3c1",
+          "sourceId": "r3c1",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 1,
+          "xyMm": [
+            -82.554326282,
+            65.990781267
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r3c0",
+          "sourceId": "r3c0",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 0,
+          "xyMm": [
+            -63.65841027,
+            64.004740465
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r3c5",
+          "sourceId": "r3c5",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 5,
+          "xyMm": [
+            -159.183274962,
+            63.989725521
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 57.52,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C5"
+          }
+        },
+        {
+          "id": "left.r3c4",
+          "sourceId": "r3c4",
+          "hand": "left",
+          "sourceRow": 3,
+          "sourceColumn": 4,
+          "xyMm": [
+            -140.28735895,
+            62.003684719
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.059,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R0",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R0",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r2c2",
+          "sourceId": "r2c2",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 2,
+          "xyMm": [
+            -102.600055389,
+            57.03708122
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 24.653,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r2c3",
+          "sourceId": "r2c3",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 3,
+          "xyMm": [
+            -121.914085255,
+            55.04503444
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 35.34,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r2c1",
+          "sourceId": "r2c1",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 1,
+          "xyMm": [
+            -84.540367084,
+            47.094865255
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r2c0",
+          "sourceId": "r2c0",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 0,
+          "xyMm": [
+            -65.644451072,
+            45.108824453
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r2c5",
+          "sourceId": "r2c5",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 5,
+          "xyMm": [
+            -161.169315764,
+            45.093809509
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 68.911,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C5"
+          }
+        },
+        {
+          "id": "left.r2c4",
+          "sourceId": "r2c4",
+          "hand": "left",
+          "sourceRow": 2,
+          "sourceColumn": 4,
+          "xyMm": [
+            -142.273399752,
+            43.107768707
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 56.594,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R1",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R1",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r1c2",
+          "sourceId": "r1c2",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 2,
+          "xyMm": [
+            -104.586096192,
+            38.141165208
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 42.174,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r1c3",
+          "sourceId": "r1c3",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 3,
+          "xyMm": [
+            -123.900126057,
+            36.149118428
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 53.53,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r1c1",
+          "sourceId": "r1c1",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 1,
+          "xyMm": [
+            -86.526407886,
+            28.198949243
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r1c0",
+          "sourceId": "r1c0",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 0,
+          "xyMm": [
+            -67.630491874,
+            26.212908441
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r1c5",
+          "sourceId": "r1c5",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 5,
+          "xyMm": [
+            -163.155356566,
+            26.197893497
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 83.098,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C5"
+          }
+        },
+        {
+          "id": "left.r1c4",
+          "sourceId": "r1c4",
+          "hand": "left",
+          "sourceRow": 1,
+          "sourceColumn": 4,
+          "xyMm": [
+            -144.259440554,
+            24.211852695
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 73.176,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R2",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R2",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.r0c2",
+          "sourceId": "r0c2",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 2,
+          "xyMm": [
+            -106.572136994,
+            19.245249196
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 48,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.r0c3",
+          "sourceId": "r0c3",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 3,
+          "xyMm": [
+            -125.886166859,
+            17.253202416
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 67,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C2"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C3"
+          }
+        },
+        {
+          "id": "left.r0c1",
+          "sourceId": "r0c1",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 1,
+          "xyMm": [
+            -88.512448688,
+            9.303033231
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 29,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.r0c0",
+          "sourceId": "r0c0",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 0,
+          "xyMm": [
+            -69.616532676,
+            7.316992429
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C0"
+          }
+        },
+        {
+          "id": "left.r0c5",
+          "sourceId": "r0c5",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 5,
+          "xyMm": [
+            -165.141397368,
+            7.301977485
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 98.898,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C0"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C5"
+          }
+        },
+        {
+          "id": "left.r0c4",
+          "sourceId": "r0c4",
+          "hand": "left",
+          "sourceRow": 0,
+          "sourceColumn": 4,
+          "xyMm": [
+            -146.245481356,
+            5.315936683
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 86.081,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R3",
+            "column": "C1"
+          },
+          "independentCandidate": {
+            "row": "left.R3",
+            "column": "left.C4"
+          }
+        },
+        {
+          "id": "left.thumb1",
+          "sourceId": "thumb1",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -96.914067883,
+            -10.415830748
+          ],
+          "yawDeg": 2,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 37.822,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C3"
+          },
+          "independentCandidate": {
+            "row": "left.R4",
+            "column": "left.C2"
+          }
+        },
+        {
+          "id": "left.thumb2",
+          "sourceId": "thumb2",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -76.575182955,
+            -11.056281267
+          ],
+          "yawDeg": -6,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 18.926,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C4"
+          },
+          "independentCandidate": {
+            "row": "left.R4",
+            "column": "left.C1"
+          }
+        },
+        {
+          "id": "left.thumb3",
+          "sourceId": "thumb3",
+          "hand": "left",
+          "sourceRow": null,
+          "sourceColumn": null,
+          "xyMm": [
+            -56.54759431,
+            -14.658518083
+          ],
+          "yawDeg": -14,
+          "sectionPlanformHint": "left",
+          "approxSeamDistanceMm": 10,
+          "actualTerminalSection": null,
+          "sharedCandidate": {
+            "row": "R4",
+            "column": "C5"
+          },
+          "independentCandidate": {
+            "row": "left.R4",
+            "column": "left.C0"
+          }
+        }
+      ],
+      "cutSetIfFullHandSeparate": {
+        "left": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "C0",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "independent": [
+            "left.R0",
+            "left.R1",
+            "left.R2",
+            "left.R3",
+            "left.R4",
+            "left.C0",
+            "left.C1",
+            "left.C2",
+            "left.C3",
+            "left.C4",
+            "left.C5"
+          ]
+        },
+        "right": {
+          "shared": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "C11"
+          ],
+          "independent": [
+            "right.R0",
+            "right.R1",
+            "right.R2",
+            "right.R3",
+            "right.R4",
+            "right.C0",
+            "right.C1",
+            "right.C2",
+            "right.C3",
+            "right.C4",
+            "right.C5"
+          ]
+        },
+        "pathsAndSectionOwnership": null
+      },
+      "netBudget": {
+        "sharedSingle": 17,
+        "separateRowsSingle": 22,
+        "independentPerController": 11,
+        "fullHandCutSet": 11,
+        "dualControllerInterHandMatrix": 0
+      },
+      "validation": {
+        "positions": 54,
+        "uniqueIds": true,
+        "uniqueCenters": true,
+        "exactMirrorWithinExportPrecision": true,
+        "completeAuthoredRowsAndThumbs": true,
+        "uniqueCellsInBothCandidates": true,
+        "cutSetsMatchAllLocalNets": true
+      }
+    }
+  ]
+}
