@@ -1,0 +1,15 @@
+--- a/split_durable.py
++++ b/split_durable.py
+@@ -30,7 +30,11 @@
+   d=base/f'checkpoint-{i:02}';d.mkdir(exist_ok=False);cp=d/'native.step';src.save_shape(body,cp);q=dict(source_only=True,status='paused native source checkpoint; NOT final proof',source_digest=pm['source_digest'],source_commit=pm['source_commit'],preset=name,part=h,prepare_manifest_sha256=sha(p/'manifest.json'),completed_native_key_cuts=i,checkpoint=file_row(cp,d),native_checkpoint_volume_mm3=body.Volume(),rows=rows,resume_history=history);write(d/'manifest.json',q);print('DURABLE',d,sha(d/'manifest.json'),flush=True);return d
+  last=None
+  for i in range(start,stop):
+-  key=keys[i];v=placed(t,key,h);w=src.marker(key,h);before=src.overlap(s,w);bv=s.Volume();q=cut(s,v);assert valid(q);after=src.overlap(q,w);assert abs(before-after)<1e-7 and abs(after-w.Volume())<1e-7 and bv-q.Volume()>1e-6;row=dict(stage='actual native lower cut',index=i+1,removed_mm3=bv-q.Volume(),marker_before_mm3=before,marker_after_mm3=after,marker_expected_mm3=w.Volume(),valid=True,solids=1);rows.append(row);print(row,flush=True);s=q
++  key=keys[i];v=placed(t,key,h);w=src.marker(key,h);before=src.overlap(s,w);bv=s.Volume();q=cut(s,v);assert valid(q);after=src.overlap(q,w)
++  # Same result/marker and default mass operation; checkpoint volume still evaluated after save.
++  assert abs(before-after)<1e-7;expected=w.Volume();assert abs(after-expected)<1e-7
++  removed=bv-q.Volume();assert removed>1e-6
++  row=dict(stage='actual native lower cut',index=i+1,removed_mm3=removed,marker_before_mm3=before,marker_after_mm3=after,marker_expected_mm3=expected,valid=True,solids=1);rows.append(row);print(row,flush=True);s=q
+   if (i+1)%3==0 or i+1==stop:last=checkpoint(i+1,s)
+  if k.pause_after is not None:
+   assert last is not None,'pause must produce a new checkpoint'
