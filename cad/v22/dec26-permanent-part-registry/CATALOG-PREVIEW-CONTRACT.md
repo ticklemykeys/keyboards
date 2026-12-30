@@ -31,3 +31,30 @@ Use `--format html` for a standalone searchable table. `--isolated-review-branch
 ## Website integration
 
 Consume the generated JSON as data, not a second editable catalog. Preserve revision/geometry authority in keyboards. A site can provide search, category/variant/active filters, part detail and coupon selection, using source URLs as read-only links. Show a clear preview/unreleased state and omit nonexistent printable downloads/images. No raw original STL, private media, unpublished evidence or guessed part numbers are supplied. Public publication remains a separate reviewed decision.
+
+## Separate source readiness receipt
+
+`catalog_readiness_receipt.py` uses the same exact disabled-checkout replay.
+It emits a separate `tmk.catalog.readiness-receipt.v1` JSON document to stdout;
+the v1 preview renderer/schema/bytes are unchanged. It has no write or publish mode.
+
+```sh
+git fetch --no-tags origin main
+python -B cad/v22/dec26-permanent-part-registry/catalog_readiness_receipt.py \
+  --upstream-repo /path/to/pinned/upstream \
+  --current-repo . --expected-git-head "$(git rev-parse HEAD)"
+```
+
+Run from a clean checkout matching independently refreshed origin/main; add
+`--isolated-review-branch` only for source review (explicit isolated scope).
+No receipt is accepted for mixed-policy fixtures or enabled authority. It records
+the checkout commit, exact committed marker/delta/head Git blobs and byte hashes,
+historic immutable catalog source, 170-event ledger hashes and zero deltas.
+Counts report declared historical engineering, physical, marking and native
+asset-record status, grouped only by explicit source variant. Product-family
+mapping is unknown: fit family is not product family. Purchased candidate
+vendor/SKU/quantity field-presence counts are not exact manufacturer BOM or
+installed hardware evidence. The receipt does not supply or infer quantities,
+new identities, releases, download assets, or physical qualification.
+The existing mixed-policy CI fixture checks the receipt against the same
+actual historical replay and rejects synthetic/edited inputs in memory.
