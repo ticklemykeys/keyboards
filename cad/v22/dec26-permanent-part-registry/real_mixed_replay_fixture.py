@@ -118,11 +118,63 @@ def qualify(loaded):
             'actual_native_equivalence_receipt':'PASS','catalog_preview':'PASS','refused':rejected,'history_unchanged':True,
             'canonical_allocations':0,'release':False}
 
+def readiness_fixture(loaded,current):
+    """Receipt over actual frozen history, plus fail-closed in-memory attacks."""
+    from catalog_readiness_receipt import receipt
+    from unittest.mock import patch
+    from collections import Counter
+    before=R.digest(loaded['catalog'])
+    result=receipt(loaded,current)
+    totals=result['catalog']
+    R.need(result['scope']=='isolated_review'
+           and result['provenance']['verified_main'] is False
+           and result['provenance']['ledger_events']==170
+           and result['provenance']['ledger_bytes_sha256']==P.STOP_BYTES
+           and result['provenance']['historical_catalog']['git_blob']==P.PINS[R.SUCCESSOR]
+           and totals=={'rows':155,'active':149,'retired':6,
+                        'engineering_status':{'prototype_verified':47,'representative_only':9,
+                                              'source_defined':93,'retired':6},
+                        'physical_status':{'pending':155},
+                        'label_status':{'native_verified_engineering':2,'required_unimplemented':153},
+                        'native_asset_record_present':0,'release_count':0}
+           and result['purchased_component_candidates']=={
+               'rows':8,'vendor_field_present':6,'sku_field_present':2,
+               'quantity_field_present':0,'verified_bom':False}
+           and result['product_family']=={'status':'unknown_not_explicitly_recorded'}
+           and {k:v['rows'] for k,v in result['by_source_variant'].items()}
+               ==dict(Counter(r['variant'] for r in loaded['catalog']['parts']))
+           and result['allocation_enabled'] is False and result['release'] is False,
+           'frozen receipt totals/provenance mismatch')
+    rejected=[]
+    def refuse(name,check):
+        try: check()
+        except (ValueError,AssertionError): rejected.append(name)
+        else: raise AssertionError('readiness tamper accepted: '+name)
+    refuse('fixture-scope',lambda:receipt(loaded|{'verified_main':None},current))
+    refuse('current-event',lambda:receipt(loaded|{'event_bytes':{'fixture':b'{}'}},current))
+    refuse('nonempty-delta',lambda:receipt(loaded|{'delta':loaded['delta']|{'records':[{}]}},current))
+    refuse('stale-checkout',lambda:receipt(loaded|{'head':'0'*40},current))
+    refuse('enabled-allocation',lambda:receipt(loaded|{'allocation_enabled':True},current))
+    fake=deepcopy(loaded['catalog']);fake['parts'][0]['physical_status']='verified'
+    refuse('invented-physical-status',lambda:receipt(loaded|{'catalog':fake},current))
+    original=W.read_committed
+    def enabled(repo,rel):
+        data=original(repo,rel)
+        if rel==P.REG+'authority.json':
+            return R.canonical(R.parse(data)|{'allocation_enabled':True})
+        return data
+    with patch.object(W,'read_committed',side_effect=enabled):
+        refuse('enabled-committed-marker',lambda:receipt(loaded,current))
+    R.need(R.digest(loaded['catalog'])==before,'receipt modified frozen data')
+    return {'catalog':totals,'purchased_component_candidates':result['purchased_component_candidates'],
+            'scope':result['scope'],'historical_catalog':result['provenance']['historical_catalog'],
+            'refused':rejected,'allocation_enabled':False,'release':False}
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--upstream-repo',type=Path,required=True);ap.add_argument('--current-repo',type=Path,required=True)
     ap.add_argument('--expected-git-head',required=True);q=ap.parse_args()
     loaded=U.load_disabled_checkout(q.upstream_repo,q.current_repo,q.expected_git_head,require_main=False)
-    print(json.dumps(qualify(loaded),indent=2))
+    print(json.dumps(qualify(loaded)|{'readiness_receipt':readiness_fixture(loaded,q.current_repo)},indent=2))
 
 if __name__=='__main__':main()
