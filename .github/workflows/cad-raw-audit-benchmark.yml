@@ -1,0 +1,79 @@
+name: Experimental raw STL auditor (opt-in)
+on:
+  workflow_dispatch:
+    inputs:
+      above_limit:
+        description: Also test >1M triangle mesh diagnostics (original production gate stays HOLD)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: experimental-raw-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      ABOVE_LIMIT: ${{ inputs.above_limit }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned native and mesh reference packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r cad/v22/dec26-dfm-qa/requirements.txt
+          mkdir "$RUNNER_TEMP/audit-wheel"
+          python -m pip download --no-deps --only-binary=:all: manifold3d==4.0.0 --dest "$RUNNER_TEMP/audit-wheel"
+          cd "$RUNNER_TEMP/audit-wheel"
+          echo 'a254da59383757433c932aada68a3b016495678eeb86d428f287189fefbc6db4  manifold3d-4.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl' | sha256sum -c -
+          python -m pip install --no-deps ./manifold3d-4.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+      - name: Verify official Rust archives and compile only in runner scratch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/audit-rust"
+          cd "$RUNNER_TEMP/audit-rust"
+          curl --fail --location --max-time 300 -o rustc.tar.xz https://static.rust-lang.org/dist/2026-10-01/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz
+          curl --fail --location --max-time 300 -o rust-std.tar.xz https://static.rust-lang.org/dist/2026-10-01/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz
+          echo '77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5  rustc.tar.xz' | sha256sum -c -
+          echo '3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933  rust-std.tar.xz' | sha256sum -c -
+          tar -xf rustc.tar.xz
+          tar -xf rust-std.tar.xz
+          rustc-1.99.0-x86_64-unknown-linux-gnu/install.sh --prefix="$PWD/toolchain" --disable-ldconfig
+          rust-std-1.99.0-x86_64-unknown-linux-gnu/install.sh --prefix="$PWD/toolchain" --disable-ldconfig
+          "$PWD/toolchain/bin/rustc" -Vv
+          echo "e4a5d3fe662b430b787a5b6b085771dd80303fef28c617b5a8aa4a179871e571  $GITHUB_WORKSPACE/cad/v22/benchmark-ci/raw-audit/scalable_raw_stl.rs" | sha256sum -c -
+          "$PWD/toolchain/bin/rustc" --edition=2024 -O "$GITHUB_WORKSPACE/cad/v22/benchmark-ci/raw-audit/scalable_raw_stl.rs" -o "$RUNNER_TEMP/scalable_raw_stl"
+      - name: Experimental comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--repo "$GITHUB_WORKSPACE" --binary "$RUNNER_TEMP/scalable_raw_stl" --work "$RUNNER_TEMP/raw-audit-geometry" --out "$RUNNER_TEMP/raw-audit-receipts")
+          if [[ "$ABOVE_LIMIT" == true ]]; then args+=(--above-limit); fi
+          timeout 900s python -B -u cad/v22/benchmark-ci/raw-audit/run.py "${args[@]}"
+      - name: Preserve preflight HOLD receipt
+        if: always()
+        shell: bash
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/raw-audit-receipts/receipt.json" ]]; then
+            mkdir -p "$RUNNER_TEMP/raw-audit-receipts"
+            printf '%s\n' '{"status":"HOLD","scope":"preflight or source setup failed; see actual logs"}' > "$RUNNER_TEMP/raw-audit-receipts/receipt.json"
+          fi
+      - name: Upload receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: experimental-raw-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raw-audit-receipts/*.json
+          if-no-files-found: error
+          retention-days: 14
