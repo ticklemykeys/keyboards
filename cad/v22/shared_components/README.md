@@ -21,3 +21,7 @@ The 21 groups cover 52 paths (10 V9a/QA blobs ×3 plus 11 joined/compact authore
 5. Add dedicated manifest entries for actual common6 M4 hardware, measured battery, controller, ports, stabilizer/print tools and plate mount/joint interfaces only once their source and applicable variant tests are audited. Do not use local clearance screens or unmerged experimental 2U print-support tool as automatic production qualification. Physical fit, slicing and registry release remain separate gates.
 
 Before changing a locked component, make an explicit reviewed revision/new source hash. Never silently update the lock to suppress unexpected drift. Retain historical original path/source pins for proof replay.
+
+## Opt-in common hardware reference lock
+
+See [fastener references](FASTENER-REFERENCES.md). Canonical-only reference sources are verified separately; existing alias requirements and variant consumers are unchanged.
