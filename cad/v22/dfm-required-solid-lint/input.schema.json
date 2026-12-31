@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TMK explicit required-solid planned coverage inputs, advisory only",
+  "description": "Schema checks structure; semantic constraints (matching provenance, role normalization, width ordering, geometry validity, resource totals, exact slice registration) are enforced or must be supplied independently as documented.",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:/-]{1,128}$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "ring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 3,
+      "maxItems": 40000
+    },
+    "polygon": {
+      "type": "object",
+      "properties": {
+        "outer": {
+          "$ref": "#/$defs/ring"
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ring"
+          },
+          "minItems": 0,
+          "maxItems": 2000
+        }
+      },
+      "required": [
+        "outer",
+        "holes"
+      ],
+      "additionalProperties": false
+    },
+    "polygons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/polygon"
+      },
+      "minItems": 1,
+      "maxItems": 2000
+    },
+    "width": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 10
+        },
+        "nominal": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 10
+        },
+        "max": {
+          "type": "number",
+          "minimum": 1e-05,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "min",
+        "nominal",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/ -]{1,128}$",
+          "description": "Known permanent part roles after lowercase/hyphen/underscore normalization: bottom solid infill, bottom surface, bridge, bridge infill, external bridge, external perimeter, gap fill, gap infill, inner wall, internal bridge, internal bridge infill, internal infill, internal solid infill, outer wall, overhang perimeter, overhang wall, perimeter, solid infill, sparse infill, thin wall, top solid infill, top surface"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2,
+          "maxItems": 40000
+        },
+        "width_mm": {
+          "$ref": "#/$defs/width"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "points",
+        "width_mm"
+      ],
+      "additionalProperties": false
+    },
+    "transect": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "a": {
+          "$ref": "#/$defs/point"
+        },
+        "b": {
+          "$ref": "#/$defs/point"
+        },
+        "min_crossings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "id",
+        "a",
+        "b",
+        "min_crossings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "tmk-required-solid-sections/1"
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "const": "print-bed-mm"
+        },
+        "z_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "pose_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "profile_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "model_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "solid": {
+          "$ref": "#/$defs/polygons"
+        },
+        "required_rois": {
+          "$ref": "#/$defs/polygons"
+        }
+      },
+      "required": [
+        "frame",
+        "z_mm",
+        "pose_sha256",
+        "profile_sha256",
+        "model_sha256",
+        "solid",
+        "required_rois"
+      ],
+      "additionalProperties": false
+    },
+    "planned": {
+      "type": "object",
+      "properties": {
+        "frame": {
+          "const": "print-bed-mm"
+        },
+        "z_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "pose_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "profile_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "gcode_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "coverage_scope": {
+          "const": "part-only"
+        },
+        "complete_linear_paths": {
+          "const": true
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 0,
+          "maxItems": 12000
+        }
+      },
+      "required": [
+        "frame",
+        "z_mm",
+        "pose_sha256",
+        "profile_sha256",
+        "gcode_sha256",
+        "coverage_scope",
+        "complete_linear_paths",
+        "paths"
+      ],
+      "additionalProperties": false
+    },
+    "geometry_tolerance_mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "transects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transect"
+      },
+      "minItems": 0,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "schema",
+    "section",
+    "planned",
+    "geometry_tolerance_mm"
+  ],
+  "additionalProperties": false
+}
