@@ -57,18 +57,22 @@ def acquire(mode,case,root,row):
     step=root/"actual.step"
     if mode=="export":
         verify_pins()
-        shape=stage("build",lambda:box() if case=="box" else fixture(case)[0],row)
+        shape=stage("build",lambda:box() if case in ("box","box_sacrificial") else fixture(case)[0],row)
         row["volume_mm3"]=stage("exact_validity",lambda:shape_observation(shape),row)
         blob=stage("pre_export_snapshot",lambda:snapshot(shape),row)
         (root/"native.bin").write_bytes(blob)
         row["native_sha256"]=digest(blob)
         native=thaw(blob)
         need(snapshot(native)==blob and not shape.wrapped.IsPartner(native.wrapped),"native snapshot drift")
+        # New distinct experiment: the native proof operand remains untouched.
+        export_operand=native if case=="box_sacrificial" else shape
+        row["export_policy"]="independent_sacrificial" if case=="box_sacrificial" else "shared_operand"
+        need(snapshot(export_operand)==blob,"export operand pre-export identity mismatch")
         writer=STEPControl_Writer()
         need(Interface_Static.SetIVal_s("write.surfacecurve.mode",1)
              and Interface_Static.SetIVal_s("write.precision.mode",0),"writer configuration unavailable")
         row["writer_mode"]="AsIs+pcurves+precision0"
-        status=stage("writer_transfer",lambda:writer.Transfer(shape.wrapped,STEPControl_AsIs),row)
+        status=stage("writer_transfer",lambda:writer.Transfer(export_operand.wrapped,STEPControl_AsIs),row)
         row["writer_transfer"]=status.name
         report=checks(writer.WS().TransferWriteCheckList());row["writer_checks"]=report
         need(status==IFSelect_RetDone and clean(report),"STEP writer transfer/reports not clean")
@@ -78,7 +82,10 @@ def acquire(mode,case,root,row):
         row["step_sha256"]=digest(step.read_bytes())
         row["step_size"]=step.stat().st_size
         need(0<row["step_size"]<=1_000_000,"STEP byte budget")
-        need(snapshot(shape)==blob,"export mutated original native snapshot")
+        row["export_operand_post_sha256"]=digest(snapshot(export_operand))
+        row["export_operand_mutated"]=row["export_operand_post_sha256"]!=row["native_sha256"]
+        row["frozen_proof_post_sha256"]=digest(snapshot(shape))
+        need(row["frozen_proof_post_sha256"]==row["native_sha256"],"export mutated original native snapshot")
     else:
         expected=json.loads((root/"export.json").read_text())
         blob=step.read_bytes()
@@ -213,5 +220,5 @@ if __name__=="__main__":
     if len(sys.argv)==6 and sys.argv[1]=="--child":
         _,_,mode,case,root,suffix=sys.argv
         raise SystemExit(0 if child(mode,case,Path(root),suffix) else 2)
-    need(sys.argv[1:] in (["box"],["m4_roof"]),"choose exactly one bounded fixture; box must be run first")
+    need(sys.argv[1:] in (["box"],["box_sacrificial"],["m4_roof"]),"choose exactly one bounded fixture; box must be run first")
     print(json.dumps(execute(sys.argv[1]),allow_nan=False),flush=True)

@@ -126,3 +126,13 @@ source proof operand.
 `python -B -m unittest test_step_schedule` exercises the report-policy
 helpers without geometry exchange. No receipt, file hash, measured timings,
 or generated STEP/BRep data belongs in source control.
+
+A separate explicitly named `box_sacrificial` diagnostic uses a different
+native root reconstructed from the exact pre-export bytes as writer input.
+The original proof root remains untouched and must serialize to the same
+bytes after transfer. Writer-input mutations are separately recorded but
+never interpreted as proven harmless. The STEP reader is still a fresh
+process and the comparison is still against the frozen proof bytes, not
+against whatever the writer changed. The original shared-object diagnostic
+remains available unchanged in its refusal policy. Each invocation has
+the same external time cap and all other gates remain mandatory.
