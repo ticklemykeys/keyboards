@@ -57,7 +57,7 @@ def acquire(mode,case,root,row):
     step=root/"actual.step"
     if mode=="export":
         verify_pins()
-        shape=stage("build",lambda:box() if case in ("box","box_sacrificial") else fixture(case)[0],row)
+        shape=stage("build",lambda:box() if case in ("box","box_sacrificial") else fixture(case.removesuffix("_sacrificial"))[0],row)
         row["volume_mm3"]=stage("exact_validity",lambda:shape_observation(shape),row)
         blob=stage("pre_export_snapshot",lambda:snapshot(shape),row)
         (root/"native.bin").write_bytes(blob)
@@ -65,8 +65,8 @@ def acquire(mode,case,root,row):
         native=thaw(blob)
         need(snapshot(native)==blob and not shape.wrapped.IsPartner(native.wrapped),"native snapshot drift")
         # New distinct experiment: the native proof operand remains untouched.
-        export_operand=native if case=="box_sacrificial" else shape
-        row["export_policy"]="independent_sacrificial" if case=="box_sacrificial" else "shared_operand"
+        export_operand=native if case in ("box_sacrificial","m4_roof_sacrificial") else shape
+        row["export_policy"]="independent_sacrificial" if case in ("box_sacrificial","m4_roof_sacrificial") else "shared_operand"
         need(snapshot(export_operand)==blob,"export operand pre-export identity mismatch")
         writer=STEPControl_Writer()
         need(Interface_Static.SetIVal_s("write.surfacecurve.mode",1)
@@ -144,7 +144,9 @@ def original_numeric(root,row):
     row["status"]="ORIGINAL_NUMERIC_PASS"
 
 def child(mode,case,root,suffix):
-    row=dict(status="HOLD",pid=os.getpid(),runtime=runtime(),mode=mode,case=case)
+    row=dict(status="HOLD",pid=os.getpid(),runtime=runtime(),mode=mode,case=case,
+             thread_env={k:os.environ.get(k) for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS")})
+    need(all(v=="1" for v in row["thread_env"].values()),"thread environment drift")
     start=perf_counter()
     try:
         if mode in ("export","read"):
@@ -220,5 +222,5 @@ if __name__=="__main__":
     if len(sys.argv)==6 and sys.argv[1]=="--child":
         _,_,mode,case,root,suffix=sys.argv
         raise SystemExit(0 if child(mode,case,Path(root),suffix) else 2)
-    need(sys.argv[1:] in (["box"],["box_sacrificial"],["m4_roof"]),"choose exactly one bounded fixture; box must be run first")
+    need(sys.argv[1:] in (["box"],["box_sacrificial"],["m4_roof"],["m4_roof_sacrificial"]),"choose exactly one bounded fixture; box must be run first")
     print(json.dumps(execute(sys.argv[1]),allow_nan=False),flush=True)

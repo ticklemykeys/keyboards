@@ -136,3 +136,12 @@ process and the comparison is still against the frozen proof bytes, not
 against whatever the writer changed. The original shared-object diagnostic
 remains available unchanged in its refusal policy. Each invocation has
 the same external time cap and all other gates remain mandatory.
+
+The separately bounded `m4_roof_sacrificial` case uses the pinned public
+`hardware/m4_roof_flat.py:rear_tool()` exactly; no whole model or reconstructed
+surrogate. The rehydrated native proof input must serialize to identical bytes
+before any writer runs. A mismatch here stops acquisition, regardless of
+native exact-analyzer validity. Do not normalize the snapshot or proceed to
+reader/CUT on that result without a separately qualified identity method.
+All subprocesses pin OMP/BLAS/MKL thread environment to one; low-level
+kernel parallelism remains explicitly disabled per process.
