@@ -1,6 +1,6 @@
 import hashlib,json,os,sys,tempfile,unittest
 from pathlib import Path
-from runner import checked_copy,run_stage,write,new_dir,require,PREFIXES,mesh_diagnostic_status
+from runner import checked_copy,run_stage,write,new_dir,require,PREFIXES,mesh_diagnostic_status,key_request
 class RunnerTests(unittest.TestCase):
     def test_source_digest_and_traversal(self):
         with tempfile.TemporaryDirectory()as d:
@@ -26,6 +26,16 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(mesh_diagnostic_status(True,10,hit,[]),"HOLD_BOUNDS_OR_WITNESS")
         self.assertEqual(mesh_diagnostic_status(False,10,hit,hit),"HOLD_BOUNDS_OR_WITNESS")
         self.assertEqual(mesh_diagnostic_status(True,10,hit,hit),"MESH_DIAGNOSTIC_PASS")
+    def test_lane_specific_key_request(self):
+        self.assertEqual(key_request("historical","extended54","center",6),{"requested_keys":6})
+        for preset,n in (("narrow36",18),("wide36",18),("extended54",27)):
+            for parts in ("right","left","right,center","left,right,center"):
+                self.assertEqual(key_request("joined",preset,parts,21),{"requested_keys_per_side":n})
+            self.assertEqual(key_request("joined",preset,"center",21),{"requested_keys_per_side":None})
+        self.assertEqual(key_request("compact","extended54","right",21),{"requested_keys_per_side":18})
+        self.assertEqual(key_request("compact","extended54","center",21),{"requested_keys_per_side":None})
+        for lane in ("synthetic","mesh"):
+            self.assertEqual(key_request(lane,"extended54","right",21),{})
     def test_fresh_and_prefix(self):
         with tempfile.TemporaryDirectory()as d:
             p=Path(d)/"fresh";new_dir(p)

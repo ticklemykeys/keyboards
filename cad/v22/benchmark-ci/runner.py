@@ -36,6 +36,15 @@ def kill_group(p):
     try:os.killpg(p.pid,signal.SIGKILL)
     except ProcessLookupError:pass
     p.wait()
+def key_request(lane,preset,parts,keys):
+    """Historical --keys is a prefix limit; current parts use the full preset."""
+    if lane=="historical":
+        return {"requested_keys":keys}
+    if lane in ("joined","compact"):
+        sides=set(parts.split(",")) & {"left","right"}
+        count=27 if lane=="joined" and preset=="extended54" else 18
+        return {"requested_keys_per_side":count if sides else None}
+    return {}
 def mesh_diagnostic_status(bounds_pass,removed,marker,void):
     # A closed but uncut stock retains marker points; both positive removal and
     # nonempty, successfully absent source-interior void witnesses are required.
@@ -118,7 +127,7 @@ def current(a,repo,out,work,receipt,env):
             proof=copy_json(source/p/"proof.json",out,f"current-{p}-proof.json")
             require(proof["status"]=="native engineering proof exact raw topology pass" and proof["delivered_STEP_material_equivalence"]["passed"],f"{p} current production source proof did not finish")
             if p in ("left","right"):
-                count=18 if lane=="compact" or a.preset!="extended54" else 27
+                count=key_request(lane,a.preset,a.parts,a.keys)["requested_keys_per_side"]
                 require(len([x for x in proof["rows"] if x.get("stage")=="native key cut"])==count,"current key count")
     receipt["scope"]="current compact source actual route/rim/center" if lane=="compact" else "current joined source lower/rim/center; route not integrated"
 def main():
@@ -136,7 +145,8 @@ def main():
     write(out/"receipt.json",receipt)
     try:
         require(not sys.flags.optimize,"assertions must be enabled")
-        receipt.update(source_commit=exact_checkout(repo),python=platform.python_version(),platform=platform.platform(),machine=platform.machine(),cpu_count=os.cpu_count(),runtime=versions(),preset=a.preset,side=a.side,requested_keys=a.keys,parts=a.parts)
+        receipt.update(source_commit=exact_checkout(repo),python=platform.python_version(),platform=platform.platform(),machine=platform.machine(),cpu_count=os.cpu_count(),runtime=versions(),preset=a.preset,side=a.side,parts=a.parts)
+        receipt.update(key_request(a.lane,a.preset,a.parts,a.keys))
         env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1",GITHUB_SHA=receipt["source_commit"],TMK_NATIVE_TIMING="1")
         env.pop("PYTHONOPTIMIZE",None)
         if a.lane=="historical":

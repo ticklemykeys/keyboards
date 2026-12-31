@@ -92,6 +92,21 @@ jobs:
             mkdir -p "$RUNNER_TEMP/benchmark-receipts"
             printf '%s\n' '{"schema":"tmk.cad.bench.v1","status":"HOLD","scope":"preflight failed before native workload; see job logs"}' > "$RUNNER_TEMP/benchmark-receipts/receipt.json"
           fi
+      - name: Render diagnostic report from receipts (including HOLD)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/benchmark-receipts"
+          tmp=$(mktemp "$dir/report.XXXXXX")
+          trap 'rm -f -- "$tmp"' EXIT
+          if python -B "$GITHUB_WORKSPACE/cad/v22/benchmark-ci/reporter.py" "$dir" > "$tmp"; then
+            mv -- "$tmp" "$dir/report.json"
+          else
+            printf '%s\n' '{"schema":"tmk.cad.benchmark-report.v1","status":"HOLD_REPORTER_ERROR","scope":"receipt reporter failed; see job log"}' > "$tmp"
+            mv -- "$tmp" "$dir/report.json"
+            exit 1
+          fi
       - name: Upload benchmark receipts only (including HOLD)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -235,6 +235,22 @@ def summarize(rows):
             candidates=[q for q in out if q["phase"]==x["phase"] and q["temperature"]==x["temperature"] and q["median_s"] is not None and q[axis] and (q["case"]=="historical-side-prefix" if axis=="cuts" else q["case"] in ("D3","D15","D21","D42"))]
             base=min(candidates,key=lambda q:q[axis]);x["scaling_axis"]=axis;x["baseline_input"]=base[axis];x["input_ratio"]=x[axis]/base[axis];x["time_ratio"]=x["median_s"]/base["median_s"] if base["median_s"] else None
     return out
+def key_provenance(r,lane):
+    if lane=="historical":
+        need("requested_keys_per_side" not in r,"historical receipt contains current side count")
+        return {"requested_keys":r.get("requested_keys"),"key_request_source":"historical-prefix"}
+    if lane in ("joined","compact"):
+        per_side=27 if lane=="joined" and r.get("preset")=="extended54" else 18
+        expected=per_side if set(r["parts"].split(",")) & {"left","right"} else None
+        if "requested_keys_per_side" in r:
+            supplied=r["requested_keys_per_side"]
+            need("requested_keys" not in r and (supplied is None if expected is None else type(supplied)is int and supplied==expected),"current side count mismatch")
+            return {"requested_keys_per_side":expected,"key_request_source":"explicit-current-receipt"}
+        # v1 old producers emitted the historical --keys default even on
+        # full current sides. Retain it solely as source metadata, not a count.
+        return {"requested_keys_per_side":expected,"legacy_requested_keys_not_used":r.get("requested_keys"),"key_request_source":"derived-from-reviewed-legacy-preset"}
+    need("requested_keys_per_side" not in r,"non-side receipt contains current side count")
+    return {"legacy_requested_keys_not_used":r.get("requested_keys")} if "requested_keys" in r else {}
 def analyze(directory):
     r=data(directory/"receipt.json");need(type(r)is dict,"invalid receipt")
     rows=[];status=r.get("status")
@@ -298,7 +314,8 @@ def analyze(directory):
         lane="raw-audit";need(status in ("HOLD","PASS_EXPERIMENT_ONLY") and sha(r.get("source_commit"),40) and type(r.get("runtime"))is dict,"invalid raw provenance");raw_rows(rows,r)
     elif status=="HOLD":return {"status":"HOLD","provenance":"preflight missing","rows":[],"summary":[]}
     else:raise ValueError("unsupported receipt")
-    prov={k:r.get(k) for k in ("source_commit","historical_source","historical_manifest_sha256","runtime","auditor_source_sha256","binary_sha256","preset","side","parts","requested_keys")}
+    prov={k:r.get(k) for k in ("source_commit","historical_source","historical_manifest_sha256","runtime","auditor_source_sha256","binary_sha256","preset","side","parts")}
+    prov.update(key_provenance(r,lane))
     report_status="INCOMPLETE_MEASUREMENTS" if status in ("PASS","PASS_EXPERIMENT_ONLY") and any(x["status"]=="MISSING" for x in rows) else status
     return {"lane":lane,"source_status":status,"status":report_status,"run_state":"RUNNING_SNAPSHOT" if any(x.get("status")=="RUNNING" for x in r.get("stages",[])) else "RECORDED", "provenance":prov,"provenance_key":digest(prov),"host":host(r),"rows":rows,"summary":summarize(rows),"no_cross_run_pooling":True}
 def main():

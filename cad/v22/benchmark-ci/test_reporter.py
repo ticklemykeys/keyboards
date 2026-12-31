@@ -118,6 +118,23 @@ class Report(unittest.TestCase):
             self.assertTrue(opened.call_args.args[1] & os.O_NONBLOCK)
             closed.assert_called_once_with(9)
 
+    def test_workflow_preflight_hold(self):
+        for receipt in ({"schema":"tmk.cad.bench.v1","status":"HOLD","scope":"preflight failed before native workload"},{"status":"HOLD","scope":"preflight or source setup failed"}):
+            with patch.object(b,"data",return_value=receipt):r=b.analyze(Path("fixture"))
+            self.assertEqual(r["status"],"HOLD");self.assertEqual(r["rows"],[]);self.assertEqual(r["summary"],[])
+    def test_lane_key_provenance(self):
+        self.assertEqual(b.key_provenance({"requested_keys":6},"historical"),{"requested_keys":6,"key_request_source":"historical-prefix"})
+        for lane,preset,parts,expected in (("joined","extended54","right",27),("joined","narrow36","left,right,center",18),("joined","wide36","center",None),("compact","extended54","right",18),("compact","narrow36","center",None)):
+            legacy={"preset":preset,"parts":parts,"requested_keys":21}
+            new={"preset":preset,"parts":parts,"requested_keys_per_side":expected}
+            self.assertEqual(b.key_provenance(legacy,lane)["requested_keys_per_side"],expected)
+            self.assertEqual(b.key_provenance(legacy,lane)["legacy_requested_keys_not_used"],21)
+            self.assertEqual(b.key_provenance(new,lane)["requested_keys_per_side"],expected)
+            self.assertEqual(b.key_provenance(new,lane)["key_request_source"],"explicit-current-receipt")
+            with self.assertRaises(ValueError):b.key_provenance(dict(new,requested_keys_per_side=21),lane)
+            with self.assertRaises(ValueError):b.key_provenance(dict(new,requested_keys=21),lane)
+        with self.assertRaises(ValueError):b.key_provenance({"requested_keys":6,"requested_keys_per_side":18},"historical")
+        self.assertEqual(b.key_provenance({"requested_keys":21},"mesh"),{"legacy_requested_keys_not_used":21})
     def test_current_nested(self):
         k={"event":"stage_call","function":"cut","caller":"component","line":71,"context":{"i":1}}
         rows=[]
