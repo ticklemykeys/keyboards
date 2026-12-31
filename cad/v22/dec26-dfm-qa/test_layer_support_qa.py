@@ -109,4 +109,48 @@ class TestScreen(unittest.TestCase):
         self.assertTrue(out.is_file())
         b=subprocess.run(args+['--fail-on-review'],capture_output=True,text=True);self.assertEqual(b.returncode,1,b.stderr)
 
+class TestDesignedSupportGapRaster(unittest.TestCase):
+    """Synthetic sampled occupancy only; not a CAD part or print qualification."""
+    def profile(self, support_reaches_preceding_layer):
+        from unittest.mock import patch
+        import numpy as np
+        # The existing .2mm/.1mm screen defaults, not new design dimensions.
+        # Broad side walls and a separate central support with two-cell
+        # lateral spaces. In the gap trial the support terminates a whole
+        # sampled layer below the first roof; walls remain occupied.
+        walls=np.zeros((12,40),dtype=bool)
+        walls[:,:8]=True;walls[:,32:]=True
+        support=np.zeros_like(walls);support[:,10:30]=True
+        base=walls|support
+        predecessor=base if support_reaches_preceding_layer else walls
+        roof=np.ones_like(walls)
+        grid={'origin_xyz_mm':[.05,.05,.1], 'dimensions_xyz':[40,12,3],
+              'total_sample_count':1440,'max_chunk_depth':1}
+        samples=iter(enumerate((base,predecessor,roof)))
+        with patch.object(qa,'section_stream',return_value=(grid,samples)):
+            return qa.profile_screen(None,([0,0,0],[4,1.2,.6]),.1,.2,45.,.42,20.,.42,
+                                     6_000_000,600_000_000,8_000_000)
+
+    def test_intentional_support_release_layer_not_bonded_predecessor(self):
+        gap=self.profile(False)
+        contact=self.profile(True)
+        # Both cases retain anchored side walls; this is not the generic
+        # empty-predecessor/floating-island case.
+        self.assertFalse(gap['summary']['any_noninitial_occupied_layer_without_previous_occupied_layer'])
+        self.assertEqual(gap['summary']['robust_section_island_layer_count'],0)
+        roof=next(r for r in gap['risk_layers'] if r['layer_index']==2)
+        self.assertGreater(roof['robust_risk_area_mm2'],0.)
+        self.assertGreater(roof['xy_bridge_candidate_area_mm2'],0.)
+        # A straight bridge candidate must span the full 24-cell void;
+        # earlier support must not silently shorten it. Some roof risk
+        # remains unresolved even where there is a candidate elsewhere.
+        self.assertAlmostEqual(roof['max_candidate_anchored_gap_span_mm'],24*.1,places=6)
+        self.assertGreater(roof['robust_unresolved_area_mm2'],0.)
+        # Hypothetical contact projection control: the central support is
+        # present immediately below the roof, retaining lateral spaces.
+        # This is a numerical contrast, not physical contact/removal proof.
+        self.assertEqual(contact['summary']['nominal_risk_layers'],0)
+        self.assertEqual(contact['summary']['max_candidate_anchored_gap_span_mm'],0.)
+
+
 if __name__=='__main__':unittest.main()
