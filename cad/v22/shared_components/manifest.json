@@ -1,0 +1,186 @@
+{
+  "schema": "tmk.shared_component_lock.v1",
+  "reference_repository": "ticklemykeys/keyboards",
+  "reference_commit": "de4b448d85098906a2c27c49f44d09f434846ec9",
+  "scope": "Source-only lock; existing variant-local paths retained. No generated CAD, imports or layout changes; historical pins never rewritten.",
+  "components": [
+    {
+      "id": "mx_v9a.assemble_negative_v9",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/assemble_negative_v9.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/assemble_negative_v9.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/assemble_negative_v9.py"
+      ],
+      "git_blob_sha1": "9652781a81be7ae435d32bcf4072916f1b3fd830"
+    },
+    {
+      "id": "mx_v9a.audit_raw_stl",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/audit_raw_stl.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/audit_raw_stl.py",
+        "cad/v22/dec26-compact-full-source-ci/audit_raw_stl.py"
+      ],
+      "git_blob_sha1": "336df54aa9029ce9736aea76ff7dfc27629074a5"
+    },
+    {
+      "id": "mx_v9a.pin_tools",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/pin_tools.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/pin_tools.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/pin_tools.py"
+      ],
+      "git_blob_sha1": "35f1a713446e9b16a75bef5183c1a9dfb5e0b4f3"
+    },
+    {
+      "id": "mx_v9a.rail_web_v9",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/rail_web_v9.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/rail_web_v9.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/rail_web_v9.py"
+      ],
+      "git_blob_sha1": "6b70a1cb4c3a0078c16f9f8c02a88d7fef389ab8"
+    },
+    {
+      "id": "mx_v9a.seat_upper",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/seat_upper.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/seat_upper.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/seat_upper.py"
+      ],
+      "git_blob_sha1": "9905bb7ccf527f3a49b8f617766e242e0bacf38c"
+    },
+    {
+      "id": "mx_v9a.serial_ops",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/serial_ops.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/serial_ops.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/serial_ops.py"
+      ],
+      "git_blob_sha1": "a5fccfb5b9729f5ddbb10a993c03f3c467d5a4c4"
+    },
+    {
+      "id": "mx_v9a.socket_base",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_base.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/socket_base.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/socket_base.py"
+      ],
+      "git_blob_sha1": "2c27827077870da1dfb14637fd97d99327e2380b"
+    },
+    {
+      "id": "mx_v9a.socket_junctions_v5",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_junctions_v5.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/socket_junctions_v5.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/socket_junctions_v5.py"
+      ],
+      "git_blob_sha1": "c7f4058bc92138b6ce7b8c451b8040b2dde0fc05"
+    },
+    {
+      "id": "mx_v9a.socket_profile",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/socket_profile.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/socket_profile.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/socket_profile.py"
+      ],
+      "git_blob_sha1": "a050a0fa792b3e3c3f5974fcb82badecb844bcc0"
+    },
+    {
+      "id": "mx_v9a.wire_exit",
+      "canonical": "cad/v22/dec25-swarm/case-full-42/lower-v9a/wire_exit.py",
+      "aliases": [
+        "cad/v22/dec26-joined-family-full-source-ci/lower_v9/wire_exit.py",
+        "cad/v22/dec26-compact-full-source-ci/lower_v9/wire_exit.py"
+      ],
+      "git_blob_sha1": "e93d50f856a1f813ea4af8b11fb8fc4b69c778bb"
+    },
+    {
+      "id": "joined_common.cap_well_round",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/cap_well_round.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/cap_well_round.py"
+      ],
+      "git_blob_sha1": "741df13f3b3e7cbc5923d1b447afe4fd1689000e"
+    },
+    {
+      "id": "joined_common.case_outer",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/case_outer.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/case_outer.py"
+      ],
+      "git_blob_sha1": "8a7497916971fbcae16a5a0d852fef599fadf363"
+    },
+    {
+      "id": "joined_common.family",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/family.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/family.py"
+      ],
+      "git_blob_sha1": "4e4e2783da942fafb6c828feaeef2f41244c21c0"
+    },
+    {
+      "id": "joined_common.family_proof",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/family_proof.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/family_proof.py"
+      ],
+      "git_blob_sha1": "d16b295dcef627ef5dba3f082d9ba62e14f11c2e"
+    },
+    {
+      "id": "joined_common.family_rim",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/family_rim.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/family_rim.py"
+      ],
+      "git_blob_sha1": "d9e18aa9f9e6ab1183294e8838ba054a15b64fdc"
+    },
+    {
+      "id": "joined_common.layout_exact",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/layout_exact.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/layout_exact.py"
+      ],
+      "git_blob_sha1": "2c06c6daef03d4635fbb85d3e6b5a3937b15d140"
+    },
+    {
+      "id": "joined_common.print_geometry",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/print_geometry.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/print_geometry.py"
+      ],
+      "git_blob_sha1": "91057cad677da136810fbbf1710a3e3f2bd7b927"
+    },
+    {
+      "id": "joined_common.seam_native",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/seam_native.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/seam_native.py"
+      ],
+      "git_blob_sha1": "008d50df1d1639666997015a70c99ce9c7b8f00a"
+    },
+    {
+      "id": "joined_common.seat_upper",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/seat_upper.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/seat_upper.py"
+      ],
+      "git_blob_sha1": "f5acd92f67a51a7d7017a534e99c575b1a620b15"
+    },
+    {
+      "id": "joined_common.split_stock",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/split_stock.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/split_stock.py"
+      ],
+      "git_blob_sha1": "81de8c87b876550002d61179937fbea7fe9f52ab"
+    },
+    {
+      "id": "joined_common.thumb_cleanup",
+      "canonical": "cad/v22/dec26-joined-family-full-source-ci/thumb_cleanup.py",
+      "aliases": [
+        "cad/v22/dec26-compact-full-source-ci/thumb_cleanup.py"
+      ],
+      "git_blob_sha1": "0634572e035f0bcc7203684a6a111a65d9472f4e"
+    }
+  ]
+}
