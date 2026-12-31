@@ -118,6 +118,27 @@ class GeometryTest(unittest.TestCase):
         for p in paths:
             want={q.line for q in paths if qa.overlap(p,q)}
             self.assertEqual(want,{q.line for q in idx.query(p) if qa.overlap(p,q)})
+    def test_spatial_components_match_brute_force_and_scale_sparse(self):
+        import random
+        rng=random.Random(217)
+        paths=[]
+        for i in range(150):
+            x,y=rng.uniform(-10,10),rng.uniform(-10,10)
+            paths.append(qa.PathMove(i,(x,y),(x+rng.uniform(-1,1),y+rng.uniform(-1,1)),.2,.2,.42,"Outer wall",1))
+        remaining=set(range(len(paths))); expected=set()
+        while remaining:
+            todo=[remaining.pop()]; seen=set(todo)
+            while todo:
+                i=todo.pop()
+                hits={j for j in remaining if qa.overlap(paths[i],paths[j])}
+                remaining-=hits; seen|=hits;todo+=list(hits)
+            expected.add(frozenset(seen))
+        self.assertEqual(expected,{frozenset(p.line for p in g) for g in qa.group_paths(paths)})
+        sparse=[qa.PathMove(i,(i*2,0),(i*2+.2,0),.2,.2,.42,"Outer wall",1) for i in range(1600)]
+        # Nominal all-pairs count exceeds old budget, actual spatial candidates do not.
+        report=qa.first_and_prior(sparse)
+        self.assertEqual(len(report["first_component_path_counts"]),1600)
+        self.assertEqual(report["exact_comparisons"],0)
     def test_nonadjacent_height_unknown(self):
         p=parse(START+layer(.2)+role()+line(0,0,1,0)+layer(.6)+role()+line(0,0,1,0))
         self.assertEqual(qa.first_and_prior(p)["later_layers"][0]["status"],"UNKNOWN")

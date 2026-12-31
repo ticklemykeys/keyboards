@@ -278,20 +278,43 @@ def overlap(a, b):
     return segment_distance(a.a, a.b, b.a, b.b) < (a.width+b.width)/2-EPS
 
 
-def group_paths(paths):
-    n = len(paths)
-    if n*(n-1)//2 > MAX_PAIR_TESTS:
-        raise Unknown("pair budget exceeded; use a smaller region")
-    parent = list(range(n))
+class ComparisonBudget:
+    def __init__(self):
+        self.candidates = 0
+        self.exact = 0
+
+    def visit(self, candidates):
+        self.candidates += len(candidates)
+        if self.candidates > MAX_PAIR_TESTS * 20:
+            raise Unknown("spatial candidate budget exceeded; use a smaller region")
+        return candidates
+
+    def test(self, fn, *args):
+        self.exact += 1
+        if self.exact > MAX_PAIR_TESTS:
+            raise Unknown("exact comparison budget exceeded; use a smaller region")
+        return fn(*args)
+
+
+def group_paths(paths, budget=None):
+    budget = budget or ComparisonBudget()
+    parent = list(range(len(paths)))
+    index = FootprintIndex()
     def find(i):
         while i != parent[i]:
             parent[i] = parent[parent[i]]
             i = parent[i]
         return i
-    for i in range(n):
-        for j in range(i):
-            if overlap(paths[i], paths[j]):
+    positions = {}
+    for i, p in enumerate(paths):
+        if p.line in positions:
+            raise Unknown("duplicate deposited line identity")
+        for q in budget.visit(index.query(p)):
+            j = positions[q.line]
+            if find(i) != find(j) and budget.test(overlap, p, q):
                 parent[find(i)] = find(j)
+        positions[p.line] = i
+        index.add(p)
     clusters = defaultdict(list)
     for i, p in enumerate(paths):
         clusters[find(i)].append(p)
@@ -366,29 +389,32 @@ def first_and_prior(paths):
     for p in paths:
         layers[p.z].append(p)
     zs = sorted(layers)
-    first = group_paths(layers[zs[0]])
+    budget = ComparisonBudget()
+    first = group_paths(layers[zs[0]], budget)
     report = {"status": "DIAGNOSTIC", "first_z_mm": zs[0],
               "first_component_path_counts": sorted((len(g) for g in first), reverse=True),
               "min_first_width_mm": min(p.width for p in layers[zs[0]]),
               "later_layers": []}
-    budget = 0
     for z0,z1 in zip(zs,zs[1:]):
         prev,cur = layers[z0],layers[z1]
         heights = {p.height for p in cur}
         if len(heights) != 1 or None in heights or abs(z1-z0-next(iter(heights))) > EPS:
             report["later_layers"].append({"z": z1, "status":"UNKNOWN", "reason":"not a verified adjacent deposited layer"})
             continue
-        budget += len(cur)*(len(cur)-1)//2 + len(cur)*len(prev)*4
-        if budget > MAX_PAIR_TESTS:
-            raise Unknown("total previous-layer pair budget exceeded; use a smaller region")
-        groups = group_paths(cur)
-        islands = [g for g in groups if not any(overlap(a,b) for a in g for b in prev)]
+        groups = group_paths(cur, budget)
+        index = FootprintIndex()
+        for p in prev:
+            index.add(p)
+        def touches_path(a):
+            return any(budget.test(overlap,a,b) for b in budget.visit(index.query(a)))
+        islands = [g for g in groups if not any(touches_path(a) for a in g)]
         bridge_rows = []
         for p in cur:
             if p.role is None or "bridge" not in p.role.casefold():
                 continue
             def touches(pt):
-                return any(math.sqrt(point_dist_sq(pt,b.a,b.b)) < (p.width+b.width)/2-EPS for b in prev)
+                point = PathMove(p.line,pt,pt,p.z,p.height,p.width,p.role,p.e)
+                return any(budget.test(overlap,point,b) for b in budget.visit(index.query(point)))
             a,b = touches(p.a),touches(p.b)
             mid = touches(tuple((v+w)/2 for v,w in zip(p.a,p.b)))
             bridge_rows.append({"line": p.line, "endpoint_overlap":[a,b], "midpoint_overlap":mid,
@@ -397,6 +423,8 @@ def first_and_prior(paths):
                 "no_prior_overlap_components": [len(g) for g in islands],
                 "closed_chain_without_prior_overlap": sum(is_closed_chain(g) for g in islands),
                 "labeled_bridge_paths":bridge_rows})
+    report["spatial_candidates"] = budget.candidates
+    report["exact_comparisons"] = budget.exact
     return report
 
 

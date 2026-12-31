@@ -133,3 +133,8 @@ real sliced output or a part file; CI emits only its advisory receipt. The actua
 headless trial is separate, with pinned inputs and report kept locally. No private
 models, settings, or detailed print logs are included in this source-only prototype.
 
+
+First/previous layer connectivity uses a conservative nominal bead AABB grid
+with exact capsule overlap after candidate retrieval. It counts candidate visits
+and exact comparisons instead of rejecting on a hypothetical all-pairs cost.
+The explicit finite budgets still return UNKNOWN, never a physical pass.
