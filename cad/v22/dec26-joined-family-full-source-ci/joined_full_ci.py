@@ -102,11 +102,15 @@ def component(out,h):
   t0=tick();well,_=build_rounded_well(FAMILY);lap('center well build',t0)
  if h!='center':
   t0=tick();s=load(p/f'{h}-well.step');lap('load well-cut stock',t0)
+  # Keep the original before-volume after current marker Common. Only
+  # reuse the fresh post-volume for the signed-loss gate and record.
   for i,k in enumerate(KEYS):
-   t0=tick();a=placed(t,k,h);w=marker(k,h);before=overlap(s,w);bv=s.Volume();lap(f'key {i+1} placement marker before and volume',t0)
+   t0=tick();a=placed(t,k,h);w=marker(k,h);before=vol(common(s,w));lap(f'key {i+1} placement marker before',t0)
+   t0=tick();bv=s.Volume();lap(f'key {i+1} before side body volume',t0)
    t0=tick();z=cut(s,a);lap(f'key {i+1} native cut',t0)
-   t0=tick();assert valid(z);after=overlap(z,w);assert abs(before-after)<1e-7 and abs(after-w.Volume())<1e-7 and bv-z.Volume()>1e-6;lap(f'key {i+1} validity marker after and signed loss',t0)
-   t0=tick();record(dict(stage='native key cut',hand=h,key=i+1,removed_mm3=bv-z.Volume(),marker_before_mm3=before,marker_after_mm3=after,marker_expected_mm3=w.Volume(),valid=True,solids=1));s=z;lap(f'key {i+1} record and volume',t0)
+   t0=tick();assert valid(z);after=vol(common(z,w));assert abs(before-after)<1e-7 and abs(after-w.Volume())<1e-7;lap(f'key {i+1} validity marker after',t0)
+   t0=tick();zv=z.Volume();removed=bv-zv;assert removed>1e-6;lap(f'key {i+1} fresh side body volume and signed loss',t0)
+   t0=tick();record(dict(stage='native key cut',hand=h,key=i+1,removed_mm3=removed,marker_before_mm3=before,marker_after_mm3=after,marker_expected_mm3=w.Volume(),valid=True,solids=1));s=z;lap(f'key {i+1} record',t0)
    if (i+1)%3==0:
     t0=tick();save_shape(s,d/f'checkpoint-{i+1:02}.step');lap(f'checkpoint {i+1} STEP',t0)
   # All actual retained marker evidence above; later source cuts exactly
