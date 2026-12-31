@@ -1,0 +1,29 @@
+; Hand-authored synthetic smoke, not real sliced printer output
+G21
+G90
+M83
+G92 E0
+G1 X0 Y0 Z0.2
+; Z_HEIGHT: 0.2
+; LAYER_HEIGHT: 0.2
+; FEATURE: Outer wall
+; LINE_WIDTH: 0.42
+G1 X1 Y0 E1
+G1 X4 Y0
+G1 X5 Y0 E1
+; CHANGE_LAYER
+; Z_HEIGHT: 0.4
+; LAYER_HEIGHT: 0.2
+G1 Z0.4
+; FEATURE: Overhang wall
+; LINE_WIDTH: 0.42
+G1 X10 Y10
+G1 X11 Y10 E1
+G1 X11 Y11 E1
+G1 X10 Y11 E1
+G1 X10 Y10 E1
+; FEATURE: Bridge
+; LINE_WIDTH: 0.42
+G1 X0.5 Y0
+G1 X4.5 Y0 E1
+

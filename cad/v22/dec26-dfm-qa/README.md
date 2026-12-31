@@ -78,3 +78,10 @@ python -B cad/v22/overnight-slice-checks/support_gap_layers.py 0p15.3mf 0p2.3mf 
 Prior actual A1 PLA Basic 0.2 mm slice gave the same 0.20 mm gap for all 0.15/0.20/0.25 nominal models; 0.08 mm gave 0.16/0.24/0.32. These are toolpath heights, not fused/cleanly removable proof. Print the local fit plate, alignment, wire and support gaps using the same real settings, check physical sag, fusing, engagement, fit, seam step, wire insertion, and repeat assembly before a full case.
 
 Primary references: [Bambu A1 technical data](https://store.bblcdn.com/s7/default/be1cfa84d0bd42dfb72d44cd16c1c907/A1_Spec_EN_1214.pdf), [Bambu PLA Basic technical data](https://store.bblcdn.com/s1/default/58b85d0f3db94878854a28fdb8a0006e/Bambu_PLA_Basic_Technical_Data_Sheet.pdf), [Prusa FDM modeling guidance](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135), [SPIROL printed insert design research](https://www.spirol.com/resources/white-papers/how-to-select-a-threaded-insert-for-your-3d-printed-assembly/), [experimental FDM insert pull-out study](https://www.mdpi.com/2504-4494/7/1/42). Manufacturer bridge limits are lab material benchmarks, not product release criteria.
+
+## Sliced-path advisory shadow candidate
+
+See [Sliced extrusion-path QA](SLICED-PATH-QA.md) for independent commanded-extrusion
+checks, explicit printer-frame/role inputs, metadata and warning receipts. This
+prototype is not the missing historical support replay and does not replace the
+native geometry or physical print gates.
