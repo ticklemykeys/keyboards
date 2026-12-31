@@ -1,0 +1,104 @@
+name: Opt-in CAD benchmark (engineering only)
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Benchmark lane (historical is the actual Joined42 source)
+        type: choice
+        options: [historical, joined, compact, synthetic, mesh]
+        default: historical
+      side:
+        description: Historical side
+        type: choice
+        options: [right, left]
+        default: right
+      keys:
+        description: Historical prefix limit (3/6/12/18/21 milestones)
+        type: choice
+        options: ['3', '6', '12', '18', '21']
+        default: '21'
+      preset:
+        description: Current joined source family (ignored in other lanes)
+        type: choice
+        options: [narrow36, wide36, extended54]
+        default: narrow36
+      parts:
+        description: Current source bodies to generate; start with right or center
+        type: choice
+        options: [right, left, center, 'right,center', 'left,right,center']
+        default: 'right,center'
+permissions:
+  contents: read
+concurrency:
+  group: cad-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      LANE: ${{ inputs.lane }}
+      SIDE: ${{ inputs.side }}
+      KEYS: ${{ inputs.keys }}
+      PRESET: ${{ inputs.preset }}
+      PARTS: ${{ inputs.parts }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: inputs.lane == 'historical'
+        with:
+          repository: WaylonWalker/zmk-config-42block
+          ref: 0989d33044b78c8971b11deb6ee480182a7f092d
+          path: .benchmark-historical
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Pin source-native dependencies
+        run: |
+          python -m pip install -r cad/v22/dec26-dfm-qa/requirements.txt
+      - name: Verify pinned Sculta release if requested
+        if: inputs.lane == 'mesh'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/sculta-bench"
+          cd "$RUNNER_TEMP/sculta-bench"
+          curl --fail --location --max-time 120 --output release.tar.gz https://github.com/wrong-nebula/sculta/releases/download/v0.6.0/sculta-linux-x86_64-musl.tar.gz
+          echo '60230f20dfc6f1474a45084d6529aa972d3f99ad74d78e13446e5ce0f9fa7345  release.tar.gz' | sha256sum -c -
+          tar -xzf release.tar.gz -- sculta
+          echo '91d11f6c9a3937fb8270a67e3764d97b7f7d05cb6aa3e0a5afdb641c952fcd9c  sculta' | sha256sum -c -
+      - name: Verify benchmark harness
+        run: python -B -m unittest discover -s cad/v22/benchmark-ci -p 'test_*.py'
+      - name: Run selected workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--repo "$GITHUB_WORKSPACE" --lane "$LANE" --side "$SIDE" --keys "$KEYS" --preset "$PRESET" --parts "$PARTS" --output "$RUNNER_TEMP/benchmark-receipts" --work "$RUNNER_TEMP/benchmark-geometry")
+          if [[ "$LANE" == historical ]]; then args+=(--historical "$GITHUB_WORKSPACE/.benchmark-historical"); fi
+          if [[ "$LANE" == mesh ]]; then args+=(--sculta "$RUNNER_TEMP/sculta-bench/sculta"); fi
+          python -B -u cad/v22/benchmark-ci/runner.py "${args[@]}"
+      - name: Record preflight failure if runner never reached
+        if: always()
+        shell: bash
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/benchmark-receipts/receipt.json" ]]; then
+            mkdir -p "$RUNNER_TEMP/benchmark-receipts"
+            printf '%s\n' '{"schema":"tmk.cad.bench.v1","status":"HOLD","scope":"preflight failed before native workload; see job logs"}' > "$RUNNER_TEMP/benchmark-receipts/receipt.json"
+          fi
+      - name: Upload benchmark receipts only (including HOLD)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cad-bench-${{ inputs.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/benchmark-receipts/*.json
+            ${{ runner.temp }}/benchmark-receipts/*.log
+          if-no-files-found: error
+          retention-days: 14
