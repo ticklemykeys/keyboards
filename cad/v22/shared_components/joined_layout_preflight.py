@@ -45,6 +45,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",required=True,type=Path)
     p.add_argument("--mode",choices=("canonical","legacy"),default="canonical")
+    p.add_argument("--canonical-outer",action="store_true",
+                   help="also use the canonical outer stock module in this isolated dry-run")
     args=p.parse_args()
     root=args.root.resolve(strict=True)
     # Only this trusted adapter directory becomes importable. No variant root
@@ -76,6 +78,12 @@ def main():
         # imports. No production alias changes or library-process injection.
         sys.modules["layout_exact"]=canonical
         del sources["layout_exact"]
+    if args.canonical_outer:
+        from outer_stock_adapter import outer_module
+        outer=outer_module(root,lock_path)
+        require("case_outer" not in sys.modules,"unexpected legacy outer import")
+        sys.modules["case_outer"]=outer
+        del sources["case_outer"]
     finder=LockedSourceFinder(sources)
     sys.meta_path.insert(0,finder)
     entry=importlib.import_module("joined_full_ci")
@@ -83,12 +91,32 @@ def main():
     split=importlib.import_module("split_stock")
     well=importlib.import_module("cap_well_round")
     layout=sys.modules["layout_exact"]
+    seam=importlib.import_module("seam_native")
+    outer=sys.modules["case_outer"]
     require(family.Layout is split.Layout is entry.Layout is layout.Layout,
             "layout class identity mismatch")
     require(family.exact42 is well.layout is layout.build and
             family.rotate is split.rotate is layout.rotate,"layout function identity mismatch")
     require(entry.build_layout is family.build_layout and
             entry.family_spec is family.family_spec,"preparation consumer identity mismatch")
+    # Actual unchanged current source bindings. family_spec calls
+    # stock_parameters, which uses Outer defaults, and stock_outline;
+    # other identities prove binding, not execution of geometry.
+    require(family.Outer is split.Outer is entry.Outer is outer.Outer,
+            "outer stock class identity mismatch")
+    require(family.outer_build is seam.stock is outer.build and
+            family.stock_outline is outer.outline and entry.build_stock is family.build_stock,
+            "outer stock function identity mismatch")
+    require(split.check is outer.check and split.wrist_tool is outer.wrist_tool and
+            split.outer_perimeter is outer.outer_perimeter and split.uniq is outer.uniq,
+            "split stock helper identity mismatch")
+    require(type(family.family_spec.__defaults__[2]) is outer.Outer and
+            type(family.stock_parameters.__defaults__[2]) is outer.Outer,
+            "outer stock default parameter identity mismatch")
+    if args.canonical_outer:
+        require(outer.__name__.startswith("_tmk_shared_case_outer_"),"canonical outer module not consumed")
+    else:
+        require(outer.__name__=="case_outer","legacy outer fixture not consumed")
     require(not any(str(root/JOINED)==v for v in sys.path),"variant path leaked")
     if args.mode=="canonical":
         require(layout.__name__.startswith("_tmk_shared_layout_exact_"),"canonical module not consumed")
@@ -109,6 +137,9 @@ def main():
       "lock_sha256":hashlib.sha256(lock_path.read_bytes()).hexdigest(),
       "entry_git_blob":ENTRY_SHA,"layout_source_blob":rows["joined_common.layout_exact"]["git_blob_sha1"],
       "module_identity":layout.__name__,"all_consumer_bindings_same":True,
+      "canonical_outer":args.canonical_outer,"outer_module_identity":outer.__name__,
+      "outer_source_blob":rows["joined_common.case_outer"]["git_blob_sha1"],
+      "outer_consumer_bindings_same":True,
       "joined_source_loaded_without_variant_syspath":True,"presets":results},indent=2,allow_nan=False))
 
 if __name__=="__main__":main()

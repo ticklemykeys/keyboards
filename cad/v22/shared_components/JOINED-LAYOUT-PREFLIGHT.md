@@ -5,6 +5,19 @@ layout adapter and manifest:
 
     python -I -B cad/v22/shared_components/joined_layout_preflight.py --root . --mode canonical
     python -I -B cad/v22/shared_components/joined_layout_preflight.py --root . --mode legacy
+    python -I -B cad/v22/shared_components/joined_layout_preflight.py --root . --mode canonical --canonical-outer
+    python -I -B cad/v22/shared_components/joined_layout_preflight.py --root . --mode legacy --canonical-outer
+
+The optional --canonical-outer binds the approved case_outer adapter via the
+same isolated-process bridge, independent of the layout mode. Default behavior
+is unchanged: canonical layout and legacy outer. It verifies exact class and
+function identity across family, split_stock, seam_native and the current
+joined entry; it also checks the family's original default Outer instances.
+The actual dry-run executes stock_parameters and stock_outline through
+family_spec, not build_stock, wrist_tool or any geometry. Other identities
+only establish import wiring. The output includes outer module identity and
+source blob. All four mode combinations are compared for exact preparation
+metadata/layout parity. No lower V9a source alias is changed.
 
 This is an additive **layout-only** preparation entry. It calls the actual
 joined_full_ci entry's build_layout and family_spec, the same computations
