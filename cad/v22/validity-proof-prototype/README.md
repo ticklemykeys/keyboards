@@ -48,3 +48,28 @@ explicitly approved.
 
 Primary reference:
 https://github.com/Open-Cascade-SAS/OCCT/blob/V7_8_1/src/BRepCheck/BRepCheck_Analyzer.cxx
+
+## Expanded contextual qualification
+
+Run on the clean public source checkout with exact reference files:
+
+```sh
+python -B qualify_context.py
+```
+
+One fresh subprocess per fixture, a 25-second cap per child, stop at the
+first failure or timeout. The source fixture functions are the current public
+M4 flat-roof tool, rounded switch seat, and lower center pin annulus at
+33750eab8f9f8cc8c12551d653d302fc6343481c. This is not a replay of the earlier
+common6 recess experiment. The synthetic adversaries include nonidentity
+placement, shared TShape at distinct locations, actual shared split face in
+ordinary/nested compounds, tangent compound, valid raw degenerate polar
+edges and an invalid open solid.
+
+The original reference is imported directly from the pinned source and its
+verdict compared against the candidate on independently acquired native
+binary copies. Source fixtures must first validate with the original.
+Each alternating timing pair uses a fresh copy and checks the entire native
+binary representation before and after, excluding snapshot time from
+validation timing. Keep receipts and timing output private. No board model,
+STEP delivery, production validity policy or raw mesh is qualified here.
