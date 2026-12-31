@@ -47,6 +47,9 @@ def main():
     p.add_argument("--mode",choices=("canonical","legacy"),default="canonical")
     p.add_argument("--canonical-outer",action="store_true",
                    help="also use the canonical outer stock module in this isolated dry-run")
+    display=p.add_mutually_exclusive_group()
+    display.add_argument("--display-export",nargs=2,metavar=("PRESET","MODE"))
+    display.add_argument("--display-validate",nargs=2,metavar=("PRESET","MODE"))
     args=p.parse_args()
     root=args.root.resolve(strict=True)
     # Only this trusted adapter directory becomes importable. No variant root
@@ -122,6 +125,27 @@ def main():
         require(layout.__name__.startswith("_tmk_shared_layout_exact_"),"canonical module not consumed")
     else:
         require(layout.__name__=="layout_exact","legacy fixture not consumed")
+    if args.display_export or args.display_validate:
+        from cad_display import (PIN,FAMILY,LAYOUT,check_scope,export_display,
+                                 validate_display,decode_json)
+        require(lock["reference_commit"]==PIN and
+                rows["joined_common.family"]["git_blob_sha1"]==FAMILY and
+                rows["joined_common.layout_exact"]["git_blob_sha1"]==LAYOUT,
+                "display source pins do not match reviewed lock")
+        preset,mode=args.display_export or args.display_validate
+        check_scope(preset,mode)
+        # Actual locked family function. No caller-supplied locations, mapping,
+        # paths, embedded source, matrix, or physical fit claims.
+        locations=family.locations(preset)
+        require(entry.locations is family.locations,"display source callable mismatch")
+        if args.display_export:
+            result=export_display(preset,mode,locations)
+            require(validate_display(result,preset,mode,locations)=="display-only",
+                    "export self-validation failed")
+        else:
+            result={"status":validate_display(decode_json(sys.stdin.read()),preset,mode,locations)}
+        print(json.dumps(result,indent=2,allow_nan=False))
+        return
     results={}
     for name,f in entry.PRESETS.items():
         # Same two pure calls used by actual main()/prepare(). original42 is
