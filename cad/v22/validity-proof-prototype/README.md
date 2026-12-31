@@ -73,3 +73,30 @@ Each alternating timing pair uses a fresh copy and checks the entire native
 binary representation before and after, excluding snapshot time from
 validation timing. Keep receipts and timing output private. No board model,
 STEP delivery, production validity policy or raw mesh is qualified here.
+
+## Independent direction scheduling (synthetic only)
+
+```sh
+python -B test_schedule.py -v
+python -B directional_schedule.py
+```
+
+Both arms launch fresh independent interpreters for the two directions.
+One arm launches serially, the other concurrently using two supervisory
+threads. Each process verifies exact operand bytes, independently reads
+both binary native solids, uses the pinned diagnostic low-level BOP
+configuration with non-destructive processing, and captures its actual
+kernel report. The candidate is compared against the serial arm's exact
+residual class and result serialization. Failed/missing receipts, nonzero
+exit, timeout, duplicate worker identity, operand mutation or unexpected
+classification remain HOLD. Each worker has a 25-second cap. The only
+actual geometry controls are tiny independently constructed equal boxes
+and partially overlapping equal-volume boxes; the latter are expected to
+be non-equivalent.
+
+The low-level diagnostic BOP is not a replay of the production CadQuery
+wrapper. This tests scheduling mechanics, not STEP fidelity or curved
+material equivalence. Process startup dominates these tiny preliminary
+cases; do not extrapolate timing to a full CAD component. Do not run the
+held full-board STEP comparison. No prior failure is waived. Keep receipts,
+hashes and timing logs private.
