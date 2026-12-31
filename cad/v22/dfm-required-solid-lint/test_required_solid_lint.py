@@ -1,5 +1,6 @@
 from copy import deepcopy
 import json, math, pathlib, subprocess, sys, tempfile, unittest
+from unittest.mock import patch
 
 from required_solid_lint import SCHEMA, REPORT_SCHEMA, FRAME, safe_analyze
 
@@ -148,6 +149,22 @@ class TestCoverage(unittest.TestCase):
         x=fixture();x["section"]["required_rois"]=[box(20,20,40,40)];self.assertEqual(report(x)["status"],"UNKNOWN")
         x=fixture();x["geometry_tolerance_mm"]=2;self.assertEqual(report(x)["status"],"UNKNOWN")
         x=fixture();x["planned"]["gcode_sha256"]="bad";self.assertEqual(report(x)["status"],"UNKNOWN")
+
+    def test_spatial_index_exact_equivalence_to_all_candidates(self):
+        class AllIndices:
+            def __init__(self, lines): self.n=len(lines)
+            def query(self, geom): return list(range(self.n))
+        cases=[fixture()]
+        x=fixture();x["planned"]["paths"].pop();cases.append(x)
+        x=fixture();x["planned"]["paths"].append(path(3,[7,.3],[7,.9]));cases.append(x)
+        x=fixture();x["planned"]["paths"].append(path(3,[7,.3],[10,.31]));cases.append(x)
+        x=fixture();x["planned"]["paths"].append(path(3,[20,20],[40,20]));cases.append(x)
+        for x in cases:
+            with self.subTest(x=x):
+                indexed=report(x)
+                with patch("required_solid_lint.shapely.STRtree",side_effect=AllIndices):
+                    all_candidates=report(x)
+                self.assertEqual(indexed,all_candidates)
 
     def test_cli_actual_entry_and_svg_no_overwrite(self):
         script=pathlib.Path(__file__).with_name("required_solid_lint.py")

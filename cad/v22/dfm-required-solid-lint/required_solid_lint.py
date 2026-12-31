@@ -169,7 +169,7 @@ def hit_points(g):
         return [p for q in g.geoms for p in hit_points(q)]
     return []
 
-def transect_report(raw, required, core, lines, geom_tol):
+def transect_report(raw, required, core, lines, geom_tol, line_index=None):
     keys(raw,("id","a","b","min_crossings"),label="transect")
     name=identifier(raw["id"],"transect.id")
     a=point(raw["a"],"transect.a")
@@ -188,7 +188,11 @@ def transect_report(raw, required, core, lines, geom_tol):
     # A transverse crossing count is diagnostic, not a bead-strength test.
     # Collinear overlap, crossing at uncertain section edge, or indistinct
     # close hits cannot reliably determine independent tracks.
-    for line,w in lines:
+    candidate_indices = sorted(int(i) for i in line_index.query(t)) if line_index is not None else range(len(lines))
+    # STRtree bounding-box query is a conservative candidate filter. Retain
+    # all exact intersections and diagnostic ambiguity checks below.
+    for i in candidate_indices:
+        line,w=lines[i]
         isect=t.intersection(line)
         if actual_line_parts(isect):
             return dict(base,status="UNKNOWN",reason="planned path collinear with transect")
@@ -299,8 +303,10 @@ def analyze(inp):
     demand(all(g.is_valid for g in (cn,co,ci,robust,nominal_gap,possible)),"invalid planar overlay; no geometry repair")
     rows,n= find_component_details(robust)
     trs=[]; tr_ids=set()
-    for item in array(inp.get("transects",[]),"transects",MAX_TRANSECTS):
-        tr=transect_report(item,target,core,lines,tol)
+    planned_transects=array(inp.get("transects",[]),"transects",MAX_TRANSECTS)
+    line_index=shapely.STRtree([line for line,_ in lines]) if planned_transects and lines else None
+    for item in planned_transects:
+        tr=transect_report(item,target,core,lines,tol,line_index)
         demand(tr["id"] not in tr_ids,"duplicate transect id")
         tr_ids.add(tr["id"]); trs.append(tr)
     # Tiny residuals are counted in numerical metrics, not silently removed;
