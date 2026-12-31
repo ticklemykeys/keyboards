@@ -437,13 +437,27 @@ class FootprintIndex:
         self.insertions=0
     @classmethod
     def keys(cls,p):
-        r=p.width/2
-        low=[math.floor(min(a,b)-r) for a,b in zip(p.a,p.b)]
-        high=[math.floor(max(a,b)+r) for a,b in zip(p.a,p.b)]
-        count=(high[0]-low[0]+1)*(high[1]-low[1]+1)
-        if count>cls.MAX_CELLS:
-            raise Unknown("footprint bounding grid exceeds index budget")
-        return ((i,j) for i in range(low[0],high[0]+1) for j in range(low[1],high[1]+1))
+        # Any bead-covered point in grid row j lies within r of a segment
+        # point in that row's expanded vertical slab. Clip segment parameter
+        # to the slab, then inflate its X span: no false-negative candidates.
+        r=p.width/2; ax,ay=p.a; bx,by=p.b;dy=by-ay;dx=bx-ax
+        low=math.floor(min(ay,by)-r-EPS); high=math.floor(max(ay,by)+r+EPS)
+        if high-low+1>cls.MAX_CELLS:
+            raise Unknown("footprint vertical grid exceeds index budget")
+        count=0
+        for j in range(low,high+1):
+            if abs(dy)<=EPS:
+                t0,t1=0.,1.
+            else:
+                lo=(j-r-EPS-ay)/dy;hi=(j+1+r+EPS-ay)/dy
+                t0=max(0.,min(lo,hi));t1=min(1.,max(lo,hi))
+                if t0>t1:continue
+            x0,x1=ax+t0*dx,ax+t1*dx
+            l=math.floor(min(x0,x1)-r-EPS);h=math.floor(max(x0,x1)+r+EPS)
+            count+=h-l+1
+            if count>cls.MAX_CELLS:
+                raise Unknown("footprint row grid exceeds index budget")
+            for i in range(l,h+1):yield i,j
     def add(self,p):
         i=len(self.paths);self.paths.append(p)
         for key in self.keys(p):
@@ -455,17 +469,17 @@ class FootprintIndex:
         return [self.paths[i] for i in sorted(ids)]
 
 
-def ordered_ring_review(paths):
+def ordered_ring_review(paths, orca_255_metadata=False):
     """Early same-layer walls cannot borrow support from future deposited paths."""
     known_width(paths)
     layers=defaultdict(list)
     for p in paths:layers[p.z].append(p)
     zs=sorted(layers)
-    budget=0;checked=0;risks=[];unknown_layers=[]
+    budget=0;checked=0;risks=[];unknown_layers=[];unknown_runs=[]
     for z0,z1 in zip(zs,zs[1:]):
         prev,cur=layers[z0],sorted(layers[z1],key=lambda p:p.line)
         heights={p.height for p in cur}
-        if len(heights)!=1 or None in heights or abs(z1-z0-next(iter(heights)))>EPS:
+        if not orca_255_metadata and (len(heights)!=1 or None in heights or abs(z1-z0-next(iter(heights)))>EPS):
             unknown_layers.append(z1);continue
         runs=[]
         for p in cur:
@@ -484,6 +498,15 @@ def ordered_ring_review(paths):
             role=(run[0].role or "").casefold()
             closed=(len(run)>=3 and math.dist(run[0].a,run[-1].b) < (run[0].width+run[-1].width)/2-EPS)
             if closed and ("wall" in role or "perimeter" in role):
+                # Verified Orca metadata prints the effective bead thickness;
+                # internal bridges can report twice the nominal layer height.
+                # Wall review validates each wall bead independently, not
+                # every unrelated role, with 2e-6 mm formatting
+                # tolerance (two units of the emitted six-decimal height).
+                if orca_255_metadata and any(a.height is None or abs(a.height-(z1-z0))>2e-6 for a in run):
+                    unknown_runs.append({"z_mm":z1,"line_range":[run[0].line,run[-1].line],"reason":"wall bead height does not verify adjacent deposited plane"})
+                    for a in run:earlier_index.add(a)
+                    continue
                 checked+=1
                 previous_flags=[witness(a,prior_index) for a in run]
                 overlap_flags=[f or witness(a,earlier_index) for a,f in zip(run,previous_flags)]
@@ -496,9 +519,9 @@ def ordered_ring_review(paths):
                         "whole_loop_without_prior_or_earlier_overlap":not any(overlap_flags),
                         "first_segment_without_prior_or_earlier_overlap":not overlap_flags[0]})
             for p in run:earlier_index.add(p)
-    return {"status":"PARTIAL_UNKNOWN" if unknown_layers else "DIAGNOSTIC",
+    return {"status":"PARTIAL_UNKNOWN" if unknown_layers or unknown_runs else "DIAGNOSTIC",
             "wall_loop_candidates_checked":checked,"risk_candidates":risks,
-            "unknown_nonadjacent_layers":unknown_layers,
+            "unknown_nonadjacent_layers":unknown_layers,"unknown_wall_runs":unknown_runs,
             "limit":"Near-closed same-role ordered endpoint chain; overlap witness is not guaranteed support. Later same-layer paths do not count."}
 
 
@@ -583,7 +606,7 @@ def travel_report(paths, travels):
     return row
 
 
-def analyze(paths, config=None):
+def analyze(paths, config=None, orca_255_metadata=False):
     config = {} if config is None else config
     if not isinstance(config,dict) or set(config)-{"scope","support","roof","side"}:
         raise Unknown("invalid region configuration")
@@ -594,7 +617,7 @@ def analyze(paths, config=None):
     g["scope"] = "explicit printer-coordinate selector" if "scope" in config else "all noncustom paths; not a specific model"
     def rings():
         scoped=select(paths,config["scope"],"scope") if "scope" in config else paths
-        return ordered_ring_review(scoped)
+        return ordered_ring_review(scoped,orca_255_metadata)
     ring_result=section(rings)
     gap = section(roof_gap, paths, config["support"],config["roof"],config.get("side")) if {"support","roof"}<=config.keys() else {"status":"UNKNOWN","reason":"independent support and roof selectors required"}
     return {"status":"DIAGNOSTIC_ONLY", "release_authority":False, "first_prior":g,"ordered_rings":ring_result,"gap":gap,
@@ -749,7 +772,7 @@ def main(argv=None):
         try:
             travels=[]
             paths,counts=parse(data.decode("utf-8"),travels,args.orca_2_5_5_metadata)
-            out=analyze(paths,config)
+            out=analyze(paths,config,args.orca_2_5_5_metadata)
             out["travel"]=travel_report(paths,travels)
             if counts.get("arc_travel_unmeasured"):
                 out["travel"]["status"]="PARTIAL_UNKNOWN"

@@ -138,3 +138,10 @@ First/previous layer connectivity uses a conservative nominal bead AABB grid
 with exact capsule overlap after candidate retrieval. It counts candidate visits
 and exact comparisons instead of rejecting on a hypothetical all-pairs cost.
 The explicit finite budgets still return UNKNOWN, never a physical pass.
+
+The grid clips a segment to each radius-expanded horizontal row before
+inflating its X span, so long diagonal infill does not populate its entire
+rectangle. On explicitly verified Orca 2.5.5 only, wall-ring review compares
+each wall bead height against adjacent Z with 0.000002 mm formatting tolerance.
+A genuinely different wall height stays UNKNOWN; thicker internal bridges are
+not silently normalized. Whole-layer topology and roof-gap proof remain strict.
