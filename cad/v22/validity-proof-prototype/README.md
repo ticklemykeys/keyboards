@@ -100,3 +100,29 @@ material equivalence. Process startup dominates these tiny preliminary
 cases; do not extrapolate timing to a full CAD component. Do not run the
 held full-board STEP comparison. No prior failure is waived. Keep receipts,
 hashes and timing logs private.
+
+### Isolated STEP scheduler diagnostic (stop on first uncertainty)
+
+`step_schedule.py box` is the bounded first fixture; the public source-pinned
+`m4_roof` fixture must not be invoked until the box passes. This is a diagnostic,
+not release authority. Use an external total timeout, e.g.
+`timeout 60 python -B step_schedule.py box` in the pinned runtime. Each child
+also has a 30-second timeout. An independent process writes the exact STEP
+with the normal AsIs/pcurves/precision-0 settings, and another reads the
+verified file hash using the normal OCCT transfer defaults. Actual writer,
+complete load, and reader transfer check iterators are required and warnings
+or failures refuse the run. No explicit post-transfer shape normalization or
+repair is performed. Intrinsic processing in stock OCCT transfer is not
+independently excluded. The exact-mode operand check, source snapshot,
+original numeric wrapper comparison (native report not exposed by the old
+wrapper), strict actual native-reported serial low-level BOP directions and
+strict parallel directions are separate requirements. Any discrepancy
+stops advancement; a pre-export/post-export byte mismatch is a refusal even
+if native write status and reported transfer checks are clean. This is not
+proof that a mismatch changes material. An independently thawed sacrificial
+export operand could be separately qualified without mutating the frozen
+source proof operand.
+
+`python -B -m unittest test_step_schedule` exercises the report-policy
+helpers without geometry exchange. No receipt, file hash, measured timings,
+or generated STEP/BRep data belongs in source control.
