@@ -171,7 +171,12 @@ def run(args):
         r.pop('artifact',None);r.update(status='PREVIEW_HOLD',error=type(e).__name__+': '+str(e));update(q,r);return 1
 def main():
     execution_check()
-    p=argparse.ArgumentParser(description=SCOPE)
+    # Explicit read-only leaf identity inspector, not a preview/cache consumer.
+    if len(sys.argv) > 1 and sys.argv[1] == "leaf-inspect":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import leaf_identity
+        return leaf_identity.main(sys.argv[2:])
+    p=argparse.ArgumentParser(description=SCOPE, epilog="Read-only leaf identity inspection: leaf-inspect --help")
     p.add_argument('--repo',type=Path,required=True)
     p.add_argument('--preset',choices=PRESETS,required=True)
     p.add_argument('--hand',choices=('left','right'),required=True)
