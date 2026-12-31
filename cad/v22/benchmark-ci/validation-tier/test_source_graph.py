@@ -14,7 +14,7 @@ def fixture():
     files={JOINED+"joined_full_ci.py", COMPACT+"compact_full_ci.py",
            COMPACT+"compact_route_native.py", V9A+"audit_raw_stl.py",
            DFM+"focus_island_replay.py",DFM+"layer_support_qa.py",DFM+"test_layer_support_qa.py",
-           REQ,RAW,"tests/test_joined_step_exchange.py",
+           REQ,RAW,RAW_TOPOLOGY,"tests/test_joined_step_exchange.py",
            *(WORKFLOWS+v+"-migration.yml" for v in
              ("joined-prepare","compact-prepare","v9a","dfm-core"))}
     files |= {r+p for r in (JOINED,COMPACT) for p in base}
@@ -52,6 +52,13 @@ class TestSourceGraph(unittest.TestCase):
         self.assertEqual(12,len(dfm))
         self.assertTrue(all(n.endswith(".dfm") for n in dfm))
         self.assertEqual(set(self.nodes),self.simulated(REQ))
+    def test_transitive_raw_validation_imports(self):
+        expected={"v9a.smoke"}|{n for n in self.nodes if n.endswith(".dfm")}
+        for p in (RAW,RAW_TOPOLOGY):
+            self.assertEqual(expected,self.simulated(p))
+            self.assertEqual(set(self.nodes),plan_changes(self.g,changes(p))[0])
+            f=fixture(); del f[p]
+            with self.assertRaises(ValueError):build_graph(f)
     def test_unknown_or_incomplete(self):
         self.assertEqual(set(self.nodes),self.simulated("new-path.py"))
         self.assertEqual(set(self.nodes),self.simulated(DFM+"layer_support_qa.py",False))

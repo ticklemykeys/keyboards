@@ -20,6 +20,7 @@ DFM = CAD + "dec26-dfm-qa/"
 REQ = DFM + "requirements.txt"
 WORKFLOWS = ".github/workflows/"
 RAW = CAD + "swarm-validation/raw_check.py"
+RAW_TOPOLOGY = CAD + "overnight-mesh-qa/audit_stl.py"
 NEGATIVE_NAMES = {
     "assemble_negative_v9.py","pin_tools.py","rail_web_v9.py",
     "seat_upper.py","serial_ops.py","socket_base.py","socket_junctions_v5.py",
@@ -108,9 +109,9 @@ def build_graph(files):
             node(part,[prep],{driver,root+"audit_raw_stl.py","tests/test_joined_step_exchange.py"},
                  ["native-feature-guards","delivered-step-signed","raw-topology"],
                  ["native-step","raw-stl","proof"])
-            node(part+".dfm",[part],dfm|{REQ,WORKFLOWS+"dfm-core-migration.yml"},
+            node(part+".dfm",[part],dfm|{REQ,RAW,RAW_TOPOLOGY,WORKFLOWS+"dfm-core-migration.yml"},
                  ["raster-support-screen"], ["dfm-report"])
-    node("v9a.smoke",[],v9a|common|{RAW,REQ,WORKFLOWS+"v9a-migration.yml"},
+    node("v9a.smoke",[],v9a|common|{RAW,RAW_TOPOLOGY,REQ,WORKFLOWS+"v9a-migration.yml"},
          ["native-single-solid","raw-topology"],["smoke-stl","smoke-report"])
     return {"schema":"cad-tier-graph.v1","complete":False,
             "nodes":nodes,"non_geometry_paths":[]}
