@@ -1,0 +1,203 @@
+name: Manual bounded Joined54 prefix A/B (engineering only)
+on:
+  workflow_dispatch:
+    inputs:
+      keys:
+        description: Right Extended54 lower-key prefix (3, 6 or 12 only)
+        type: choice
+        options: ['3', '6', '12']
+        default: '3'
+permissions:
+  contents: read
+concurrency:
+  group: cad-prefix-ab-manual
+  cancel-in-progress: false
+jobs:
+  prefix-ab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BASELINE_COMMIT: 13dc184721562b0ea7f195352a041e7435eea66d
+      CANDIDATE_COMMIT: 749f920792b809ad32c7882d674deffbabcb25ee
+      KEYS: ${{ inputs.keys }}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Initialize independent workflow HOLD receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/prefix-ab-control"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=Path(os.environ["RUNNER_TEMP"])/"prefix-ab-control"
+          r={"scope":"manual right Extended54 prefix A/B only; no full-case/STEP exchange/raw/physical/release qualification",
+             "schema":"tmk.prefix-ab.workflow.v1","status":"HOLD","phase":"preflight-or-workload-pending",
+             "baseline_commit":os.environ["BASELINE_COMMIT"],"candidate_commit":os.environ["CANDIDATE_COMMIT"],
+             "keys":os.environ["KEYS"],"harness_commit":os.environ.get("GITHUB_SHA")}
+          with (d/"workflow-receipt.json").open("x") as f:json.dump(r,f,indent=2);f.write("\n")
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact baseline source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ticklemykeys/keyboards
+          ref: 13dc184721562b0ea7f195352a041e7435eea66d
+          path: .prefix-ab-baseline
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout exact candidate source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ticklemykeys/keyboards
+          ref: 749f920792b809ad32c7882d674deffbabcb25ee
+          path: .prefix-ab-candidate
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify exact source refs and install matching runtime requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$KEYS" in 3|6|12) ;; *) echo "Unrecognized prefix" >&2; exit 2 ;; esac
+          test "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git -C "$GITHUB_WORKSPACE" status --porcelain --untracked-files=no)"
+          test -f "$GITHUB_WORKSPACE/cad/v22/benchmark-ci/prefix_ab.py"
+          base="$GITHUB_WORKSPACE/.prefix-ab-baseline"
+          candidate="$GITHUB_WORKSPACE/.prefix-ab-candidate"
+          test "$(git -C "$base" rev-parse HEAD)" = "$BASELINE_COMMIT"
+          test "$(git -C "$candidate" rev-parse HEAD)" = "$CANDIDATE_COMMIT"
+          test -z "$(git -C "$base" status --porcelain)"
+          test -z "$(git -C "$candidate" status --porcelain)"
+          rel="cad/v22/dec26-dfm-qa/requirements.txt"
+          test "$(git hash-object "$base/$rel")" = 25b191b5762085e402e9c9842cbe199b144e672e
+          test "$(git hash-object "$candidate/$rel")" = 25b191b5762085e402e9c9842cbe199b144e672e
+          cmp "$base/$rel" "$candidate/$rel"
+          python -I -B -c 'import sys; assert sys.version_info[:2] == (3,12) and sys.flags.optimize == 0'
+          python -m pip install --disable-pip-version-check --no-input -r "$base/$rel"
+          {
+            python --version
+            python -m pip freeze --all
+          } > "$RUNNER_TEMP/prefix-ab-control/runtime.log"
+      - name: Run bounded sequential native-prefix A/B
+        id: prefix
+        timeout-minutes: 70
+        shell: bash
+        run: |
+          set -euo pipefail
+          control="$RUNNER_TEMP/prefix-ab-control"
+          out="$RUNNER_TEMP/prefix-ab-run"
+          test ! -e "$out" && test ! -L "$out"
+          # The harness itself enforces one sequential worker, right Extended54,
+          # fixed exact source roles and per-stage timeouts (300s prepare/1200s prefix).
+          set +e
+          python -I -B "$GITHUB_WORKSPACE/cad/v22/benchmark-ci/prefix_ab.py" run \
+            --baseline "$GITHUB_WORKSPACE/.prefix-ab-baseline" --baseline-commit "$BASELINE_COMMIT" \
+            --candidate "$GITHUB_WORKSPACE/.prefix-ab-candidate" --candidate-commit "$CANDIDATE_COMMIT" \
+            --keys "$KEYS" --out "$out" 2>&1 | tee "$control/harness-run.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s %s\n' "${codes[0]}" "${codes[1]}" > "$control/exit-codes.log"
+          if [[ "${codes[0]}" != 0 || "${codes[1]}" != 0 ]]; then exit 1; fi
+          # Exit zero alone is not evidence of an exact prefix match.
+          python -I -B - "$out/receipt.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          def pairs(rows):
+              d={}
+              for k,v in rows:
+                  if k in d:raise ValueError("Duplicate receipt field")
+                  d[k]=v
+              return d
+          def bad(_):raise ValueError("Nonfinite JSON")
+          if p.is_symlink() or not p.is_file():raise SystemExit("Missing harness receipt")
+          d=json.loads(p.read_text(),object_pairs_hook=pairs,parse_constant=bad)
+          def matched(d):
+              if type(d)is not dict or d.get("schema")!="tmk.cad.prefix-ab.v1" or d.get("status")!="EXACT_PREFIX_MATCH_ONLY" or d.get("complete_geometry_qualification")!="NOT_EVALUATED" or type(d.get("keys"))is not int or d["keys"]!=int(os.environ["KEYS"]):return False
+              sources=d.get("sources",{});stages=d.get("stages",[])
+              if type(sources)is not dict or type(stages)is not list:return False
+              for mode,want in (("baseline","BASELINE_PREFIX_ONLY"),("candidate","EXACT_PREFIX_MATCH_ONLY")):
+                  commit=os.environ[mode.upper()+"_COMMIT"];source=sources.get(mode,{});part=d.get(mode,{})
+                  if type(source)is not dict or type(part)is not dict or source.get("commit")!=commit or part.get("source_commit")!=commit or part.get("status")!=want or type(part.get("keys"))is not int or part["keys"]!=d["keys"]:return False
+              expected=[("baseline-prepare",300),("baseline-right",1200),("candidate-prepare",300),("candidate-right",1200)]
+              return len(stages)==len(expected) and all(type(s)is dict and s.get("name")==n and s.get("timeout_s")==t and s.get("status")=="COMPLETE" and type(s.get("returncode"))is int and s["returncode"]==0 for s,(n,t) in zip(stages,expected))
+          if not matched(d):raise SystemExit("Harness has not established the exact pinned bounded prefix match")
+          PY
+      - name: Finalize independent workflow receipt (including HOLD)
+        if: always()
+        shell: bash
+        env:
+          PREFIX_OUTCOME: ${{ steps.prefix.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/prefix-ab-control"
+          python3 - <<'PY'
+          import hashlib,json,os,tempfile
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          d=root/"prefix-ab-control";p=root/"prefix-ab-run"/"receipt.json"
+          outcome=os.environ.get("PREFIX_OUTCOME","")
+          r={"schema":"tmk.prefix-ab.workflow.v1","scope":"manual right Extended54 prefix A/B only; no full-case/STEP exchange/raw/physical/release qualification",
+             "status":"HOLD","phase":"recorded","baseline_commit":os.environ["BASELINE_COMMIT"],
+             "candidate_commit":os.environ["CANDIDATE_COMMIT"],"keys":os.environ["KEYS"],
+             "harness_commit":os.environ.get("GITHUB_SHA"),"workload_step_outcome":outcome}
+          def pairs(rows):
+              v={}
+              for k,x in rows:
+                  if k in v:raise ValueError("Duplicate receipt field")
+                  v[k]=x
+              return v
+          def bad(_):raise ValueError("Nonfinite JSON")
+          def matched(data):
+              if type(data)is not dict or data.get("schema")!="tmk.cad.prefix-ab.v1" or data.get("status")!="EXACT_PREFIX_MATCH_ONLY" or data.get("complete_geometry_qualification")!="NOT_EVALUATED" or type(data.get("keys"))is not int or data["keys"]!=int(os.environ["KEYS"]):return False
+              sources=data.get("sources",{});stages=data.get("stages",[])
+              if type(sources)is not dict or type(stages)is not list:return False
+              for mode,want in (("baseline","BASELINE_PREFIX_ONLY"),("candidate","EXACT_PREFIX_MATCH_ONLY")):
+                  commit=os.environ[mode.upper()+"_COMMIT"];source=sources.get(mode,{});part=data.get(mode,{})
+                  if type(source)is not dict or type(part)is not dict or source.get("commit")!=commit or part.get("source_commit")!=commit or part.get("status")!=want or type(part.get("keys"))is not int or part["keys"]!=data["keys"]:return False
+              expected=[("baseline-prepare",300),("baseline-right",1200),("candidate-prepare",300),("candidate-right",1200)]
+              return len(stages)==len(expected) and all(type(s)is dict and s.get("name")==n and s.get("timeout_s")==t and s.get("status")=="COMPLETE" and type(s.get("returncode"))is int and s["returncode"]==0 for s,(n,t) in zip(stages,expected))
+          try:
+              c=d/"exit-codes.log"
+              if c.is_symlink():raise ValueError("Unexpected exit log link")
+              codes=c.read_text().split() if c.is_file() else []
+              r["exit_codes"]=codes
+              if p.is_symlink() or not p.is_file():raise ValueError("Missing harness receipt")
+              raw=p.read_bytes()
+              r["harness_receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+              data=json.loads(raw,object_pairs_hook=pairs,parse_constant=bad)
+              if type(data)is not dict:raise ValueError("Malformed harness receipt")
+              r["harness_status"]=data.get("status")
+              if outcome=="success" and codes==["0","0"] and matched(data):
+                  r["status"]="EXACT_PREFIX_MATCH_ONLY"
+              else:r["diagnostic"]="Preflight, process, timeout, interrupted or held prefix; see original receipts/logs"
+          except (OSError,ValueError) as e:r["diagnostic"]=str(e)
+          fd,n=tempfile.mkstemp(prefix=".workflow-receipt-",suffix=".tmp",dir=d)
+          try:
+              with os.fdopen(fd,"w") as f:json.dump(r,f,indent=2,allow_nan=False);f.write("\n")
+              os.replace(n,d/"workflow-receipt.json")
+          finally:Path(n).unlink(missing_ok=True)
+          # A nominally successful workload must not mask an invalid final receipt.
+          if outcome=="success" and r["status"]!="EXACT_PREFIX_MATCH_ONLY":raise SystemExit(1)
+          PY
+      - name: Upload compact receipts and logs only (including HOLD)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prefix-ab-right-extended54-${{ inputs.keys }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/prefix-ab-control/*.json
+            ${{ runner.temp }}/prefix-ab-control/*.log
+            ${{ runner.temp }}/prefix-ab-run/**/*.json
+            ${{ runner.temp }}/prefix-ab-run/**/*.log
+          if-no-files-found: error
+          retention-days: 14
