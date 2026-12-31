@@ -27,6 +27,11 @@ on:
         type: choice
         options: [right, left, center, 'right,center', 'left,right,center']
         default: 'right,center'
+      part_jobs:
+        description: Current lanes only - independent part processes (default serial)
+        type: choice
+        options: ['1', '2']
+        default: '1'
 permissions:
   contents: read
 concurrency:
@@ -46,6 +51,7 @@ jobs:
       KEYS: ${{ inputs.keys }}
       PRESET: ${{ inputs.preset }}
       PARTS: ${{ inputs.parts }}
+      PART_JOBS: ${{ inputs.part_jobs }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,7 +86,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=(--repo "$GITHUB_WORKSPACE" --lane "$LANE" --side "$SIDE" --keys "$KEYS" --preset "$PRESET" --parts "$PARTS" --output "$RUNNER_TEMP/benchmark-receipts" --work "$RUNNER_TEMP/benchmark-geometry")
+          args=(--repo "$GITHUB_WORKSPACE" --lane "$LANE" --side "$SIDE" --keys "$KEYS" --preset "$PRESET" --parts "$PARTS" --part-jobs "$PART_JOBS" --output "$RUNNER_TEMP/benchmark-receipts" --work "$RUNNER_TEMP/benchmark-geometry")
           if [[ "$LANE" == historical ]]; then args+=(--historical "$GITHUB_WORKSPACE/.benchmark-historical"); fi
           if [[ "$LANE" == mesh ]]; then args+=(--sculta "$RUNNER_TEMP/sculta-bench/sculta"); fi
           python -B -u cad/v22/benchmark-ci/runner.py "${args[@]}"
@@ -115,5 +121,7 @@ jobs:
           path: |
             ${{ runner.temp }}/benchmark-receipts/*.json
             ${{ runner.temp }}/benchmark-receipts/*.log
+            ${{ runner.temp }}/benchmark-receipts/part-scheduler/**/*.json
+            ${{ runner.temp }}/benchmark-receipts/part-scheduler/**/*.log
           if-no-files-found: error
           retention-days: 14

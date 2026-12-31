@@ -35,3 +35,26 @@ Output/work paths must be separate fresh directories. Source checkout must be tr
 ## Validation of this source candidate
 
 Four unit tests exercise source hash/path mismatch, stage success/nonzero/timeout (failure receipt and group kill), fresh output and prefix limit, plus rejection of uncut stock or missing/filled source-void witnesses. All Python parsed. Workflow parsed dispatch-only and contents-read. All26 historical file hashes matched the exact retained historical source copy. Final local synthetic lane 12/12 PASS in 6.876 seconds at source9f68af3f1993d6f026354768219b6b73d6d37b2a with CQ2.7/OCP7.8.1.1.post1; each strict signed check/raw audit passed. **Historical and current full workflow have not been executed by this package's author**; root's separate historical profiling is a distinct receipt. The mesh workflow was not dispatched. This is a candidate for independent code review and an opt-in first run, not production/release qualification.
+
+### Optional two independent current-part child processes (engineering only)
+
+The default `--part-jobs 1` preserves the existing sequential fail-fast
+workload. Only `joined` and `compact` may explicitly use `--part-jobs 2`
+(or the current-lane dispatch choice `part_jobs: '2'`). Prepare once, then at
+most two independent complete-part subprocesses share the same prepared,
+verified read-only inputs while writing only their own fresh component
+directories. This is not parallel native operations on the same solid.
+A timeout, failed process, live same-group descendant, or failed proof
+remains HOLD; independent siblings may finish. The parent owns a deterministic
+atomic aggregate receipt and validates each finished process's original
+engineering proof, exact preparation/part identity and delivered artifact
+digests. Subreceipt `EXIT_ZERO` means process execution only, never geometry
+PASS. On any preparation change no child is accepted. Nested per-child logs
+and execution receipts are uploaded with the parent aggregate. Geometry scratch
+is not published. Original native/marker/raw/signed exchange checks are unchanged.
+
+Report distinguishes concurrent call/wall measurements and scheduler wall
+(elapsed launch-through-exit and orchestration, excluding parent proof
+adjudication) from sequential measurements. Do not sum inclusive call timers
+or compare pooled runs; measure identical workload/environment and note CPU/RAM
+contention. This is an opt-in engineering benchmark, not release qualification.

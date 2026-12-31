@@ -102,33 +102,132 @@ def hist(a,historical,out,work,receipt,env):
         guard=copy_json(proofdir/f"{a.side}-final-marker-guard.json",out,"historical-final-marker-guard.json")
         require(guard["solid_count"]==21 and len(guard["rows"])==21 and all(abs(x["fraction"]-1)<1e-6 and x["guard_solids"]==1 for x in guard["rows"]),"final all-neighbor marker guard")
     receipt["scope"]="historical actual side lower prefix, no current rim/routing or center integration"
+def current_partial(source,p,out):
+    partials=[source/"prepare/preparation-progress.json",source/"prepare/route-proof.json"] if p=="prepare" else [source/p/"proof.json"]
+    for partial in partials:
+        if partial.is_file():
+            try:copy_json(partial,out,f"partial-{p}-{partial.name}")
+            except (OSError,ValueError):pass  # child JSON may have been interrupted
+
+def current_proof(a,p,source,out,receipt,prep,*,parallel=False):
+    proof=copy_json(source/p/"proof.json",out,f"current-{p}-proof.json")
+    require(proof["status"]=="native engineering proof exact raw topology pass" and proof["delivered_STEP_material_equivalence"]["passed"],f"{p} current production source proof did not finish")
+    if p in ("left","right"):
+        count=key_request(a.lane,a.preset,a.parts,a.keys)["requested_keys_per_side"]
+        require(len([x for x in proof["rows"] if x.get("stage")=="native key cut"])==count,"current key count")
+    if parallel:
+        # Explicit same-preparation and part identity; no promotion of an
+        # arbitrary successful process or stale/cross-part proof.
+        require(proof["part"]==p and proof["source_commit"]==receipt["source_commit"]
+                and proof["source_digest"]==prep["source_digest"] and proof["variant"]==prep["variant"]
+                and proof["source_prepare_manifest_sha256"]==sha(source/"prepare/manifest.json"),"current component provenance mismatch")
+        require(proof["delivered_STEP_material_equivalence"]["passed"] is True,"invalid exchange gate value")
+        if p in ("left","right"):
+            require([x["key"] for x in proof["rows"] if x.get("stage")=="native key cut"]==list(range(1,count+1)),"current ordered key rows")
+        # Verify exact same delivered bytes referenced by the original proof,
+        # not rerun a native or raw check. Stream potentially large mesh files.
+        for role,ext in (("step","step"),("mesh","stl")):
+            f=source/p/f"{p}.{ext}"
+            require(f.is_file() and not f.is_symlink(),"missing delivered artifact")
+            h=hashlib.sha256()
+            with f.open("rb") as stream:
+                for chunk in iter(lambda:stream.read(1024*1024),b""):h.update(chunk)
+            require(h.hexdigest()==proof[role+"_sha256"],"delivered artifact hash mismatch")
+        require(proof["delivered_STEP_material_equivalence"]["delivered_STEP_sha256"]==proof["step_sha256"]
+                and proof["raw_mesh_source"]["delivered_STEP_sha256"]==proof["step_sha256"],"delivered source lineage mismatch")
+    return proof
+
+def prepared_snapshot(source,prep):
+    """Source-only identity check for parallel shared preparation."""
+    p=source/"prepare";manifest=p/"manifest.json"
+    require(not manifest.is_symlink() and json.loads(manifest.read_text())==prep,"preparation manifest changed")
+    paths=set();items=[]
+    for r in prep["generated_inputs"]:
+        rel=Path(r["path"])
+        require(not rel.is_absolute() and ".." not in rel.parts and rel.suffix==".step" and rel not in paths,"invalid prepared input path")
+        f=p/rel
+        require(f.is_file() and not f.is_symlink() and f.resolve()==p.resolve()/rel
+                and f.stat().st_size==r["bytes"] and sha(f)==r["sha256"],"prepared input changed: "+str(rel))
+        paths.add(rel);items.append((str(rel),r["bytes"],r["sha256"]))
+    require(paths and paths=={f.relative_to(p) for f in p.rglob("*.step")},"incomplete prepared input set")
+    return sha(manifest),tuple(items)
+
 def current(a,repo,out,work,receipt,env):
     lane=a.lane
     base=repo/"cad/v22"/("dec26-compact-full-source-ci" if lane=="compact" else "dec26-joined-family-full-source-ci")
     script=base/("compact_full_ci.py" if lane=="compact" else "joined_full_ci.py")
     source=work/"current"
-    # current source's own manifest checks same checkout SHA and generated STEP hashes.
-    for p in ["prepare",*a.parts.split(",")]:
+    def argv(p):
         args=[p]+([] if lane=="compact" else [a.preset])+["--output",str(source)]
+        return tuple(map(str,[sys.executable,"-B","-u",HERE/"current_profile.py",script,*args]))
+    # Prepare once, unchanged native pipeline. Components have disjoint output
+    # directories and each runs the original verify_prep against the same
+    # read-only preparation. They never share a native interpreter.
+    try:run_stage("current-prepare",argv("prepare"),base,TIMEOUTS["prepare"],receipt,out,env)
+    except BaseException:
+        current_partial(source,"prepare",out);raise
+    prep=copy_json(source/"prepare/manifest.json",out,"current-preparation.json")
+    require(prep["status"]=="prepared" and prep["source_commit"]==receipt["source_commit"],"current preparation receipt")
+    if lane=="compact":copy_json(source/"prepare/route-proof.json",out,"compact-route-proof.json")
+    parts=a.parts.split(",")
+    if a.part_jobs==1:
+        # Exact old fail-fast sequence and proof predicates retained by default.
+        for p in parts:
+            try:run_stage("current-"+p,argv(p),base,TIMEOUTS["component"],receipt,out,env)
+            except BaseException:
+                current_partial(source,p,out);raise
+            current_proof(a,p,source,out,receipt,prep)
+    else:
+        from part_scheduler import Stage,run
+        # Prepared input artifacts are immutable by source contract. The three
+        # native child output roots are newly created by their own original script.
+        require(all(not (source/p).exists() and not (source/p).is_symlink() for p in parts),"component output already exists")
+        frozen=prepared_snapshot(source,prep)
+        prefix=list(receipt["stages"])
+        schedule_start=time.perf_counter()
+        def observe(state):
+            rows=[]
+            for raw in state["stages"]:
+                row=dict(raw)
+                row["log"]="part-scheduler/"+row["log"]
+                # No process-only success can be a native proof PASS.
+                row["status"]={"PENDING":"HOLD_NOT_STARTED","EXIT_ZERO":"HOLD_PROOF_PENDING",
+                               "NOT_RUN_CANCELLED":"HOLD_NOT_RUN_CANCELLED",
+                               "NOT_RUN_AFTER_HOLD":"HOLD_NOT_RUN_AFTER_HOLD"}.get(row["status"],row["status"])
+                rows.append(row)
+            receipt["stages"]=prefix+rows
+            receipt["parallel_max_active"]=state["max_active"]
+            receipt["parallel_schedule_wall_s"]=time.perf_counter()-schedule_start
+            write(out/"receipt.json",receipt)
         try:
-            run_stage("current-"+p,[sys.executable,"-B","-u",HERE/"current_profile.py",script,*args],base,TIMEOUTS["prepare" if p=="prepare" else "component"],receipt,out,env)
+            state=run([Stage("current-"+p,argv(p),base,TIMEOUTS["component"]) for p in parts],
+                      out/"part-scheduler",jobs=2,env=env,on_update=observe)
         except BaseException:
-            partials=[source/"prepare/preparation-progress.json",source/"prepare/route-proof.json"] if p=="prepare" else [source/p/"proof.json"]
-            for partial in partials:
-                if partial.is_file():
-                    try:copy_json(partial,out,f"partial-{p}-{partial.name}")
-                    except (OSError,ValueError):pass  # child may have been interrupted during JSON write; original stage log stays
+            # Do not lose independently produced diagnostic partials.
+            for p in parts:
+                try:current_partial(source,p,out)
+                except (OSError,ValueError):pass
             raise
-        if p=="prepare":
-            m=copy_json(source/"prepare/manifest.json",out,"current-preparation.json")
-            require(m["status"]=="prepared" and m["source_commit"]==receipt["source_commit"],"current preparation receipt")
-            if lane=="compact":copy_json(source/"prepare/route-proof.json",out,"compact-route-proof.json")
-        else:
-            proof=copy_json(source/p/"proof.json",out,f"current-{p}-proof.json")
-            require(proof["status"]=="native engineering proof exact raw topology pass" and proof["delivered_STEP_material_equivalence"]["passed"],f"{p} current production source proof did not finish")
-            if p in ("left","right"):
-                count=key_request(lane,a.preset,a.parts,a.keys)["requested_keys_per_side"]
-                require(len([x for x in proof["rows"] if x.get("stage")=="native key cut"])==count,"current key count")
+        errors=[]
+        try:require(prepared_snapshot(source,prep)==frozen,"parallel prepared input changed")
+        except Exception as exc:
+            # No sibling may be qualified against a preparation that changed.
+            for row in receipt["stages"][len(prefix):]:
+                if row["status"]=="HOLD_PROOF_PENDING":row.update(status="HOLD_PREPARATION_CHANGED",error=repr(exc))
+            write(out/"receipt.json",receipt)
+            for p in parts:current_partial(source,p,out)
+            raise
+        for p,row in zip(parts,receipt["stages"][len(prefix):]):
+            if row["status"]=="HOLD_PROOF_PENDING":
+                try:current_proof(a,p,source,out,receipt,prep,parallel=True)
+                except Exception as exc:
+                    row.update(status="HOLD_PROOF",error=repr(exc));errors.append(p)
+                    current_partial(source,p,out)
+                else:row["status"]="PASS"
+            else:
+                errors.append(p);current_partial(source,p,out)
+            write(out/"receipt.json",receipt)
+        require(state["status"]=="EXECUTION_COMPLETE" and not errors,"independent component HOLD: "+",".join(errors))
     receipt["scope"]="current compact source actual route/rim/center" if lane=="compact" else "current joined source lower/rim/center; route not integrated"
 def main():
     a=argparse.ArgumentParser()
@@ -139,14 +238,17 @@ def main():
     a.add_argument("--parts",choices=["right","left","center","right,center","left,right,center"],default="right,center")
     a.add_argument("--output",type=Path,required=True);a.add_argument("--work",type=Path,required=True)
     a.add_argument("--sculta",type=Path)
+    a.add_argument("--part-jobs",type=int,choices=(1,2),default=1)
     a=a.parse_args();out=new_dir(a.output);work=new_dir(a.work);repo=a.repo.resolve()
     if out==work or out in work.parents or work in out.parents:raise ValueError("artifact and working geometry must be disjoint")
     receipt=dict(schema="tmk.cad.bench.v1",lane=a.lane,status="HOLD",scope="measurement only, no release",stages=[])
     write(out/"receipt.json",receipt)
     try:
         require(not sys.flags.optimize,"assertions must be enabled")
+        require(a.part_jobs==1 or a.lane in ("joined","compact"),"part-jobs=2 only for current lanes")
         receipt.update(source_commit=exact_checkout(repo),python=platform.python_version(),platform=platform.platform(),machine=platform.machine(),cpu_count=os.cpu_count(),runtime=versions(),preset=a.preset,side=a.side,parts=a.parts)
         receipt.update(key_request(a.lane,a.preset,a.parts,a.keys))
+        if a.lane in ("joined","compact"):receipt["part_jobs"]=a.part_jobs
         env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1",GITHUB_SHA=receipt["source_commit"],TMK_NATIVE_TIMING="1")
         env.pop("PYTHONOPTIMIZE",None)
         if a.lane=="historical":

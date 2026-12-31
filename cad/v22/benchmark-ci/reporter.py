@@ -107,7 +107,7 @@ def events(rows,es,requested,run_status):
     if run_status=="PASS":
         need(all(n in prefixes and prefixes[n]["pass_"] for n in MILESTONES if n<=requested),"PASS missing prefix receipt")
         need(not open_ and all(k in seen for k in expected) and cuts==set(range(1,requested+1)),"PASS missing phase or cut receipt")
-def current(rows,path,stage):
+def current(rows,path,stage,temperature="single-source-process"):
     stack=[]
     for e in log_events(path,("stage_call",)):
         k={x:e.get(x) for x in ("function","caller","line","context")}
@@ -116,10 +116,10 @@ def current(rows,path,stage):
         if state=="START":stack.append(k);continue
         need(state in ("RETURN","HOLD") and stack and stack[-1]==k and seconds(e.get("wall_s")),"unbalanced source call")
         stack.pop()
-        sample(rows,"call:"+k["function"],stage,time=e["wall_s"],status="PASS" if state=="RETURN" else "HOLD_CALL",temperature="single-source-process",extra={**k,"inclusive":True,"nesting":len(stack)})
-    for k in stack:sample(rows,"call:"+k["function"],stage,status="HOLD_INCOMPLETE",temperature="single-source-process",extra={**k,"inclusive":True})
+        sample(rows,"call:"+k["function"],stage,time=e["wall_s"],status="PASS" if state=="RETURN" else "HOLD_CALL",temperature=temperature,extra={**k,"inclusive":True,"nesting":len(stack)})
+    for k in stack:sample(rows,"call:"+k["function"],stage,status="HOLD_INCOMPLETE",temperature=temperature,extra={**k,"inclusive":True})
     if not stack and not any(x['case']==stage and x['phase'].startswith('call:') for x in rows):
-        sample(rows,'source-call-observations',stage,status='MISSING',temperature='single-source-process')
+        sample(rows,'source-call-observations',stage,status='MISSING',temperature=temperature)
     return bool(stack)
 SYN_IDENTITIES={(case,group,rep) for case,group in (("A","serial"),("B","serial"),("B","batch"),("C","serial")) for rep in range(3)}
 MESH_CASES={"real-three":(3,1,[80,40,18]),"real-four":(4,1,[90,90,18]),"disjoint-four":(4,1,[90,90,18]),"real-six-batch":(6,1,[90,90,18]),"real-six-rows":(6,2,[90,90,18]),"disjoint-six":(6,1,[90,90,18]),"real-fifteen":(15,1,[120,85,18])}
@@ -270,21 +270,35 @@ def analyze(directory):
             if lane=="joined":need(r.get("preset") in ("narrow36","wide36","extended54"),"bad current preset")
             expected_stages=["current-prepare",*["current-"+k for k in r["parts"].split(",")]]
         else:expected_stages=[lane]
+        jobs=r.get("part_jobs",1)
+        need(type(jobs)is int and jobs in (1,2) and (jobs==1 or lane in ("joined","compact")),"bad part jobs")
+        if jobs==2:
+            active=r.get("parallel_max_active",0);need(type(active)is int and 0<=active<=2,"bad parallel active count")
+            if status=="PASS":need(active>=1 and seconds(r.get("parallel_schedule_wall_s")),"PASS without child execution/duration")
+            if "parallel_schedule_wall_s" in r:
+                sample(rows,"parallel-schedule-wall","current-independent-parts",time=r["parallel_schedule_wall_s"],
+                       status="PASS" if status=="PASS" else "HOLD_UNQUALIFIED",temperature="concurrent-process-group",
+                       extra={"max_active":active,"scope":"scheduler launch-through-exit; excludes parent proof adjudication"})
         actual_stages=[x.get("stage") for x in r["stages"]]
         need(actual_stages==expected_stages[:len(actual_stages)],"unexpected stage identities/order")
         if status=="PASS":need(actual_stages==expected_stages,"PASS missing required stage")
         for stage in r["stages"]:
-            name=stage["stage"];need(type(name)is str and name not in seen and stage["log"]==name+".log" and "/" not in name and "\\" not in name,"invalid stage")
+            name=stage["stage"]
+            expected_log="part-scheduler/"+name+"/stage.log" if jobs==2 and name!="current-prepare" else name+".log"
+            need(type(name)is str and name not in seen and stage["log"]==expected_log and "/" not in name and "\\" not in name,"invalid stage")
             seen.add(name);st=stage["status"];need(st=="PASS" or st=="RUNNING" or st.startswith("HOLD"),"bad stage status")
             if st=="PASS":need(stage.get("returncode")==0,"stage exit mismatch")
-            sample(rows,"process-wall",name,time=stage.get("wall_s"),status="HOLD_INCOMPLETE" if st=="RUNNING" else st,temperature="separate-process")
+            child_parallel=jobs==2 and name!="current-prepare"
+            temperature="concurrent-source-process" if child_parallel else "single-source-process"
+            sample(rows,"process-wall",name,time=stage.get("wall_s"),status="HOLD_INCOMPLETE" if st=="RUNNING" else st,
+                   temperature="concurrent-process" if child_parallel else "separate-process")
             if lane in ("joined","compact"):
                 if (directory/stage["log"]).exists():
-                    before=len(rows);incomplete=current(rows,directory/stage["log"],name)
+                    before=len(rows);incomplete=current(rows,directory/stage["log"],name,temperature)
                     if st=="PASS":need(not incomplete and any(x["phase"].startswith("call:") for x in rows[before:]),"PASS with incomplete/missing calls")
                 else:
                     need(st!="PASS","PASS missing call log")
-                    sample(rows,"source-call-observations",name,status="MISSING",temperature="single-source-process")
+                    sample(rows,"source-call-observations",name,status="MISSING",temperature=temperature)
         if lane=="historical":
             need(r.get("historical_source")=="0989d33044b78c8971b11deb6ee480182a7f092d" and sha(r.get("historical_manifest_sha256")) and r.get("requested_keys") in MILESTONES,"missing/mismatched historical pin")
             path=directory/"prefix-events.json"
@@ -316,6 +330,7 @@ def analyze(directory):
     else:raise ValueError("unsupported receipt")
     prov={k:r.get(k) for k in ("source_commit","historical_source","historical_manifest_sha256","runtime","auditor_source_sha256","binary_sha256","preset","side","parts")}
     prov.update(key_provenance(r,lane))
+    if lane in ("joined","compact"):prov["part_jobs"]=r.get("part_jobs",1)
     report_status="INCOMPLETE_MEASUREMENTS" if status in ("PASS","PASS_EXPERIMENT_ONLY") and any(x["status"]=="MISSING" for x in rows) else status
     return {"lane":lane,"source_status":status,"status":report_status,"run_state":"RUNNING_SNAPSHOT" if any(x.get("status")=="RUNNING" for x in r.get("stages",[])) else "RECORDED", "provenance":prov,"provenance_key":digest(prov),"host":host(r),"rows":rows,"summary":summarize(rows),"no_cross_run_pooling":True}
 def main():
